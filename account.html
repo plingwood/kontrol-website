@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your KONTROL licence</title>
+<meta name="description" content="Look up a KONTROL licence key to see which devices hold a seat and free one.">
+<link rel="icon" href="/images/logo32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/images/logo32.svg" alt="" width="26" height="26"><span>KONTROL</span></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/privacy-and-security">Privacy and security</a><a href="/blog/">Blog</a><a href="/account" aria-current="page">Your licence</a></nav>
+    <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero"><div class="wrap prose">
+  <h1>Your licence</h1>
+  <p class="lead">Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.</p>
+  <form id="lookup" class="tint" data-api="https://kontrol-license.plingwood.workers.dev" novalidate>
+    <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
+    <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
+    <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
+  </form>
+  <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
+  <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
+  <h2>Other things you may need</h2>
+  <ul class="plain">
+    <li>Your key was shown on the page you reached after buying.</li>
+    <li>A refund within 30 days: see the <a href="/refunds">refund policy</a>.</li>
+    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KONTROL.</li>
+  </ul>
+</div></section>
+</main>
+<footer class="site">
+  <div class="wrap foot">
+    <p><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">KONTROL on the Chrome Web Store</a></p>
+    <p class="links"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+  </div>
+</footer>
+<script src="/js/account.js" defer></script>
+</body>
+</html>
