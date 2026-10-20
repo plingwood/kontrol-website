@@ -3,7 +3,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--dim);font:16px/1.6 var(--font-ui);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.wrap{max-width:1560px;margin:0 auto;padding:0 clamp(20px,4vw,64px)}
 h1,h2,h3{color:var(--text);line-height:1.25;letter-spacing:0;margin:0 0 12px}
 h1{font-size:clamp(28px,5vw,40px);font-weight:650}
 h2{font-size:22px;font-weight:650;margin-top:8px}
@@ -222,3 +222,61 @@ h1,h2{text-wrap:balance}
 @media (max-width:1100px){.rail{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}.rail::before{display:none}}
 @media (max-width:700px){.rail{grid-template-columns:1fr}.trio.line::before{display:none}}
 @media (max-width:900px){.traces{opacity:.3}.traces.dim{opacity:.3}}
+
+/* ---- graphics: circuit chips, floating UI chips around the hero panel, illustrations in place of icons ---- */
+.ic-chip rect,.ic-chip path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic-chip .inner{stroke-width:1.5;opacity:.55}
+.ic-chip .k{stroke-width:3.5}
+.chipuse{opacity:.9}.chipuse.c{color:var(--cyan)}.chipuse.g{color:var(--green)}
+
+.stage{position:relative}
+.float{position:absolute;display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--text);border-radius:12px;padding:10px 14px;box-shadow:var(--panel-lift);font-size:14px;line-height:1.3;z-index:2}
+.float.rec{top:-24px;left:-34px;font-weight:600}
+.float.loop{top:-20px;right:28px}
+.float.loop svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.float.ok{bottom:-56px;left:-56px}
+.float.ok strong{color:var(--text)}
+.rdot{width:10px;height:10px;border-radius:50%;background:var(--red)}
+@media (prefers-reduced-motion:no-preference){.rdot{animation:blink 1.6s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+@media (min-width:1101px){.stage{margin:24px 0 60px 40px}}
+@media (max-width:1100px){.float{display:none}}
+
+.vis{background:var(--tint);border-radius:16px;padding:12px;margin-bottom:22px}
+.vis svg{display:block;width:100%;height:auto}
+.vis .fr,.boundary .fr{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.vis .ln{stroke:var(--line);stroke-width:2;fill:none;stroke-linecap:round}
+.vis .d{fill:var(--line)}
+.vis .el.b{fill:color-mix(in srgb,var(--blue) 14%,transparent);stroke:var(--blue);stroke-width:2}
+.vis .cur{fill:var(--text);stroke:var(--panel);stroke-width:1.5;stroke-linejoin:round}
+.vis .dash{fill:none;stroke:var(--blue);stroke-width:2;stroke-dasharray:4 5;stroke-linecap:round}
+.vis .recpill rect{fill:color-mix(in srgb,var(--red) 16%,transparent)}
+.vis .recpill circle{fill:var(--red)}
+.vis .recpill text{font:600 11px var(--font-ui);fill:var(--text)}
+.vis .okc{fill:color-mix(in srgb,var(--green) 20%,transparent)}
+.vis .okp{fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vis .bar{fill:var(--line)}
+.vis .clk{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round}
+.vis .arr{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.vis rect.note{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.vis rect.note.f{opacity:.6}
+.vis .rd{fill:var(--red)}
+.vis .wave{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linecap:round}
+.trio.line .num{margin-bottom:14px}
+
+.boundary{margin:30px 0 0;max-width:560px}
+.boundary svg{display:block;width:100%;height:auto}
+.boundary .fr{fill:color-mix(in srgb,var(--blue) 7%,transparent);stroke:var(--blue)}
+.boundary text{font:13.5px var(--font-ui);fill:var(--text)}
+.boundary .cap{font-weight:600;font-size:14px;fill:var(--blue)}
+.boundary .cap2{font-size:12.5px;fill:var(--dim)}
+.boundary .pill{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.boundary .pill.o{fill:none;stroke-dasharray:5 4}
+.boundary .wire{stroke:var(--line);stroke-width:2;stroke-dasharray:5 5;fill:none}
+.boundary .sw rect{fill:var(--line)}
+.boundary .sw circle{fill:var(--dim)}
+.boundary .note{margin:8px 0 0}
+
+.plans article{position:relative;overflow:hidden}
+.plans article>*:not(.deco){position:relative}
+.deco{position:absolute;right:-6px;bottom:-6px;width:190px;height:190px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;opacity:.12}
+.closing{padding-block:clamp(72px,9vw,128px)}
