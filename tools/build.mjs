@@ -1,4 +1,6 @@
-// Builds the blog (blog/src/*.md -> blog/*.html, blog/posts.json) and the licence page (account.html).
+// Builds every page except the home page (index.html is written by hand): how it works, pricing, privacy and security,
+// the licence page, the blog (blog/src/*.md -> blog/*.html, blog/posts.json) and the four policy pages
+// (legal/src/*.html, kept as they come from the extension repo, -> privacy.html, terms.html, refunds.html, security.html).
 // No dependencies: run `node tools/build.mjs` and commit the output. Cloudflare Pages serves the files as they are.
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -6,42 +8,42 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = 'https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo';
+const BUY = 'https://buy.stripe.com/28E9AV2NFbxI3N3fOfa3u01';
 const API = 'https://kontrol-license.plingwood.workers.dev';
 const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const out = (file, html) => writeFileSync(join(ROOT, file), html);
 
+// ---------------------------------------------------------------- markdown (the small subset the posts use)
 function inline(text) {
   return esc(text)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, u) => (/^(\/|https:\/\/|mailto:)/.test(u) ? `<a href="${u}">${t}</a>` : m));
 }
-
-// The small subset the posts use: ## and ### headings, paragraphs, - lists, **bold**, `code`, [links](url).
 function markdown(src) {
-  const out = [], toc = [];
+  const html = [], toc = [];
   let list = false, para = [];
-  const flush = () => { if (para.length) { out.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
-  const closeList = () => { if (list) { out.push('</ul>'); list = false; } };
+  const flush = () => { if (para.length) { html.push(`<p>${inline(para.join(' '))}</p>`); para = []; } };
+  const closeList = () => { if (list) { html.push('</ul>'); list = false; } };
   for (const line of src.split('\n')) {
     let m;
     if ((m = line.match(/^(##|###) (.+)$/))) {
       flush(); closeList();
       const id = slugify(m[2]), level = m[1].length;
       if (level === 2) toc.push({ id, text: m[2] });
-      out.push(`<h${level} id="${id}">${inline(m[2])} <a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${level}>`);
+      html.push(`<h${level} id="${id}">${inline(m[2])} <a class="anchor" href="#${id}" aria-label="Link to this section">#</a></h${level}>`);
     } else if ((m = line.match(/^- (.+)$/))) {
-      flush(); if (!list) { out.push('<ul class="plain">'); list = true; }
-      out.push(`<li>${inline(m[1])}</li>`);
+      flush(); if (!list) { html.push('<ul class="plain">'); list = true; }
+      html.push(`<li>${inline(m[1])}</li>`);
     } else if (!line.trim()) { flush(); closeList(); }
     else para.push(line.trim());
   }
   flush(); closeList();
-  return { html: out.join('\n'), toc };
+  return { html: html.join('\n'), toc };
 }
-
 function frontMatter(raw) {
   const m = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!m) throw new Error('missing front matter');
@@ -51,6 +53,66 @@ function frontMatter(raw) {
   return { meta, body: m[2] };
 }
 
+// ---------------------------------------------------------------- shared graphics
+const CHIP = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
+`;
+const GRID = '<g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>';
+const PAGE_TRACES = `<svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${GRID}
+    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
+    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
+    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
+    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
+  </svg>`;
+// A chip with traces running out to both sides, and floating labels around it (decorative).
+const heroArt = (floats = []) => `<div class="stage heroart" aria-hidden="true">
+      <svg class="chipart" viewBox="0 0 420 260" focusable="false">
+        <use href="#chip" class="chipuse c" x="135" y="55" width="150" height="150"/>
+        <g class="trace c"><path d="M154 109H100L70 79H12"/><circle cx="12" cy="79" r="5"/></g>
+        <g class="trace g"><path d="M154 151H100L70 181H12"/><circle cx="12" cy="181" r="5"/></g>
+        <g class="trace g"><path d="M266 109H320L350 79H408"/><circle cx="408" cy="79" r="5"/></g>
+        <g class="trace c"><path d="M266 151H320L350 181H408"/><circle cx="408" cy="181" r="5"/></g>
+        <g class="pulse c"><path d="M154 109H100L70 79H12"/></g><g class="pulse g"><path d="M266 151H320L350 181H408"/></g>
+      </svg>
+      ${floats.map((f, i) => `<div class="float f${i + 1}">${f}</div>`).join('')}
+    </div>`;
+const tick = '<span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
+const dotRed = '<span class="rdot"></span>';
+
+// Illustrations reused from the home page.
+const VIS = {
+  build: `<div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="8" y="8" width="224" height="134" rx="10"/><path class="ln" d="M8 34h224"/><circle class="d" cx="22" cy="21" r="3.5"/><circle class="d" cx="34" cy="21" r="3.5"/><circle class="d" cx="46" cy="21" r="3.5"/>
+<rect class="el b" x="30" y="56" width="84" height="30" rx="7"/><path class="ln" d="M30 106h130M30 120h96"/>
+<path class="cur" d="M96 82l22 10-9 3 5 9-5 3-5-9-6 6z"/>
+<path class="dash" d="M200 60c-20 6-40 4-62 24"/>
+<g class="recpill"><rect x="150" y="42" width="72" height="22" rx="11"/><circle cx="164" cy="53" r="4.5"/><text x="174" y="57">Recording</text></g></svg></div>`,
+  run: `<div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="row"><circle class="okc" cx="34" cy="38" r="10"/><path class="okp" d="M29 38l4 4 7-8"/><rect class="bar" x="54" y="33" width="88" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="75" r="10"/><path class="okp" d="M29 75l4 4 7-8"/><rect class="bar" x="54" y="70" width="64" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="112" r="10"/><path class="okp" d="M29 112l4 4 7-8"/><rect class="bar" x="54" y="107" width="76" height="10" rx="5"/></g>
+<circle class="clk" cx="188" cy="75" r="34"/><path class="clk h" d="M188 55v20l14 9"/>
+<path class="arr" d="M156 52a38 38 0 0 1 64-6M220 98a38 38 0 0 1-64 6"/><path class="arr" d="M222 34v14h-14M154 116v-14h14"/></svg></div>`,
+  told: `<div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="82" y="8" width="76" height="134" rx="14"/><path class="ln" d="M108 20h24"/>
+<rect class="note" x="92" y="40" width="56" height="34" rx="8"/><circle class="rd" cx="103" cy="52" r="4"/><path class="ln" d="M112 52h28M100 64h40"/>
+<rect class="note f" x="92" y="82" width="56" height="26" rx="8"/><path class="ln" d="M100 95h40"/>
+<path class="wave" d="M60 70a28 28 0 0 0 0 20M48 62a42 42 0 0 0 0 36M180 70a28 28 0 0 1 0 20M192 62a42 42 0 0 1 0 36"/></svg></div>`,
+  seats: `<div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="dev"><rect class="fr" x="12" y="30" width="62" height="84" rx="9"/><rect class="scr" x="20" y="40" width="46" height="52" rx="4"/><path class="ln" d="M28 104h30"/><circle class="okc" cx="43" cy="66" r="10"/><path class="okp" d="M38 66l4 4 7-8"/></g>
+<g class="dev"><rect class="fr" x="89" y="30" width="62" height="84" rx="9"/><rect class="scr" x="97" y="40" width="46" height="52" rx="4"/><path class="ln" d="M105 104h30"/><circle class="okc" cx="120" cy="66" r="10"/><path class="okp" d="M115 66l4 4 7-8"/></g>
+<g class="dev free"><rect class="fr" x="166" y="30" width="62" height="84" rx="9"/><rect class="scr" x="174" y="40" width="46" height="52" rx="4"/><path class="ln" d="M182 104h30"/></g>
+<text class="cap" x="120" y="138" text-anchor="middle">One key, up to three devices</text></svg></div>`,
+  shield: `<div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<path class="fr" d="M120 12l54 18v40c0 32-22 54-54 68-32-14-54-36-54-68V30z"/>
+<rect class="el b" x="98" y="62" width="44" height="34" rx="7"/><path class="lock" d="M106 62v-9a14 14 0 0 1 28 0v9"/><circle class="rd2" cx="120" cy="79" r="4.5"/><path class="ln" d="M120 83v7"/></svg></div>`,
+};
+
+// ---------------------------------------------------------------- page shell
 function shell({ file, title, desc, body, script }) {
   const nav = NAV.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
@@ -64,7 +126,7 @@ function shell({ file, title, desc, body, script }) {
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
     <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/kontrol-wordmark.png"><img src="/images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
@@ -86,32 +148,217 @@ ${body}
 `;
 }
 
+// A short night band at the top of an inner page: eyebrow, title, lead, optional art on the right.
+const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<section class="band night page-hero">
+  ${PAGE_TRACES}
+  <div class="wrap${art ? ' split' : ''}">
+    <div class="copy">
+      ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+      <h1>${title}</h1>
+      ${lead ? `<p class="lead">${lead}</p>` : ''}
+      ${extra}
+    </div>
+    ${art}
+  </div>
+</section>`;
+
+const closingBand = (title, lead) => `<section class="band night closing">
+  <svg class="traces" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <use href="#chip" class="chipuse c" x="40" y="130" width="170" height="170"/><g class="trace c"><path d="M200 215H280L310 185H400"/><circle cx="400" cy="185" r="5"/></g><g class="trace c"><path d="M200 245H270L300 275H380"/><circle cx="380" cy="275" r="5"/></g>
+    <use href="#chip" class="chipuse g" x="1230" y="130" width="170" height="170"/><g class="trace g"><path d="M1240 215H1160L1130 185H1040"/><circle cx="1040" cy="185" r="5"/></g><g class="trace g"><path d="M1240 245H1170L1140 275H1060"/><circle cx="1060" cy="275" r="5"/></g>
+    <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
+  </svg>
+  <div class="wrap">
+    <h2>${title}</h2>
+    <p class="lead">${lead}</p>
+    <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a></p>
+  </div>
+</section>`;
+
 const fmtDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const readingMinutes = (text) => Math.max(1, Math.round(text.split(/\s+/).length / 220));
+const tagChips = (tags) => tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('');
 
-// ---- blog
+// ---------------------------------------------------------------- how it works
+const step = (n, title, copy, vis, rev) => `<section class="band${n % 2 ? '' : ' tinted'}">
+  <div class="wrap split${rev ? ' rev' : ''}">
+    <div class="copy">
+      <div class="stepnum" aria-hidden="true">${n}</div>
+      <h2 class="section-title">${title}</h2>
+      ${copy}
+    </div>
+    ${vis}
+  </div>
+</section>`;
+out('how-it-works.html', shell({
+  file: '/how-it-works', title: 'How KONTROL works', desc: 'Build a scenario, run it, get told when it breaks. KONTROL runs in your own Chrome browser.',
+  body: [
+    pageHero({
+      eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
+      lead: 'A scenario is a list of steps KONTROL performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
+      art: heroArt([`${dotRed}Recording`, `${tick}<span>Scenario saved</span>`, 'Run on a loop']),
+    }),
+    step(1, 'Build a scenario', `<p class="lead">Use the recorder to capture what you do on a page, or add steps yourself. Every step type is available in the free version.</p>
+      <ul class="plain"><li>Pro adds logic steps: If/Else, While, Break, Stop Loop and Run Scenario.</li><li>Pro also adds the Workflow editor, to arrange them.</li></ul>`, VIS.build, false),
+    step(2, 'Run it', `<ul class="plain">
+      <li><strong>Once:</strong> run a scenario a single time. Run Now, Test and Debug work on anything, on any plan.</li>
+      <li><strong>Loop:</strong> repeat it. Free allows up to three Loops at once, at least 5 minutes between runs. Pro goes down to 15 seconds.</li>
+      <li><strong>Schedule (Pro):</strong> run at set times.</li>
+      <li><strong>Video (Pro):</strong> record a video of a run so you can see what happened.</li></ul>`, VIS.run, true),
+    step(3, 'Get told', `<p class="lead">Results and metrics are kept in the extension. Notifications tell you when something fails.</p>
+      <ul class="plain"><li>Send alerts to your phone, or to a webhook you set up.</li><li>Control KONTROL from your phone.</li><li>AI features are off by default and use your own key.</li></ul>`, VIS.told, false),
+    closingBand('Try it on your own site.', 'Install it, record one scenario, and see what it tells you.'),
+  ].join('\n'),
+}));
+
+// ---------------------------------------------------------------- pricing
+const CHECK = '<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 8h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
+const ROWS = [['Every step type', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 0, 1]];
+out('pricing.html', shell({
+  file: '/pricing', title: 'KONTROL pricing', desc: 'KONTROL Standard is free. KONTROL Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  body: [
+    pageHero({
+      eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
+      lead: 'No subscription. One key covers up to three of your devices.',
+      art: heroArt(['$29, one-off', `${tick}<span>No subscription</span>`, 'Free for 30 days, inside KONTROL']),
+    }),
+    `<section class="band"><div class="wrap">
+  <div class="plans">
+    <article>
+      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="14"/><path d="M60 8v20M60 92v20M8 60h20M92 60h20"/></svg>
+      <h2>Standard</h2><p class="price">Free</p>
+      <ul class="plain"><li>Every step type and the recorder</li><li>Run Now, Test and Debug of anything</li><li>Results, metrics and notifications</li><li>Phone remote control and AI features</li><li>Up to three Loops at once</li></ul>
+      <p class="actions"><a class="btn" href="${STORE}">Add to Chrome</a></p>
+    </article>
+    <article class="pro">
+      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="60" r="24"/><circle cx="40" cy="60" r="8"/><path d="M64 60h48M96 60v16M108 60v10"/></svg>
+      <h2>Pro</h2><p class="price">$29 <span>one-off, no subscription</span></p>
+      <ul class="plain"><li>Scheduled runs</li><li>More Loops, down to 15 seconds</li><li>Video recording of runs</li><li>The Workflow editor and logic steps</li><li>One key for up to three of your devices</li></ul>
+      <p class="actions"><a class="btn primary" href="${BUY}">Buy Pro</a></p>
+      <p class="note">Refundable within 30 days. See the <a href="/refunds">refund policy</a>. You can also try Pro free for 30 days from inside KONTROL, in the Upgrade window.</p>
+    </article>
+  </div>
+</div></section>`,
+    `<section class="band tinted"><div class="wrap">
+  <h2 class="section-title">What is in each plan</h2>
+  <div class="tablecard"><div class="tablewrap"><table>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Standard</th><th scope="col">Pro</th></tr></thead>
+    <tbody>${ROWS.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${cell(b)}</td><td>${cell(c)}</td></tr>`).join('')}</tbody>
+  </table></div></div>
+</div></section>`,
+    closingBand('Start free.', 'Install it, build a scenario, and upgrade only if you need schedules, faster Loops or video.'),
+  ].join('\n'),
+}));
+
+// ---------------------------------------------------------------- privacy and security
+const boundary = `<figure class="boundary" aria-label="Scenarios, results and settings stay inside your browser. Each way out is its own switch.">
+        <svg viewBox="0 0 520 230" aria-hidden="true">
+          <rect class="fr" x="8" y="8" width="300" height="214" rx="16"/>
+          <text class="cap" x="26" y="34">Your browser</text>
+          <rect class="pill" x="26" y="52" width="120" height="34" rx="9"/><text x="40" y="74">Scenarios</text>
+          <rect class="pill" x="160" y="52" width="130" height="34" rx="9"/><text x="174" y="74">Results</text>
+          <rect class="pill" x="26" y="100" width="120" height="34" rx="9"/><text x="40" y="122">Settings</text>
+          <rect class="pill" x="160" y="100" width="130" height="34" rx="9"/><text x="174" y="122">Metrics</text>
+          <text class="cap2" x="26" y="196">Nothing here is sent anywhere.</text>
+          <g class="out"><path class="wire" d="M308 62h60M308 115h60M308 168h60"/>
+            <g class="sw"><rect x="334" y="54" width="22" height="14" rx="7"/><circle cx="341" cy="61" r="4.5"/></g>
+            <g class="sw"><rect x="334" y="107" width="22" height="14" rx="7"/><circle cx="341" cy="114" r="4.5"/></g>
+            <g class="sw"><rect x="334" y="160" width="22" height="14" rx="7"/><circle cx="341" cy="167" r="4.5"/></g>
+            <rect class="pill o" x="368" y="44" width="144" height="36" rx="9"/><text x="382" y="67">Phone alerts</text>
+            <rect class="pill o" x="368" y="97" width="144" height="36" rx="9"/><text x="382" y="120">Webhooks</text>
+            <rect class="pill o" x="368" y="150" width="144" height="36" rx="9"/><text x="382" y="173">AI, your own key</text></g>
+        </svg>
+        <figcaption class="note">An illustration. Each way out has its own switch, and they start off.</figcaption>
+      </figure>`;
+out('privacy-and-security.html', shell({
+  file: '/privacy-and-security', title: 'Privacy and security in KONTROL', desc: 'What KONTROL can send off your computer, when, and how to report a security problem.',
+  body: [
+    pageHero({
+      eyebrow: 'Privacy and security', title: 'What leaves your computer, <span class="accent">and when.</span>',
+      lead: 'KONTROL runs in your browser and does not run in the background of ordinary browsing. The only things that leave your computer are the ones below. The same list is shown inside KONTROL, in Settings, under "What leaves this computer".',
+      art: heroArt(['Runs in your browser', `${tick}<span>No analytics or trackers</span>`, 'Every send is listed']),
+    }),
+    `<section class="band"><div class="wrap split">
+    <div class="copy"><h2 class="section-title">Your data stays where you made it</h2>
+      <p class="lead">Scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
+      <p>The table below is the whole list.</p></div>
+    ${boundary}
+  </div></section>`,
+    `<section class="band tinted"><div class="wrap">
+  <h2 class="section-title">What can leave your computer</h2>
+  <div class="tablecard">${readFileSync(join(ROOT, 'content/privacy-table.html'), 'utf8')}</div>
+</div></section>`,
+    `<section class="band"><div class="wrap split top">
+    <div class="copy"><h2 class="section-title">This website</h2>
+      <p class="lead">This website does not use analytics, trackers or cookies.</p>
+      <p>The one place it sends anything is the <a href="/account">licence page</a>: when you press Look up or Release seat, your licence key (and, for a release, the reference of the seat) goes to <code>kontrol-license.plingwood.workers.dev</code>, the same service the extension uses. The page keeps the key in memory only and forgets it when you close or reload it.</p>
+      <p>The full <a href="/privacy">privacy policy</a> is on its own page.</p></div>
+    <div class="copy"><h2 class="section-title">Reporting a security problem</h2>
+      <p class="lead">Email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a> with "Security" in the subject, and please keep details private until it is fixed.</p>
+      <p>Scope and what to expect are on the <a href="/security">security page</a>.</p>
+      ${VIS.shield}</div>
+  </div></section>`,
+  ].join('\n'),
+}));
+
+// ---------------------------------------------------------------- the licence page
+out('account.html', shell({
+  file: '/account', title: 'Your KONTROL licence', desc: 'Look up a KONTROL licence key to see which devices hold a seat and free one.', script: '/js/account.js',
+  body: [
+    pageHero({
+      eyebrow: 'Your licence', title: 'See your seats, <span class="accent">free one.</span>',
+      lead: 'Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.',
+      art: heroArt(['One key', `${tick}<span>Up to three devices</span>`, 'Nothing stored here']),
+    }),
+    `<section class="band"><div class="wrap">
+  <div class="split">
+    <form id="lookup" class="card" data-api="${API}" novalidate>
+      <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
+      <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
+      <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
+    </form>
+    ${VIS.seats}
+  </div>
+  <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
+  <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
+</div></section>`,
+    `<section class="band tinted"><div class="wrap">
+  <h2 class="section-title">Other things you may need</h2>
+  <ul class="plain wide">
+    <li>Your key was shown on the page you reached after buying.</li>
+    <li>A refund within 30 days: see the <a href="/refunds">refund policy</a>.</li>
+    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KONTROL.</li>
+  </ul>
+</div></section>`,
+  ].join('\n'),
+}));
+
+// ---------------------------------------------------------------- the blog
 const posts = readdirSync(join(ROOT, 'blog/src')).filter((f) => f.endsWith('.md')).map((f) => {
   const { meta, body } = frontMatter(readFileSync(join(ROOT, 'blog/src', f), 'utf8'));
   return { slug: f.replace(/\.md$/, ''), ...meta, minutes: readingMinutes(body), ...markdown(body) };
 }).sort((a, b) => b.date.localeCompare(a.date));
 
-const tagChips = (tags) => tags.map((t) => `<span class="tag">${esc(t)}</span>`).join('');
-
 for (const p of posts) {
-  const toc = p.toc.length > 1 ? `<nav class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain">${p.toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ul></nav>` : '';
-  const body = `<article class="hero"><div class="wrap prose">
-  <p class="note"><a href="/blog/">Blog</a></p>
-  <h1>${esc(p.title)}</h1>
-  <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read · ${tagChips(p.tags)}</p>
+  const toc = p.toc.length > 1 ? `<aside class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain">${p.toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ul></aside>` : '';
+  out(`blog/${p.slug}.html`, shell({
+    file: '/blog/', title: `${p.title} - KONTROL blog`, desc: p.summary, script: '/js/blog.js',
+    body: [
+      pageHero({ eyebrow: '<a href="/blog/">Blog</a>', title: esc(p.title), lead: esc(p.summary), extra: `<p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read · ${tagChips(p.tags)}</p>` }),
+      `<section class="band"><div class="wrap post-layout">
+  <article class="prose-body">
+    ${p.html}
+    <p class="actions"><button class="btn" type="button" data-copy-link>Copy link</button> <a class="btn primary" href="${STORE}">Add to Chrome</a></p>
+    <p class="note"><a href="/blog/">All posts</a></p>
+  </article>
   ${toc}
-  ${p.html}
-  <p class="actions"><button class="btn" type="button" data-copy-link>Copy link</button> <a class="btn primary" href="${STORE}">Add to Chrome</a></p>
-  <p class="note"><a href="/blog/">All posts</a></p>
-</div></article>`;
-  writeFileSync(join(ROOT, 'blog', `${p.slug}.html`), shell({ file: '/blog/', title: `${p.title} - KONTROL blog`, desc: p.summary, body, script: '/js/blog.js' }));
+</div></section>`,
+    ].join('\n'),
+  }));
 }
-
-writeFileSync(join(ROOT, 'blog/posts.json'), JSON.stringify(posts.map(({ slug, title, date, tags, summary, minutes }) => ({ slug, title, date, tags, summary, minutes })), null, 2) + '\n');
+out('blog/posts.json', JSON.stringify(posts.map(({ slug, title, date, tags, summary, minutes }) => ({ slug, title, date, tags, summary, minutes })), null, 2) + '\n');
 
 const allTags = [...new Set(posts.flatMap((p) => p.tags))].sort();
 const list = posts.map((p) => `<li class="post" data-tags="${esc(p.tags.join(','))}" data-text="${esc((p.title + ' ' + p.summary + ' ' + p.tags.join(' ')).toLowerCase())}">
@@ -119,47 +366,43 @@ const list = posts.map((p) => `<li class="post" data-tags="${esc(p.tags.join(','
     <p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read · ${tagChips(p.tags)}</p>
     <p>${esc(p.summary)}</p>
   </li>`).join('\n  ');
-writeFileSync(join(ROOT, 'blog/index.html'), shell({
-  file: '/blog/', title: 'KONTROL blog', desc: 'Plain notes on how KONTROL works, what it sends, and what each plan includes.',
-  script: '/js/blog.js',
-  body: `<section class="hero"><div class="wrap">
-  <h1>Blog</h1>
-  <p class="lead">Plain notes on how KONTROL works.</p>
-  <div class="filters" id="filters" hidden>
-    <label class="field"><span>Search posts</span><input type="search" id="q" autocomplete="off" placeholder="For example: loop, privacy"></label>
-    <div class="chips" role="group" aria-label="Filter by tag">${allTags.map((t) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
-    <p class="note" id="count" role="status" aria-live="polite"></p>
-  </div>
-</div></section>
-<section><div class="wrap">
+out('blog/index.html', shell({
+  file: '/blog/', title: 'KONTROL blog', desc: 'Plain notes on how KONTROL works, what it sends, and what each plan includes.', script: '/js/blog.js',
+  body: [
+    pageHero({
+      eyebrow: 'Blog', title: 'Plain notes on <span class="accent">how KONTROL works.</span>',
+      extra: `<div class="filters" id="filters" hidden>
+      <label class="field"><span>Search posts</span><input type="search" id="q" autocomplete="off" placeholder="For example: loop, privacy"></label>
+      <div class="chips" role="group" aria-label="Filter by tag">${allTags.map((t) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
+      <p class="note" id="count" role="status" aria-live="polite"></p>
+    </div>`,
+      art: heroArt(['Privacy', 'Plans', `${tick}<span>No tracking here</span>`]),
+    }),
+    `<section class="band"><div class="wrap">
   <ul class="posts" id="posts">
   ${list}
   </ul>
   <p class="note" id="none" hidden>No posts match. Clear the search or pick another tag.</p>
 </div></section>`,
+  ].join('\n'),
 }));
 
-// ---- licence page
-writeFileSync(join(ROOT, 'account.html'), shell({
-  file: '/account', title: 'Your KONTROL licence', desc: 'Look up a KONTROL licence key to see which devices hold a seat and free one.',
-  script: '/js/account.js',
-  body: `<section class="hero"><div class="wrap prose">
-  <h1>Your licence</h1>
-  <p class="lead">Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.</p>
-  <form id="lookup" class="tint" data-api="${API}" novalidate>
-    <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
-    <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
-    <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
-  </form>
-  <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
-  <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
-  <h2>Other things you may need</h2>
-  <ul class="plain">
-    <li>Your key was shown on the page you reached after buying.</li>
-    <li>A refund within 30 days: see the <a href="/refunds">refund policy</a>.</li>
-    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KONTROL.</li>
-  </ul>
-</div></section>`,
-}));
+// ---------------------------------------------------------------- the policy pages: the extension repo's text, in the site's shell
+for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['terms', 'terms.html', '/terms'], ['refunds', 'refunds.html', '/refunds'], ['security', 'security.html', '/security']]) {
+  const raw = readFileSync(join(ROOT, 'legal/src', `${src}.html`), 'utf8');
+  const title = raw.match(/<title>(.*?)<\/title>/s)[1];
+  const desc = raw.match(/<meta name="description" content="(.*?)">/s)[1];
+  const main = raw.match(/<main>([\s\S]*?)<\/main>/)[1];
+  const h1 = main.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+  const updated = (main.match(/<p class="updated">([\s\S]*?)<\/p>/) || [, ''])[1];
+  const rest = main.replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<p class="updated">[\s\S]*?<\/p>/, '');
+  out(file, shell({
+    file: route, title, desc,
+    body: [
+      pageHero({ eyebrow: 'Legal', title: h1, lead: updated }),
+      `<section class="band"><div class="wrap legal">${rest}</div></section>`,
+    ].join('\n'),
+  }));
+}
 
-console.log(`built ${posts.length} posts, blog index, account page`);
+console.log(`built how it works, pricing, privacy and security, licence page, ${posts.length} posts, blog index and 4 policy pages`);

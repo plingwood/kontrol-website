@@ -5,39 +5,114 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How KONTROL works</title>
 <meta name="description" content="Build a scenario, run it, get told when it breaks. KONTROL runs in your own Chrome browser.">
-<link rel="icon" href="images/logo32.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="/images/logo32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="index.html"><picture><source media="(prefers-color-scheme: dark)" srcset="images/kontrol-wordmark.png"><img src="images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
-    <nav aria-label="Main"><a href="index.html">Home</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="pricing.html">Pricing</a><a href="privacy-and-security.html">Privacy and security</a><a href="/blog/">Blog</a><a href="/account">Your licence</a></nav>
+    <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/kontrol-wordmark.png"><img src="/images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/how-it-works" aria-current="page">How it works</a><a href="/pricing">Pricing</a><a href="/privacy-and-security">Privacy and security</a><a href="/blog/">Blog</a><a href="/account">Your licence</a></nav>
     <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a>
   </div>
 </header>
 <main id="main">
-
-<section class="hero"><div class="wrap">
-  <h1>How it works</h1>
-  <p class="lead">A scenario is a list of steps KONTROL performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.</p>
-</div></section>
-<section><div class="wrap">
-  <h2>1. Build a scenario</h2>
-  <p>Use the recorder to capture what you do on a page, or add steps yourself. Every step type is available in the free version. Pro adds logic steps (If/Else, While, Break, Stop Loop and Run Scenario) and the Workflow editor to arrange them.</p>
-  <h2>2. Run it</h2>
-  <ul class="plain">
-    <li><strong>Once:</strong> run a scenario a single time. Run Now, Test and Debug work on anything, on any plan.</li>
-    <li><strong>Loop:</strong> repeat it. Free allows up to three Loops at once, at least 5 minutes between runs. Pro goes down to 15 seconds.</li>
-    <li><strong>Schedule (Pro):</strong> run at set times.</li>
-    <li><strong>Video (Pro):</strong> record a video of a run so you can see what happened.</li>
-  </ul>
-  <h2>3. Get told</h2>
-  <p>Results and metrics are kept in the extension. Notifications tell you when something fails. You can send alerts to your phone or to a webhook you set up, and control KONTROL from your phone. AI features are off by default and use your own key.</p>
-  <p class="actions"><a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
-</div></section>
-
+<section class="band night page-hero">
+  <svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>
+    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
+    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
+    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
+    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
+  </svg>
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">How it works</p>
+      <h1>Build it. <span class="accent">Run it.</span> Get told.</h1>
+      <p class="lead">A scenario is a list of steps KONTROL performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.</p>
+      
+    </div>
+    <div class="stage heroart" aria-hidden="true">
+      <svg class="chipart" viewBox="0 0 420 260" focusable="false">
+        <use href="#chip" class="chipuse c" x="135" y="55" width="150" height="150"/>
+        <g class="trace c"><path d="M154 109H100L70 79H12"/><circle cx="12" cy="79" r="5"/></g>
+        <g class="trace g"><path d="M154 151H100L70 181H12"/><circle cx="12" cy="181" r="5"/></g>
+        <g class="trace g"><path d="M266 109H320L350 79H408"/><circle cx="408" cy="79" r="5"/></g>
+        <g class="trace c"><path d="M266 151H320L350 181H408"/><circle cx="408" cy="181" r="5"/></g>
+        <g class="pulse c"><path d="M154 109H100L70 79H12"/></g><g class="pulse g"><path d="M266 151H320L350 181H408"/></g>
+      </svg>
+      <div class="float f1"><span class="rdot"></span>Recording</div><div class="float f2"><span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>Scenario saved</span></div><div class="float f3">Run on a loop</div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="stepnum" aria-hidden="true">1</div>
+      <h2 class="section-title">Build a scenario</h2>
+      <p class="lead">Use the recorder to capture what you do on a page, or add steps yourself. Every step type is available in the free version.</p>
+      <ul class="plain"><li>Pro adds logic steps: If/Else, While, Break, Stop Loop and Run Scenario.</li><li>Pro also adds the Workflow editor, to arrange them.</li></ul>
+    </div>
+    <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="8" y="8" width="224" height="134" rx="10"/><path class="ln" d="M8 34h224"/><circle class="d" cx="22" cy="21" r="3.5"/><circle class="d" cx="34" cy="21" r="3.5"/><circle class="d" cx="46" cy="21" r="3.5"/>
+<rect class="el b" x="30" y="56" width="84" height="30" rx="7"/><path class="ln" d="M30 106h130M30 120h96"/>
+<path class="cur" d="M96 82l22 10-9 3 5 9-5 3-5-9-6 6z"/>
+<path class="dash" d="M200 60c-20 6-40 4-62 24"/>
+<g class="recpill"><rect x="150" y="42" width="72" height="22" rx="11"/><circle cx="164" cy="53" r="4.5"/><text x="174" y="57">Recording</text></g></svg></div>
+  </div>
+</section>
+<section class="band tinted">
+  <div class="wrap split rev">
+    <div class="copy">
+      <div class="stepnum" aria-hidden="true">2</div>
+      <h2 class="section-title">Run it</h2>
+      <ul class="plain">
+      <li><strong>Once:</strong> run a scenario a single time. Run Now, Test and Debug work on anything, on any plan.</li>
+      <li><strong>Loop:</strong> repeat it. Free allows up to three Loops at once, at least 5 minutes between runs. Pro goes down to 15 seconds.</li>
+      <li><strong>Schedule (Pro):</strong> run at set times.</li>
+      <li><strong>Video (Pro):</strong> record a video of a run so you can see what happened.</li></ul>
+    </div>
+    <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="row"><circle class="okc" cx="34" cy="38" r="10"/><path class="okp" d="M29 38l4 4 7-8"/><rect class="bar" x="54" y="33" width="88" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="75" r="10"/><path class="okp" d="M29 75l4 4 7-8"/><rect class="bar" x="54" y="70" width="64" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="112" r="10"/><path class="okp" d="M29 112l4 4 7-8"/><rect class="bar" x="54" y="107" width="76" height="10" rx="5"/></g>
+<circle class="clk" cx="188" cy="75" r="34"/><path class="clk h" d="M188 55v20l14 9"/>
+<path class="arr" d="M156 52a38 38 0 0 1 64-6M220 98a38 38 0 0 1-64 6"/><path class="arr" d="M222 34v14h-14M154 116v-14h14"/></svg></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="stepnum" aria-hidden="true">3</div>
+      <h2 class="section-title">Get told</h2>
+      <p class="lead">Results and metrics are kept in the extension. Notifications tell you when something fails.</p>
+      <ul class="plain"><li>Send alerts to your phone, or to a webhook you set up.</li><li>Control KONTROL from your phone.</li><li>AI features are off by default and use your own key.</li></ul>
+    </div>
+    <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="82" y="8" width="76" height="134" rx="14"/><path class="ln" d="M108 20h24"/>
+<rect class="note" x="92" y="40" width="56" height="34" rx="8"/><circle class="rd" cx="103" cy="52" r="4"/><path class="ln" d="M112 52h28M100 64h40"/>
+<rect class="note f" x="92" y="82" width="56" height="26" rx="8"/><path class="ln" d="M100 95h40"/>
+<path class="wave" d="M60 70a28 28 0 0 0 0 20M48 62a42 42 0 0 0 0 36M180 70a28 28 0 0 1 0 20M192 62a42 42 0 0 1 0 36"/></svg></div>
+  </div>
+</section>
+<section class="band night closing">
+  <svg class="traces" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <use href="#chip" class="chipuse c" x="40" y="130" width="170" height="170"/><g class="trace c"><path d="M200 215H280L310 185H400"/><circle cx="400" cy="185" r="5"/></g><g class="trace c"><path d="M200 245H270L300 275H380"/><circle cx="380" cy="275" r="5"/></g>
+    <use href="#chip" class="chipuse g" x="1230" y="130" width="170" height="170"/><g class="trace g"><path d="M1240 215H1160L1130 185H1040"/><circle cx="1040" cy="185" r="5"/></g><g class="trace g"><path d="M1240 245H1170L1140 275H1060"/><circle cx="1060" cy="275" r="5"/></g>
+    <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
+  </svg>
+  <div class="wrap">
+    <h2>Try it on your own site.</h2>
+    <p class="lead">Install it, record one scenario, and see what it tells you.</p>
+    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+  </div>
+</section>
 </main>
 <footer class="site">
   <div class="wrap foot">

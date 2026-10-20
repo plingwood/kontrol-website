@@ -2,38 +2,48 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KONTROL security: reporting a vulnerability</title>
 <meta name="description" content="How to report a security problem in KONTROL.">
-<style>
-  :root { color-scheme: light dark; --bg: #f5f6f8; --panel: #ffffff; --ink: #1b1f29; --dim: #596074; --line: #dde1e8; --accent: #2457c5; --soft: #eef2fa; --ok: #1d7a4a; --ok-soft: #e9f5ee; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #12151b; --panel: #1a1e26; --ink: #e8ebf1; --dim: #a1a9ba; --line: #2b313d; --accent: #6b9cf2; --soft: #1f2634; --ok: #5ec48f; --ok-soft: #1a2a23; } }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
-  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
-  .updated { color: var(--dim); margin: 0 0 28px; font-size: 14px; }
-  h2 { font-size: 19px; margin: 36px 0 8px; }
-  p { margin: 0 0 12px; }
-  ul { margin: 0 0 12px; padding-left: 22px; }
-  li { margin: 0 0 6px; }
-  a { color: var(--accent); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-  code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
-  .summary { background: var(--ok-soft); border-left: 3px solid var(--ok); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 8px; }
-  .summary strong { color: var(--ok); }
-  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
-  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  th { font-size: 13px; color: var(--dim); background: var(--soft); font-weight: 600; }
-  tr:last-child td { border-bottom: 0; }
-  td:first-child { font-weight: 600; white-space: nowrap; }
-  @media (max-width: 620px) { td:first-child { white-space: normal; } table { font-size: 14px; } }
-</style>
+<link rel="icon" href="/images/logo32.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<main>
-  <h1>Reporting a security problem</h1>
-  <p class="updated">Applies to the KONTROL Chrome extension and the services that go with it. Last updated 3 October 2026.</p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/kontrol-wordmark.png"><img src="/images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/how-it-works">How it works</a><a href="/pricing">Pricing</a><a href="/privacy-and-security">Privacy and security</a><a href="/blog/">Blog</a><a href="/account">Your licence</a></nav>
+    <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a>
+  </div>
+</header>
+<main id="main">
+<section class="band night page-hero">
+  <svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>
+    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
+    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
+    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
+    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow">Legal</p>
+      <h1>Reporting a security problem</h1>
+      <p class="lead">Applies to the KONTROL Chrome extension and the services that go with it. Last updated 3 October 2026.</p>
+      
+    </div>
+    
+  </div>
+</section>
+<section class="band"><div class="wrap legal">
+  
+  
 
   <p class="summary"><strong>In short:</strong> if you think you have found a security problem in KONTROL, please email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a>. Tell us privately first and give us a reasonable chance to fix it before you share it more widely.</p>
 
@@ -73,6 +83,13 @@
 
   <h2>6. Machine-readable version</h2>
   <p>This page is also published as <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
+</div></section>
 </main>
+<footer class="site">
+  <div class="wrap foot">
+    <p><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">KONTROL on the Chrome Web Store</a></p>
+    <p class="links"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+  </div>
+</footer>
 </body>
 </html>

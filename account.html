@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
@@ -18,18 +24,52 @@
   </div>
 </header>
 <main id="main">
-<section class="hero"><div class="wrap prose">
-  <h1>Your licence</h1>
-  <p class="lead">Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.</p>
-  <form id="lookup" class="tint" data-api="https://kontrol-license.plingwood.workers.dev" novalidate>
-    <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
-    <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
-    <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
-  </form>
+<section class="band night page-hero">
+  <svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>
+    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
+    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
+    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
+    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
+  </svg>
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">Your licence</p>
+      <h1>See your seats, <span class="accent">free one.</span></h1>
+      <p class="lead">Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.</p>
+      
+    </div>
+    <div class="stage heroart" aria-hidden="true">
+      <svg class="chipart" viewBox="0 0 420 260" focusable="false">
+        <use href="#chip" class="chipuse c" x="135" y="55" width="150" height="150"/>
+        <g class="trace c"><path d="M154 109H100L70 79H12"/><circle cx="12" cy="79" r="5"/></g>
+        <g class="trace g"><path d="M154 151H100L70 181H12"/><circle cx="12" cy="181" r="5"/></g>
+        <g class="trace g"><path d="M266 109H320L350 79H408"/><circle cx="408" cy="79" r="5"/></g>
+        <g class="trace c"><path d="M266 151H320L350 181H408"/><circle cx="408" cy="181" r="5"/></g>
+        <g class="pulse c"><path d="M154 109H100L70 79H12"/></g><g class="pulse g"><path d="M266 151H320L350 181H408"/></g>
+      </svg>
+      <div class="float f1">One key</div><div class="float f2"><span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span>Up to three devices</span></div><div class="float f3">Nothing stored here</div>
+    </div>
+  </div>
+</section>
+<section class="band"><div class="wrap">
+  <div class="split">
+    <form id="lookup" class="card" data-api="https://kontrol-license.plingwood.workers.dev" novalidate>
+      <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
+      <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
+      <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
+    </form>
+    <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="dev"><rect class="fr" x="12" y="30" width="62" height="84" rx="9"/><rect class="scr" x="20" y="40" width="46" height="52" rx="4"/><path class="ln" d="M28 104h30"/><circle class="okc" cx="43" cy="66" r="10"/><path class="okp" d="M38 66l4 4 7-8"/></g>
+<g class="dev"><rect class="fr" x="89" y="30" width="62" height="84" rx="9"/><rect class="scr" x="97" y="40" width="46" height="52" rx="4"/><path class="ln" d="M105 104h30"/><circle class="okc" cx="120" cy="66" r="10"/><path class="okp" d="M115 66l4 4 7-8"/></g>
+<g class="dev free"><rect class="fr" x="166" y="30" width="62" height="84" rx="9"/><rect class="scr" x="174" y="40" width="46" height="52" rx="4"/><path class="ln" d="M182 104h30"/></g>
+<text class="cap" x="120" y="138" text-anchor="middle">One key, up to three devices</text></svg></div>
+  </div>
   <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
   <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
-  <h2>Other things you may need</h2>
-  <ul class="plain">
+</div></section>
+<section class="band tinted"><div class="wrap">
+  <h2 class="section-title">Other things you may need</h2>
+  <ul class="plain wide">
     <li>Your key was shown on the page you reached after buying.</li>
     <li>A refund within 30 days: see the <a href="/refunds">refund policy</a>.</li>
     <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KONTROL.</li>
