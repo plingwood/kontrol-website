@@ -1,0 +1,35 @@
+[
+  {
+    "slug": "once-loop-or-schedule",
+    "title": "Run a scenario once, on a loop or on a schedule",
+    "date": "2026-10-20",
+    "tags": [
+      "how-to",
+      "scenarios"
+    ],
+    "summary": "The three ways KONTROL can run a check, and which plan each one needs.",
+    "minutes": 1
+  },
+  {
+    "slug": "standard-or-pro",
+    "title": "What is free in KONTROL and what is Pro",
+    "date": "2026-10-20",
+    "tags": [
+      "pricing",
+      "plans"
+    ],
+    "summary": "Building, testing and debugging are free. Unattended runs and power authoring are Pro, for a one-off $29.",
+    "minutes": 1
+  },
+  {
+    "slug": "what-leaves-your-computer",
+    "title": "What leaves your computer when you use KONTROL",
+    "date": "2026-10-20",
+    "tags": [
+      "privacy",
+      "trust"
+    ],
+    "summary": "Every way KONTROL can send something elsewhere is on one list, shown inside the product. Here is how to read it.",
+    "minutes": 1
+  }
+]
