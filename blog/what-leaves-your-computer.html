@@ -9,6 +9,12 @@
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
@@ -18,12 +24,26 @@
   </div>
 </header>
 <main id="main">
-<article class="hero"><div class="wrap prose">
-  <p class="note"><a href="/blog/">Blog</a></p>
-  <h1>What leaves your computer when you use KONTROL</h1>
-  <p class="meta"><time datetime="2026-10-20">20 October 2026</time> · 1 min read · <span class="tag">privacy</span><span class="tag">trust</span></p>
-  <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain"><li><a href="#where-to-find-the-list">Where to find the list</a></li><li><a href="#what-is-on-it">What is on it</a></li><li><a href="#nothing-runs-in-the-background-of-ordinary-browsing">Nothing runs in the background of ordinary browsing</a></li><li><a href="#a-receipt-kept-locally">A receipt, kept locally</a></li></ul></nav>
-  <p>KONTROL runs in your own browser. Your scenarios, results and settings stay there. A few features do send something to another service, and each one is listed in one place so you never have to guess.</p>
+<section class="band night page-hero">
+  <svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>
+    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
+    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
+    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
+    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="copy">
+      <p class="eyebrow"><a href="/blog/">Blog</a></p>
+      <h1>What leaves your computer when you use KONTROL</h1>
+      <p class="lead">Every way KONTROL can send something elsewhere is on one list, shown inside the product. Here is how to read it.</p>
+      <p class="meta"><time datetime="2026-10-20">20 October 2026</time> · 1 min read · <span class="tag">privacy</span><span class="tag">trust</span></p>
+    </div>
+    
+  </div>
+</section>
+<section class="band"><div class="wrap post-layout">
+  <article class="prose-body">
+    <p>KONTROL runs in your own browser. Your scenarios, results and settings stay there. A few features do send something to another service, and each one is listed in one place so you never have to guess.</p>
 <h2 id="where-to-find-the-list">Where to find the list <a class="anchor" href="#where-to-find-the-list" aria-label="Link to this section">#</a></h2>
 <p>Open Settings in KONTROL and choose &quot;What leaves this computer&quot;. The same list is on the <a href="/privacy-and-security">privacy and security page</a> of this site, and in the <a href="/privacy">privacy policy</a>.</p>
 <h2 id="what-is-on-it">What is on it <a class="anchor" href="#what-is-on-it" aria-label="Link to this section">#</a></h2>
@@ -40,9 +60,11 @@
 <p>When no scenario is running in a tab, KONTROL does not run in that tab or send anything because of it. The checks you build run when you start them, or when you set them to run on a loop or a schedule.</p>
 <h2 id="a-receipt-kept-locally">A receipt, kept locally <a class="anchor" href="#a-receipt-kept-locally" aria-label="Link to this section">#</a></h2>
 <p>KONTROL keeps a local receipt of what it sent: the host, the size and the result. It does not keep the address beyond the host, a query string, a body or a screenshot. You can clear it in Settings.</p>
-  <p class="actions"><button class="btn" type="button" data-copy-link>Copy link</button> <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
-  <p class="note"><a href="/blog/">All posts</a></p>
-</div></article>
+    <p class="actions"><button class="btn" type="button" data-copy-link>Copy link</button> <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+    <p class="note"><a href="/blog/">All posts</a></p>
+  </article>
+  <aside class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain"><li><a href="#where-to-find-the-list">Where to find the list</a></li><li><a href="#what-is-on-it">What is on it</a></li><li><a href="#nothing-runs-in-the-background-of-ordinary-browsing">Nothing runs in the background of ordinary browsing</a></li><li><a href="#a-receipt-kept-locally">A receipt, kept locally</a></li></ul></aside>
+</div></section>
 </main>
 <footer class="site">
   <div class="wrap foot">

@@ -1,0 +1,13 @@
+<div class="tablewrap"><table class="wide">
+    <thead><tr><th scope="col">Channel</th><th scope="col">Sent to</th><th scope="col">What is sent</th><th scope="col">When</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Licence check</th><td><code>kontrol-license.plingwood.workers.dev</code></td><td>Your licence key, a random device identifier and your browser's name, such as Chrome. Not your name, email or browsing.</td><td>When you redeem or release a key, and when KONTROL re-checks it, which only happens if you have a key. Also once if you press Start trial, which sends only the random device identifier.</td></tr>
+      <tr><th scope="row">Suggestion box</th><td><code>kontrol-suggestions.plingwood.workers.dev</code></td><td>The text you write, and your email address if you choose to give one.</td><td>Only when you press send.</td></tr>
+      <tr><th scope="row">News</th><td><code>kontrol-news.plingwood.workers.dev</code></td><td>Nothing about you or your scenarios. A read-only request; as with any web request, the service sees your IP address.</td><td>When you open the news panel, and once a day when you open the Workspace, to show a dot when there is something new. You can turn that off.</td></tr>
+      <tr><th scope="row">Phone alerts and commands</th><td><code>ntfy.sh</code></td><td>Alert messages (a scenario's name and why it failed) posted to the topic you chose. Commands you send to that topic are read back.</td><td>When an alert is sent, and about every minute while phone commands are on.</td></tr>
+      <tr><th scope="row">Webhooks</th><td>The addresses you entered</td><td>The alert message, to the address you gave an alert rule (Slack, Discord, Teams or your own server).</td><td>When a rule with a webhook fires.</td></tr>
+      <tr><th scope="row">AI features</th><td><code>api.anthropic.com</code></td><td>Straight from your browser to Anthropic with your own key. Depending on the feature: a failed step's description, message and screenshot, summary figures of recent runs, or the goal, title, address and visible elements of the page you are drafting on.</td><td>Only when you use an AI feature. Off by default.</td></tr>
+      <tr><th scope="row">Send a request step</th><td>The addresses in your steps</td><td>The request you wrote, with the headers and body you gave it, straight from your browser to that address.</td><td>Only when a scenario containing the step runs.</td></tr>
+      <tr><th scope="row">No broken links check</th><td>The links on the page</td><td>A request for each link on the page you check (HEAD, then GET if refused), with no cookies and nothing from the page.</td><td>Only when a scenario containing the check runs.</td></tr>
+    </tbody>
+  </table></div>
