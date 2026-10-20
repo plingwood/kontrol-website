@@ -8,7 +8,13 @@
 <link rel="icon" href="images/logo32.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
@@ -19,29 +25,236 @@
 </header>
 <main id="main">
 
-<section class="hero"><div class="wrap">
-  <h1>Know when your website breaks, without a QA team or a subscription.</h1>
-  <p class="lead">KONTROL is a Chrome extension. Build a scenario by recording it or by listing steps, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own browser.</p>
-  <p class="actions"><a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a> <a class="btn" href="pricing.html">See plans</a></p>
-  <p class="note">Free to install. Pro is a one-off $29, no subscription.</p>
-</div></section>
-<section><div class="wrap">
-  <h2>Three steps</h2>
-  <div class="cols">
-    <div class="tint"><h3>Build</h3><p>Record yourself using the site, or assemble steps by hand. Every step type is in the free version.</p></div>
-    <div class="tint"><h3>Run</h3><p>Run it once, on a loop, or on a schedule (Pro). Run Now, Test and Debug work on any scenario.</p></div>
-    <div class="tint"><h3>Get told</h3><p>See results and metrics in the extension, get notifications, or have alerts sent to your phone.</p></div>
+<section class="band night hero-split">
+  <svg class="traces" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 510h1440M0 595h1440M0 680h1440M0 0v680M120 0v680M240 0v680M360 0v680M480 0v680M600 0v680M720 0v680M840 0v680M960 0v680M1080 0v680M1200 0v680M1320 0v680M1440 0v680"/></g>
+    <g class="trace c"><path d="M1440 90H1180L1140 130H900L860 170H700"/><circle cx="700" cy="170" r="5"/></g>
+    <g class="trace g"><path d="M1440 590H1260L1220 550H980L940 510H760"/><circle cx="760" cy="510" r="5"/></g>
+    <g class="trace g"><path d="M1440 40H1000L970 70H820"/><circle cx="820" cy="70" r="5"/></g>
+    <g class="trace c"><path d="M1440 640H1100L1070 610H880"/><circle cx="880" cy="610" r="5"/></g>
+    
+    
+    <g class="pulse c"><path d="M1440 90H1180L1140 130H900L860 170H700"/></g>
+    <g class="pulse g"><path d="M1440 590H1260L1220 550H980L940 510H760"/></g>
+  </svg>
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">KONTROL, a Chrome extension. Free to install.</p>
+      <h1>Record it once.<br><span class="accent">Know when it breaks.</span></h1>
+      <p class="sub">No QA team. No subscription.</p>
+      <p class="lead">Build a scenario by recording it or by listing steps. Run it once, on a loop or on a schedule, and get told when it fails. All of it runs in your own browser.</p>
+      <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a> <a class="btn big" href="pricing.html">See plans</a></p>
+      <p class="note">Pro is a one-off $29. One key covers up to three of your devices.</p>
+    </div>
+
+    <div class="stage">
+      <div class="float rec" aria-hidden="true"><span class="rdot"></span>Recording</div>
+      <div class="float loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4"/></svg>Loop, every 5 minutes</div>
+      <div class="float ok" aria-hidden="true"><span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><strong>Checkout, as a guest</strong><br>All 6 steps passed</span></div>
+      <figure class="run" aria-label="An example run of a scenario, with one failed step">
+      <figcaption class="run-bar">
+        <span class="dot fail" aria-hidden="true"></span>
+        <span class="run-name">Checkout, as a guest</span>
+        <span class="run-tag">Example run</span>
+      </figcaption>
+      <ol class="steps">
+        <li style="--i:0"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Go to <code>https://shop.example/</code></span><span class="t">0.8 s</span><span class="sr">Passed</span></li>
+        <li style="--i:1"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Click <code>[data-test="add-to-cart"]</code></span><span class="t">0.2 s</span><span class="sr">Passed</span></li>
+        <li style="--i:2"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Click <code>#checkout</code></span><span class="t">0.3 s</span><span class="sr">Passed</span></li>
+        <li style="--i:3"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Type into <code>input[name="email"]</code></span><span class="t">0.4 s</span><span class="sr">Passed</span></li>
+        <li style="--i:4" class="bad"><span class="mk fail" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="what">Check that "Order confirmed" is visible<small>Not found after 10 s</small></span><span class="t">10.0 s</span><span class="sr">Failed</span></li>
+        <li style="--i:5" class="skip-row"><span class="mk skipped" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></span><span class="what">Take a screenshot</span><span class="t">Skipped</span></li>
+      </ol>
+      <div class="alert" role="note">
+        <svg class="ic-phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        <span><strong>Sent to your phone:</strong> "Checkout, as a guest" failed at step 5.</span>
+      </div>
+    </figure>
+    </div>
   </div>
-  <p><a href="how-it-works.html">How it works</a></p>
-</div></section>
-<section><div class="wrap">
-  <h2>Nothing leaves your computer unless you turn it on</h2>
-  <p>Scenarios, results and settings stay in your browser. KONTROL lists every way it can send something elsewhere, in plain words, inside the product. <a href="privacy-and-security.html">See the list</a>.</p>
-</div></section>
-<section><div class="wrap">
-  <h2>Free, with an optional Pro</h2>
-  <p>The free version has every step type, the recorder, results, notifications, phone remote control, AI features and Loops. Pro adds schedules, faster Loops, video recording of runs, the Workflow editor and logic steps. You can try Pro free for 30 days from inside KONTROL. <a href="pricing.html">Compare plans</a>.</p>
-</div></section>
+</section>
+
+<section class="band tinted">
+  <div class="wrap">
+    <h2 class="section-title">Build it. Run it. Get told.</h2>
+    <div class="trio line">
+      <article>
+        <div class="num" aria-hidden="true">1</div>
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="8" y="8" width="224" height="134" rx="10"/><path class="ln" d="M8 34h224"/><circle class="d" cx="22" cy="21" r="3.5"/><circle class="d" cx="34" cy="21" r="3.5"/><circle class="d" cx="46" cy="21" r="3.5"/>
+<rect class="el b" x="30" y="56" width="84" height="30" rx="7"/><path class="ln" d="M30 106h130M30 120h96"/>
+<path class="cur" d="M96 82l22 10-9 3 5 9-5 3-5-9-6 6z"/>
+<path class="dash" d="M200 60c-20 6-40 4-62 24"/>
+<g class="recpill"><rect x="150" y="42" width="72" height="22" rx="11"/><circle cx="164" cy="53" r="4.5"/><text x="174" y="57">Recording</text></g></svg></div>
+        <h3>Build</h3>
+        <p>Record yourself using the site, or list the steps by hand. Every step type is in the free version.</p>
+      </article>
+      <article>
+        <div class="num" aria-hidden="true">2</div>
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="row"><circle class="okc" cx="34" cy="38" r="10"/><path class="okp" d="M29 38l4 4 7-8"/><rect class="bar" x="54" y="33" width="88" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="75" r="10"/><path class="okp" d="M29 75l4 4 7-8"/><rect class="bar" x="54" y="70" width="64" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="112" r="10"/><path class="okp" d="M29 112l4 4 7-8"/><rect class="bar" x="54" y="107" width="76" height="10" rx="5"/></g>
+<circle class="clk" cx="188" cy="75" r="34"/><path class="clk h" d="M188 55v20l14 9"/>
+<path class="arr" d="M156 52a38 38 0 0 1 64-6M220 98a38 38 0 0 1-64 6"/><path class="arr" d="M222 34v14h-14M154 116v-14h14"/></svg></div>
+        <h3>Run</h3>
+        <p>Once, on a loop, or on a schedule. Run Now, Test and Debug work on anything, on any plan.</p>
+      </article>
+      <article>
+        <div class="num" aria-hidden="true">3</div>
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<rect class="fr" x="82" y="8" width="76" height="134" rx="14"/><path class="ln" d="M108 20h24"/>
+<rect class="note" x="92" y="40" width="56" height="34" rx="8"/><circle class="rd" cx="103" cy="52" r="4"/><path class="ln" d="M112 52h28M100 64h40"/>
+<rect class="note f" x="92" y="82" width="56" height="26" rx="8"/><path class="ln" d="M100 95h40"/>
+<path class="wave" d="M60 70a28 28 0 0 0 0 20M48 62a42 42 0 0 0 0 36M180 70a28 28 0 0 1 0 20M192 62a42 42 0 0 1 0 36"/></svg></div>
+        <h3>Get told</h3>
+        <p>Results and metrics stay in the extension. Notifications, your phone or a webhook tell you when something fails.</p>
+      </article>
+    </div>
+    <p class="more"><a href="how-it-works.html">How it works</a></p>
+  </div>
+</section>
+
+<section class="band night">
+  <svg class="traces dim" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <use href="#chip" class="chipuse c" x="10" y="360" width="150" height="150"/><g class="trace c"><path d="M150 440H280L320 400H600"/><circle cx="600" cy="400" r="5"/></g>
+    <use href="#chip" class="chipuse g" x="1290" y="20" width="150" height="150"/><g class="trace g"><path d="M1305 100H1180L1140 140H820"/><circle cx="820" cy="140" r="5"/></g>
+  </svg>
+  <div class="wrap">
+    <h2 class="section-title">Everything you need to watch a site</h2>
+    <ol class="rail">
+      <li>
+        <span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="4" rx="1.5"/><rect x="4" y="10" width="16" height="4" rx="1.5"/><rect x="4" y="16" width="16" height="4" rx="1.5"/></svg></span>
+        <h3>No-code automation</h3>
+        <p>Record yourself using the site, or list the steps by hand. There is no code to write.</p>
+      </li>
+      <li>
+        <span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l12 6.5-5.2 1.6L11 18z"/></svg></span>
+        <h3>Real browser interactions</h3>
+        <p>Clicks, typing, hovering and navigation, performed in your own Chrome.</p>
+      </li>
+      <li>
+        <span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.7 2.7L16 9.5"/></svg></span>
+        <h3>Assertions and replays</h3>
+        <p>Check that what should be on the page is there, then replay the scenario whenever you like.</p>
+      </li>
+      <li>
+        <span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/></svg></span>
+        <h3>AI-assisted debugging</h3>
+        <p>Off by default. With your own key, AI can help work out why a step failed.</p>
+      </li>
+      <li>
+        <span class="node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19V11M12 19V5M18 19v-6"/></svg></span>
+        <h3>Live metrics and reporting</h3>
+        <p>Results and metrics for every run stay in the extension, with notifications when something fails.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split rev">
+    <div class="copy">
+      <h2 class="section-title">Run it when you need it</h2>
+      <p class="lead">A scenario can run once while you work on it, repeat on a loop, or run at set times.</p>
+      <ul class="plain">
+        <li><strong>Free:</strong> up to three Loops at once, at least five minutes apart.</li>
+        <li><strong>Pro:</strong> more Loops, as often as every 15 seconds, and scheduled runs.</li>
+      </ul>
+    </div>
+    <figure class="timeline" aria-label="When a scenario can run: once, on a loop, or on a schedule">
+      <div class="lane"><span class="lane-name">Once</span><span class="track"><i class="tick" style="left:8%"></i></span></div>
+      <div class="lane"><span class="lane-name">Loop</span><span class="track"><i class="tick" style="left:6%"></i><i class="tick" style="left:22%"></i><i class="tick" style="left:38%"></i><i class="tick bad" style="left:54%"></i><i class="tick" style="left:70%"></i><i class="tick" style="left:86%"></i></span></div>
+      <div class="lane"><span class="lane-name">Schedule <span class="pill">Pro</span></span><span class="track"><i class="tick" style="left:20%"></i><i class="tick" style="left:60%"></i><b class="lbl" style="left:20%">Morning</b><b class="lbl" style="left:60%">After lunch</b></span></div>
+      <figcaption class="note">An illustration. The red tick is a run that failed and told you.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tinted">
+  <div class="wrap split">
+    <div class="copy">
+      <h2 class="section-title">Nothing leaves your computer unless you turn it on</h2>
+      <p class="lead">Scenarios, results and settings stay in your browser. KONTROL lists every way it can send something elsewhere, in plain words, inside the product. It does not run in the background of ordinary browsing.</p>
+      <p><a href="privacy-and-security.html">See the full list</a></p>
+      <figure class="boundary" aria-label="Scenarios, results and settings stay inside your browser. Each way out is its own switch.">
+        <svg viewBox="0 0 520 230" aria-hidden="true">
+          <rect class="fr" x="8" y="8" width="300" height="214" rx="16"/>
+          <text class="cap" x="26" y="34">Your browser</text>
+          <rect class="pill" x="26" y="52" width="120" height="34" rx="9"/><text x="40" y="74">Scenarios</text>
+          <rect class="pill" x="160" y="52" width="130" height="34" rx="9"/><text x="174" y="74">Results</text>
+          <rect class="pill" x="26" y="100" width="120" height="34" rx="9"/><text x="40" y="122">Settings</text>
+          <rect class="pill" x="160" y="100" width="130" height="34" rx="9"/><text x="174" y="122">Metrics</text>
+          <text class="cap2" x="26" y="196">Nothing here is sent anywhere.</text>
+          <g class="out"><path class="wire" d="M308 62h60M308 115h60M308 168h60"/>
+            <g class="sw"><rect x="334" y="54" width="22" height="14" rx="7"/><circle cx="341" cy="61" r="4.5"/></g>
+            <g class="sw"><rect x="334" y="107" width="22" height="14" rx="7"/><circle cx="341" cy="114" r="4.5"/></g>
+            <g class="sw"><rect x="334" y="160" width="22" height="14" rx="7"/><circle cx="341" cy="167" r="4.5"/></g>
+            <rect class="pill o" x="368" y="44" width="144" height="36" rx="9"/><text x="382" y="67">Phone alerts</text>
+            <rect class="pill o" x="368" y="97" width="144" height="36" rx="9"/><text x="382" y="120">Webhooks</text>
+            <rect class="pill o" x="368" y="150" width="144" height="36" rx="9"/><text x="382" y="173">AI, your own key</text></g>
+        </svg>
+        <figcaption class="note">An illustration. Each way out has its own switch, and they start off.</figcaption>
+      </figure>
+    </div>
+    <ul class="ledger" aria-label="Some of the ways KONTROL can send something, and when">
+      <li><span class="k">Licence check</span><span class="v">Only if you have a licence key</span></li>
+      <li><span class="k">AI features</span><span class="v">Off by default, with your own key</span></li>
+      <li><span class="k">Phone alerts</span><span class="v">Only if you set a topic</span></li>
+      <li><span class="k">Webhooks</span><span class="v">Only for rules where you entered an address</span></li>
+      <li><span class="k">Suggestion box</span><span class="v">Only when you press send</span></li>
+      <li><span class="k">News</span><span class="v">A read-only request, nothing about you</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="section-title">Free, with an optional Pro</h2>
+    <div class="plans">
+      <article>
+        <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="14"/><path d="M60 8v20M60 92v20M8 60h20M92 60h20"/></svg>
+        <h3>Standard</h3>
+        <p class="price">Free</p>
+        <ul class="plain">
+          <li>Every step type and the recorder</li>
+          <li>Run Now, Test and Debug of anything</li>
+          <li>Results, metrics and notifications</li>
+          <li>Phone remote control and AI features</li>
+          <li>Up to three Loops at once</li>
+        </ul>
+        <p class="actions"><a class="btn" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+      </article>
+      <article class="pro">
+        <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="60" r="24"/><circle cx="40" cy="60" r="8"/><path d="M64 60h48M96 60v16M108 60v10"/></svg>
+        <h3>Pro</h3>
+        <p class="price">$29 <span>one-off, no subscription</span></p>
+        <ul class="plain">
+          <li>Scheduled runs</li>
+          <li>More Loops, down to 15 seconds</li>
+          <li>Video recording of runs</li>
+          <li>The Workflow editor and logic steps</li>
+          <li>One key for up to three of your devices</li>
+        </ul>
+        <p class="actions"><a class="btn primary" href="https://buy.stripe.com/28E9AV2NFbxI3N3fOfa3u01">Buy Pro</a></p>
+        <p class="note">Or try Pro free for 30 days from inside KONTROL. Refundable within 30 days.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band night closing">
+  <svg class="traces" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <use href="#chip" class="chipuse c" x="40" y="130" width="170" height="170"/><g class="trace c"><path d="M200 215H280L310 185H400"/><circle cx="400" cy="185" r="5"/></g><g class="trace c"><path d="M200 245H270L300 275H380"/><circle cx="380" cy="275" r="5"/></g>
+    <use href="#chip" class="chipuse g" x="1230" y="130" width="170" height="170"/><g class="trace g"><path d="M1240 215H1160L1130 185H1040"/><circle cx="1040" cy="185" r="5"/></g><g class="trace g"><path d="M1240 245H1170L1140 275H1060"/><circle cx="1060" cy="275" r="5"/></g>
+    <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
+  </svg>
+  <div class="wrap">
+    <h2>Point it at your own site.</h2>
+    <p class="lead">Install it, record one scenario, and see what it tells you.</p>
+    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+  </div>
+</section>
 
 </main>
 <footer class="site">
