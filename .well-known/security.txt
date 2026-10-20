@@ -1,0 +1,7 @@
+# KONTROL security contact (RFC 9116). Served at https://kontrol-privacy.plingwood.workers.dev/.well-known/security.txt
+# Renew the Expires date before it passes: a test fails 30 days ahead of it.
+Contact: mailto:kontrolapplication@gmail.com
+Expires: 2027-09-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://kontrol-privacy.plingwood.workers.dev/.well-known/security.txt
+Policy: https://kontrol-privacy.plingwood.workers.dev/security

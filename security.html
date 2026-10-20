@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KONTROL security: reporting a vulnerability</title>
+<meta name="description" content="How to report a security problem in KONTROL.">
+<style>
+  :root { color-scheme: light dark; --bg: #f5f6f8; --panel: #ffffff; --ink: #1b1f29; --dim: #596074; --line: #dde1e8; --accent: #2457c5; --soft: #eef2fa; --ok: #1d7a4a; --ok-soft: #e9f5ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #12151b; --panel: #1a1e26; --ink: #e8ebf1; --dim: #a1a9ba; --line: #2b313d; --accent: #6b9cf2; --soft: #1f2634; --ok: #5ec48f; --ok-soft: #1a2a23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  .updated { color: var(--dim); margin: 0 0 28px; font-size: 14px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  .summary { background: var(--ok-soft); border-left: 3px solid var(--ok); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 8px; }
+  .summary strong { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--dim); background: var(--soft); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 620px) { td:first-child { white-space: normal; } table { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Reporting a security problem</h1>
+  <p class="updated">Applies to the KONTROL Chrome extension and the services that go with it. Last updated 3 October 2026.</p>
+
+  <p class="summary"><strong>In short:</strong> if you think you have found a security problem in KONTROL, please email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a>. Tell us privately first and give us a reasonable chance to fix it before you share it more widely.</p>
+
+  <h2>1. How to report</h2>
+  <ul>
+    <li>Email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a> with "Security" in the subject.</li>
+    <li>Say what you found, where, and the steps to reproduce it. A short proof of concept helps. Include the KONTROL version (Settings, or the extension's page in Chrome) and your Chrome version.</li>
+    <li>Please do not put details in a public place (an issue, a review, social media) until it is fixed.</li>
+    <li>The suggestion box in KONTROL is not a safe place for this: use email.</li>
+  </ul>
+
+  <h2>2. What is in scope</h2>
+  <ul>
+    <li>The KONTROL Chrome extension: for example, a way for a web page to read or change KONTROL's stored data, run something with the extension's permissions, or reach a stored licence key or Anthropic API key.</li>
+    <li>KONTROL's own services: the licence service, the suggestion service, and the pages that describe KONTROL (privacy policy, terms, refunds, this page).</li>
+    <li>Ways to get a licence you did not pay for, or to use another person's licence key.</li>
+  </ul>
+
+  <h2>3. What is not in scope</h2>
+  <ul>
+    <li>Denial-of-service, load testing, spam, or social engineering of KONTROL's owner or its users.</li>
+    <li>Problems in services we do not run (Stripe, Anthropic, ntfy.sh, Resend, Cloudflare, Chrome itself). Please report those to their owners.</li>
+    <li>Reports from automated scanners with no demonstrated impact, and missing headers or settings with no practical attack.</li>
+    <li>The practice site, which is static and holds nothing.</li>
+  </ul>
+
+  <h2>4. What to expect</h2>
+  <ul>
+    <li>We will reply within 7 days to say we have it, and keep you updated as we look into it.</li>
+    <li>We will fix real problems as quickly as we reasonably can, and tell you when it is fixed.</li>
+    <li>If you would like credit, we will name you (or your handle) in the release notes. If you would rather stay anonymous, say so.</li>
+    <li>KONTROL is a small product and has no paid bug bounty at this time.</li>
+  </ul>
+
+  <h2>5. Doing this safely</h2>
+  <p>Please test only against your own installation and your own data, do not access or change other people's data, and stop as soon as you have shown the problem. If you act in good faith and follow this page, we will not take action against you for the research.</p>
+
+  <h2>6. Machine-readable version</h2>
+  <p>This page is also published as <a href="/.well-known/security.txt"><code>/.well-known/security.txt</code></a>.</p>
+</main>
+</body>
+</html>
