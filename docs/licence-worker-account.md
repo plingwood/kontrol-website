@@ -2,7 +2,7 @@
 
 The website's `/account` page calls two endpoints that the licence worker (`cloudflare-worker/kontrol-license-worker.js` in the `plingwood/kontrol` repo) does not have yet. Until they are deployed the page says "The licence service does not offer this lookup yet."
 
-This is a change to the licence service, so it is kept here for the owner to land in the extension repo (with its tests, SETUP.md and the rate rules) rather than being applied from this repo.
+This is a change to the licence service. It is built, with tests, a SETUP.md note and the rate rules, on the `claude/licence-account-endpoints` branch of `plingwood/kontrol`. It is live only once that branch is merged and `kontrol-license-worker.js` is pasted into the Cloudflare Worker again (SETUP.md, section 1).
 
 ## Contract
 
