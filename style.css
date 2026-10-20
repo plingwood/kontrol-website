@@ -89,3 +89,4 @@ button.btn{font:inherit;font-weight:600;cursor:pointer}
 #result:focus{outline:none}
 #lookup{margin:20px 0}
 @media (max-width:560px){.ref{display:none}}
+.brand img{display:block;height:28px;width:auto}

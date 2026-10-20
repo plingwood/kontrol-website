@@ -67,7 +67,7 @@ function shell({ file, title, desc, body, script }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/images/logo32.svg" alt="" width="26" height="26"><span>KONTROL</span></a>
+    <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/kontrol-wordmark.png"><img src="/images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
     <nav aria-label="Main">${nav}</nav>
     <a class="btn primary" href="${STORE}">Add to Chrome</a>
   </div>
