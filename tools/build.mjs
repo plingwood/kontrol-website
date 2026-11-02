@@ -2,7 +2,7 @@
 // the licence page, the blog (blog/src/*.md -> blog/*.html, blog/posts.json) and the four policy pages
 // (legal/src/*.html, kept as they come from the extension repo, -> privacy.html, terms.html, refunds.html, security.html).
 // No dependencies: run `node tools/build.mjs` and commit the output. Cloudflare Pages serves the files as they are.
-import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -14,7 +14,14 @@ const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pri
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const out = (file, html) => writeFileSync(join(ROOT, file), html);
+// Every page is written as <name>/index.html and linked as /<name>/, which any static host serves (no clean-URL feature needed).
+// Hosts that do offer clean URLs redirect /<name> to /<name>/, so old links keep working.
+const ROUTES = ['how-it-works', 'pricing', 'privacy-and-security', 'account', 'privacy', 'terms', 'refunds', 'security'];
+const fixLinks = (html) => html
+  .replace(new RegExp(`href="/(${ROUTES.join('|')})"`, 'g'), 'href="/$1/"')
+  .replace(/href="\/blog\/([a-z0-9-]+)"/g, 'href="/blog/$1/"');
+const pretty = (f) => (/(^|\/)index\.html$/.test(f) ? f : f.replace(/\.html$/, '/index.html'));
+const out = (file, html) => { const f = join(ROOT, pretty(file)); mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, fixLinks(html)); };
 
 // ---------------------------------------------------------------- markdown (the small subset the posts use)
 function inline(text) {
