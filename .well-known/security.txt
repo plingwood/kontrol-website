@@ -1,7 +1,7 @@
-# KONTROL security contact (RFC 9116). Served at https://lingwoodsoftware.com/.well-known/security.txt
+# KONTROL security contact (RFC 9116). Served at https://kontrolcore.com/.well-known/security.txt
 # Renew the Expires date before it passes.
 Contact: mailto:kontrolapplication@gmail.com
 Expires: 2027-09-30T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://lingwoodsoftware.com/.well-known/security.txt
-Policy: https://lingwoodsoftware.com/security
+Canonical: https://kontrolcore.com/.well-known/security.txt
+Policy: https://kontrolcore.com/security/
