@@ -65,7 +65,7 @@ const CHIP = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 <symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
 <rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
 <path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
-<path class="k" d="M68 62v36M68 80l22-18M68 80l22 18"/></g></symbol>
+<path class="gem" d="M80 64l13 7.5v17L80 96l-13-7.5v-17z"/></g></symbol>
 </defs></svg>
 `;
 const GRID = '<g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>';
@@ -129,14 +129,15 @@ function shell({ file, title, desc, body, script }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<link rel="icon" href="/images/logo32.svg" type="image/svg+xml">
+<link rel="icon" href="/images/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/favicon-180.png">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><picture><source media="(prefers-color-scheme: dark)" srcset="/images/kontrol-wordmark.png"><img src="/images/kontrol-wordmark-dark.png" alt="KONTROL" width="108" height="28"></picture></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <nav aria-label="Main">${nav}</nav>
     <a class="btn primary" href="${STORE}">Add to Chrome</a>
   </div>
@@ -146,8 +147,8 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <p><a href="${STORE}">KONTROL on the Chrome Web Store</a></p>
-    <p class="links"><a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
 </body>
@@ -176,6 +177,7 @@ const closingBand = (title, lead) => `<section class="band night closing">
     <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
   </svg>
   <div class="wrap">
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a></p>
@@ -198,11 +200,11 @@ const step = (n, title, copy, vis, rev) => `<section class="band${n % 2 ? '' : '
   </div>
 </section>`;
 out('how-it-works.html', shell({
-  file: '/how-it-works', title: 'How KONTROL works', desc: 'Build a scenario, run it, get told when it breaks. KONTROL runs in your own Chrome browser.',
+  file: '/how-it-works', title: 'How KontrolCore works', desc: 'Build a scenario, run it, get told when it breaks. KontrolCore runs in your own Chrome browser.',
   body: [
     pageHero({
       eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
-      lead: 'A scenario is a list of steps KONTROL performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
+      lead: 'A scenario is a list of steps KontrolCore performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
       art: heroArt([`${dotRed}Recording`, `${tick}<span>Scenario saved</span>`, 'Run on a loop']),
     }),
     step(1, 'Build a scenario', `<p class="lead">Use the recorder to capture what you do on a page, or add steps yourself. Every step type is available in the free version.</p>
@@ -213,7 +215,7 @@ out('how-it-works.html', shell({
       <li><strong>Schedule (Pro):</strong> run at set times.</li>
       <li><strong>Video (Pro):</strong> record a video of a run so you can see what happened.</li></ul>`, VIS.run, true),
     step(3, 'Get told', `<p class="lead">Results and metrics are kept in the extension. Notifications tell you when something fails.</p>
-      <ul class="plain"><li>Send alerts to your phone, or to a webhook you set up.</li><li>Control KONTROL from your phone.</li><li>AI features are off by default and use your own key.</li></ul>`, VIS.told, false),
+      <ul class="plain"><li>Send alerts to your phone, or to a webhook you set up.</li><li>Control KontrolCore from your phone.</li><li>AI features are off by default and use your own key.</li></ul>`, VIS.told, false),
     closingBand('Try it on your own site.', 'Install it, record one scenario, and see what it tells you.'),
   ].join('\n'),
 }));
@@ -224,12 +226,12 @@ const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d
 const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
 const ROWS = [['Every step type', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 0, 1]];
 out('pricing.html', shell({
-  file: '/pricing', title: 'KONTROL pricing', desc: 'KONTROL Standard is free. KONTROL Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  file: '/pricing', title: 'KontrolCore pricing', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
   body: [
     pageHero({
       eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
       lead: 'No subscription. One key covers up to three of your devices.',
-      art: heroArt(['$29, one-off', `${tick}<span>No subscription</span>`, 'Free for 30 days, inside KONTROL']),
+      art: heroArt(['$29, one-off', `${tick}<span>No subscription</span>`, 'Free for 30 days, inside KontrolCore']),
     }),
     `<section class="band"><div class="wrap">
   <div class="plans">
@@ -244,7 +246,7 @@ out('pricing.html', shell({
       <h2>Pro</h2><p class="price">$29 <span>one-off, no subscription</span></p>
       <ul class="plain"><li>Scheduled runs</li><li>More Loops, down to 15 seconds</li><li>Video recording of runs</li><li>The Workflow editor and logic steps</li><li>One key for up to three of your devices</li></ul>
       <p class="actions"><a class="btn primary" href="${BUY}">Buy Pro</a></p>
-      <p class="note">Refundable within 30 days. See the <a href="/refunds">refund policy</a>. You can also try Pro free for 30 days from inside KONTROL, in the Upgrade window.</p>
+      <p class="note">Refundable within 30 days. See the <a href="/refunds">refund policy</a>. You can also try Pro free for 30 days from inside KontrolCore, in the Upgrade window.</p>
     </article>
   </div>
 </div></section>`,
@@ -280,11 +282,11 @@ const boundary = `<figure class="boundary" aria-label="Scenarios, results and se
         <figcaption class="note">An illustration. Each way out has its own switch, and they start off.</figcaption>
       </figure>`;
 out('privacy-and-security.html', shell({
-  file: '/privacy-and-security', title: 'Privacy and security in KONTROL', desc: 'What KONTROL can send off your computer, when, and how to report a security problem.',
+  file: '/privacy-and-security', title: 'Privacy and security in KontrolCore', desc: 'What KontrolCore can send off your computer, when, and how to report a security problem.',
   body: [
     pageHero({
       eyebrow: 'Privacy and security', title: 'What leaves your computer, <span class="accent">and when.</span>',
-      lead: 'KONTROL runs in your browser and does not run in the background of ordinary browsing. The only things that leave your computer are the ones below. The same list is shown inside KONTROL, in Settings, under "What leaves this computer".',
+      lead: 'KontrolCore runs in your browser and does not run in the background of ordinary browsing. The only things that leave your computer are the ones below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".',
       art: heroArt(['Runs in your browser', `${tick}<span>No analytics or trackers</span>`, 'Every send is listed']),
     }),
     `<section class="band"><div class="wrap split">
@@ -312,7 +314,7 @@ out('privacy-and-security.html', shell({
 
 // ---------------------------------------------------------------- the licence page
 out('account.html', shell({
-  file: '/account', title: 'Your KONTROL licence', desc: 'Look up a KONTROL licence key to see which devices hold a seat and free one.', script: '/js/account.js',
+  file: '/account', title: 'Your KontrolCore licence', desc: 'Look up a KontrolCore licence key to see which devices hold a seat and free one.', script: '/js/account.js',
   body: [
     pageHero({
       eyebrow: 'Your licence', title: 'See your seats, <span class="accent">free one.</span>',
@@ -324,7 +326,7 @@ out('account.html', shell({
     <form id="lookup" class="card" data-api="${API}" novalidate>
       <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
       <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
-      <p class="note">Your key is sent to the KONTROL licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
+      <p class="note">Your key is sent to the KontrolCore licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
     </form>
     ${VIS.seats}
   </div>
@@ -336,7 +338,7 @@ out('account.html', shell({
   <ul class="plain wide">
     <li>Your key was shown on the page you reached after buying.</li>
     <li>A refund within 30 days: see the <a href="/refunds">refund policy</a>.</li>
-    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KONTROL.</li>
+    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KontrolCore.</li>
   </ul>
 </div></section>`,
   ].join('\n'),
@@ -351,7 +353,7 @@ const posts = readdirSync(join(ROOT, 'blog/src')).filter((f) => f.endsWith('.md'
 for (const p of posts) {
   const toc = p.toc.length > 1 ? `<aside class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain">${p.toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ul></aside>` : '';
   out(`blog/${p.slug}.html`, shell({
-    file: '/blog/', title: `${p.title} - KONTROL blog`, desc: p.summary, script: '/js/blog.js',
+    file: '/blog/', title: `${p.title} - KontrolCore blog`, desc: p.summary, script: '/js/blog.js',
     body: [
       pageHero({ eyebrow: '<a href="/blog/">Blog</a>', title: esc(p.title), lead: esc(p.summary), extra: `<p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read · ${tagChips(p.tags)}</p>` }),
       `<section class="band"><div class="wrap post-layout">
@@ -374,10 +376,10 @@ const list = posts.map((p) => `<li class="post" data-tags="${esc(p.tags.join(','
     <p>${esc(p.summary)}</p>
   </li>`).join('\n  ');
 out('blog/index.html', shell({
-  file: '/blog/', title: 'KONTROL blog', desc: 'Plain notes on how KONTROL works, what it sends, and what each plan includes.', script: '/js/blog.js',
+  file: '/blog/', title: 'KontrolCore blog', desc: 'Plain notes on how KontrolCore works, what it sends, and what each plan includes.', script: '/js/blog.js',
   body: [
     pageHero({
-      eyebrow: 'Blog', title: 'Plain notes on <span class="accent">how KONTROL works.</span>',
+      eyebrow: 'Blog', title: 'Plain notes on <span class="accent">how KontrolCore works.</span>',
       extra: `<div class="filters" id="filters" hidden>
       <label class="field"><span>Search posts</span><input type="search" id="q" autocomplete="off" placeholder="For example: loop, privacy"></label>
       <div class="chips" role="group" aria-label="Filter by tag">${allTags.map((t) => `<button type="button" class="chip" data-tag="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
