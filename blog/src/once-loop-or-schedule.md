@@ -2,9 +2,9 @@
 title: Run a scenario once, on a loop or on a schedule
 date: 2026-10-20
 tags: how-to, scenarios
-summary: The three ways KONTROL can run a check, and which plan each one needs.
+summary: The three ways KontrolCore can run a check, and which plan each one needs.
 ---
-A scenario is a list of steps KONTROL performs on a website. You can build it by recording what you do or by adding steps by hand. Then you choose how it runs.
+A scenario is a list of steps KontrolCore performs on a website. You can build it by recording what you do or by adding steps by hand. Then you choose how it runs.
 
 ## Once
 

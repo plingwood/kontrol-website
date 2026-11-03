@@ -7,12 +7,12 @@
       "how-to",
       "scenarios"
     ],
-    "summary": "The three ways KONTROL can run a check, and which plan each one needs.",
+    "summary": "The three ways KontrolCore can run a check, and which plan each one needs.",
     "minutes": 1
   },
   {
     "slug": "standard-or-pro",
-    "title": "What is free in KONTROL and what is Pro",
+    "title": "What is free in KontrolCore and what is Pro",
     "date": "2026-10-20",
     "tags": [
       "pricing",
@@ -23,13 +23,13 @@
   },
   {
     "slug": "what-leaves-your-computer",
-    "title": "What leaves your computer when you use KONTROL",
+    "title": "What leaves your computer when you use KontrolCore",
     "date": "2026-10-20",
     "tags": [
       "privacy",
       "trust"
     ],
-    "summary": "Every way KONTROL can send something elsewhere is on one list, shown inside the product. Here is how to read it.",
+    "summary": "Every way KontrolCore can send something elsewhere is on one list, shown inside the product. Here is how to read it.",
     "minutes": 1
   }
 ]

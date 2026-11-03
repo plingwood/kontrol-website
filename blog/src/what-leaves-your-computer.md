@@ -1,14 +1,14 @@
 ---
-title: What leaves your computer when you use KONTROL
+title: What leaves your computer when you use KontrolCore
 date: 2026-10-20
 tags: privacy, trust
-summary: Every way KONTROL can send something elsewhere is on one list, shown inside the product. Here is how to read it.
+summary: Every way KontrolCore can send something elsewhere is on one list, shown inside the product. Here is how to read it.
 ---
-KONTROL runs in your own browser. Your scenarios, results and settings stay there. A few features do send something to another service, and each one is listed in one place so you never have to guess.
+KontrolCore runs in your own browser. Your scenarios, results and settings stay there. A few features do send something to another service, and each one is listed in one place so you never have to guess.
 
 ## Where to find the list
 
-Open Settings in KONTROL and choose "What leaves this computer". The same list is on the [privacy and security page](/privacy-and-security) of this site, and in the [privacy policy](/privacy).
+Open Settings in KontrolCore and choose "What leaves this computer". The same list is on the [privacy and security page](/privacy-and-security) of this site, and in the [privacy policy](/privacy).
 
 ## What is on it
 
@@ -22,8 +22,8 @@ Open Settings in KONTROL and choose "What leaves this computer". The same list i
 
 ## Nothing runs in the background of ordinary browsing
 
-When no scenario is running in a tab, KONTROL does not run in that tab or send anything because of it. The checks you build run when you start them, or when you set them to run on a loop or a schedule.
+When no scenario is running in a tab, KontrolCore does not run in that tab or send anything because of it. The checks you build run when you start them, or when you set them to run on a loop or a schedule.
 
 ## A receipt, kept locally
 
-KONTROL keeps a local receipt of what it sent: the host, the size and the result. It does not keep the address beyond the host, a query string, a body or a screenshot. You can clear it in Settings.
+KontrolCore keeps a local receipt of what it sent: the host, the size and the result. It does not keep the address beyond the host, a query string, a body or a screenshot. You can clear it in Settings.

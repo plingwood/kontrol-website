@@ -1,10 +1,10 @@
 ---
-title: What is free in KONTROL and what is Pro
+title: What is free in KontrolCore and what is Pro
 date: 2026-10-20
 tags: pricing, plans
 summary: Building, testing and debugging are free. Unattended runs and power authoring are Pro, for a one-off $29.
 ---
-KONTROL has two plans. The line between them is simple: **building, testing and debugging are free; unattended runs and power authoring are Pro.**
+KontrolCore has two plans. The line between them is simple: **building, testing and debugging are free; unattended runs and power authoring are Pro.**
 
 ## Standard, free
 
@@ -28,7 +28,7 @@ There is no subscription. One key covers up to three of your devices, and it is 
 
 ## Try Pro first
 
-You can try Pro free for 30 days from the Upgrade window inside KONTROL. There are no codes and no sign-up form.
+You can try Pro free for 30 days from the Upgrade window inside KontrolCore. There are no codes and no sign-up form.
 
 ## Already own Pro?
 
