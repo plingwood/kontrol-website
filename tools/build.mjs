@@ -10,6 +10,10 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = 'https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo';
 const BUY = 'https://buy.stripe.com/28E9AV2NFbxI3N3fOfa3u01';
 const API = 'https://kontrol-license.plingwood.workers.dev';
+const SITE = 'https://www.kontrolcore.com';
+const OG_IMAGE = `${SITE}/images/og-image.jpg`;
+const sitemapPaths = new Set(['/']);
+const FONT_PRELOADS = [400, 500, 600].map((w) => `<link rel="preload" href="/fonts/montserrat-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
 const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -120,7 +124,10 @@ const VIS = {
 };
 
 // ---------------------------------------------------------------- page shell
-function shell({ file, title, desc, body, script }) {
+function shell({ file, path, title, desc, body, script, noindex = false, type = 'website', ld = null }) {
+  const route = path || (file.endsWith('/') ? file : `${file}/`);
+  const url = SITE + route;
+  if (!noindex) sitemapPaths.add(route);
   const nav = NAV.map(([h, t]) => `<a href="${h}"${h === file ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="en">
@@ -129,15 +136,32 @@ function shell({ file, title, desc, body, script }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${url}">
+<meta name="theme-color" content="#f1f9fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b222c" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="KontrolCore">
+<meta property="og:type" content="${type}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${OG_IMAGE}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KontrolCore: automate without complexity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${OG_IMAGE}">
+${FONT_PRELOADS}
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <nav aria-label="Main">${nav}</nav>
     <a class="btn primary" href="${STORE}">Add to Chrome</a>
   </div>
@@ -147,7 +171,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
@@ -177,7 +201,7 @@ const closingBand = (title, lead) => `<section class="band night closing">
     <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
   </svg>
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.png" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a></p>
@@ -200,7 +224,7 @@ const step = (n, title, copy, vis, rev) => `<section class="band${n % 2 ? '' : '
   </div>
 </section>`;
 out('how-it-works.html', shell({
-  file: '/how-it-works', title: 'How KontrolCore works', desc: 'Build a scenario, run it, get told when it breaks. KontrolCore runs in your own Chrome browser.',
+  file: '/how-it-works', title: 'How KontrolCore works: record, run and monitor website tests', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own Chrome browser.',
   body: [
     pageHero({
       eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
@@ -226,7 +250,7 @@ const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d
 const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
 const ROWS = [['Every step type', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 0, 1]];
 out('pricing.html', shell({
-  file: '/pricing', title: 'KontrolCore pricing', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  file: '/pricing', title: 'KontrolCore pricing: free, or Pro for a one-off $29', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
   body: [
     pageHero({
       eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
@@ -282,7 +306,7 @@ const boundary = `<figure class="boundary" aria-label="Scenarios, results and se
         <figcaption class="note">An illustration. Each way out has its own switch, and they start off.</figcaption>
       </figure>`;
 out('privacy-and-security.html', shell({
-  file: '/privacy-and-security', title: 'Privacy and security in KontrolCore', desc: 'What KontrolCore can send off your computer, when, and how to report a security problem.',
+  file: '/privacy-and-security', title: 'Privacy and security in KontrolCore', desc: 'What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.',
   body: [
     pageHero({
       eyebrow: 'Privacy and security', title: 'What leaves your computer, <span class="accent">and when.</span>',
@@ -314,7 +338,7 @@ out('privacy-and-security.html', shell({
 
 // ---------------------------------------------------------------- the licence page
 out('account.html', shell({
-  file: '/account', title: 'Your KontrolCore licence', desc: 'Look up a KontrolCore licence key to see which devices hold a seat and free one.', script: '/js/account.js',
+  file: '/account', title: 'Your KontrolCore licence', desc: 'Look up a KontrolCore licence key to see which devices hold a seat and free one.', script: '/js/account.js', noindex: true,
   body: [
     pageHero({
       eyebrow: 'Your licence', title: 'See your seats, <span class="accent">free one.</span>',
@@ -353,7 +377,8 @@ const posts = readdirSync(join(ROOT, 'blog/src')).filter((f) => f.endsWith('.md'
 for (const p of posts) {
   const toc = p.toc.length > 1 ? `<aside class="toc" aria-label="On this page"><strong>On this page</strong><ul class="plain">${p.toc.map((t) => `<li><a href="#${t.id}">${esc(t.text)}</a></li>`).join('')}</ul></aside>` : '';
   out(`blog/${p.slug}.html`, shell({
-    file: '/blog/', title: `${p.title} - KontrolCore blog`, desc: p.summary, script: '/js/blog.js',
+    file: '/blog/', path: `/blog/${p.slug}/`, type: 'article', title: `${p.title} - KontrolCore blog`, desc: p.summary, script: '/js/blog.js',
+    ld: { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.summary, datePublished: p.date, dateModified: p.date, mainEntityOfPage: `${SITE}/blog/${p.slug}/`, image: OG_IMAGE, author: { '@type': 'Organization', name: 'KontrolCore', url: SITE }, publisher: { '@type': 'Organization', name: 'KontrolCore', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/images/kontrolcore-mark.png` } } },
     body: [
       pageHero({ eyebrow: '<a href="/blog/">Blog</a>', title: esc(p.title), lead: esc(p.summary), extra: `<p class="meta"><time datetime="${p.date}">${fmtDate(p.date)}</time> · ${p.minutes} min read · ${tagChips(p.tags)}</p>` }),
       `<section class="band"><div class="wrap post-layout">
@@ -376,7 +401,7 @@ const list = posts.map((p) => `<li class="post" data-tags="${esc(p.tags.join(','
     <p>${esc(p.summary)}</p>
   </li>`).join('\n  ');
 out('blog/index.html', shell({
-  file: '/blog/', title: 'KontrolCore blog', desc: 'Plain notes on how KontrolCore works, what it sends, and what each plan includes.', script: '/js/blog.js',
+  file: '/blog/', title: 'KontrolCore blog', desc: 'Plain notes on website testing with KontrolCore: how it works, what leaves your computer, and what each plan includes.', script: '/js/blog.js',
   body: [
     pageHero({
       eyebrow: 'Blog', title: 'Plain notes on <span class="accent">how KontrolCore works.</span>',
@@ -422,5 +447,17 @@ writeFileSync(join(ROOT, '_redirects'), [
   '/blog/index.html /blog/ 301',
   ...posts.map((p) => `/blog/${p.slug}.html /blog/${p.slug}/ 301`),
 ].join('\n') + '\n');
+
+// ---------------------------------------------------------------- the 404 page, sitemap.xml and robots.txt
+writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
+  file: '/404', path: '/404/', noindex: true, title: 'Page not found - KontrolCore', desc: 'That page does not exist on the KontrolCore site.',
+  body: [
+    pageHero({ eyebrow: 'Error 404', title: 'That page <span class="accent">does not exist.</span>', lead: 'The address may be mistyped, or the page may have moved. Try one of these instead:' }),
+    `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
+  ].join('\n'),
+})));
+const sitemap = [...sitemapPaths].sort();
+writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 console.log(`built how it works, pricing, privacy and security, licence page, ${posts.length} posts, blog index and 4 policy pages`);
