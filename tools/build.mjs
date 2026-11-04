@@ -14,7 +14,7 @@ const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
 const FONT_PRELOADS = [400, 500, 600].map((w) => `<link rel="preload" href="/fonts/montserrat-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
-const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
+const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -172,7 +172,7 @@ ${body}
 <footer class="site">
   <div class="wrap foot">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
-    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
 </body>
@@ -586,15 +586,16 @@ if (NEXT) {
   });
 
   guide(GUIDES[6], {
-    desc: 'A machine in your team can be a server that runs tests headless, with no browser window. Remote server execution for your KontrolCore scenarios.',
+    desc: 'A machine in your team can be a server that runs tests headless, with no browser window. It runs the real KontrolCore extension, on a schedule, with your browser closed.',
     heroTitle: 'Headless test servers, <span class="accent">in your team.</span>',
-    lead: 'A machine in your team can be a server that runs tests headless, with no browser window.',
-    art: heroArt(['Headless', `${tick}<span>A machine in your team</span>`, 'No window']),
+    lead: 'A machine in your team can be a server that runs tests headless, with no browser window, and reports its results like any other machine.',
+    art: heroArt(['Headless', `${tick}<span>A machine in your team</span>`, 'Runs with your browser closed']),
     sections: [
-      section('What a headless server is', `<p class="lead">A headless browser runs without a visible window.</p><p>On your own computer KontrolCore runs in a real Chrome window. A server runs your tests headless instead, so it can sit in a rack or a data centre. ${OWN('confirm that a headless server reports into the team results grid like any other machine')}</p>`, VIS.run),
-      section('Set it up', `<p>${OWN('how to set up a server machine: installing it, joining the team and turning remote runs on')}</p>`, '', { tinted: true }),
-      section('What it needs', `<p>${OWN('requirements: operating systems, how it is started, and anything it needs installed')}</p>`),
-      section('Which plan covers it', `<p>${OWN('how server machines are licensed and priced: your own Pro devices, team pack machines, or separately')}</p><p>There is no subscription for KontrolCore.</p>`, '', { tinted: true }),
+      section('What a headless server is', `<p class="lead">A headless browser runs without a visible window.</p><p>On your own computer KontrolCore runs in a real Chrome window. A server runs your tests headless instead. It is the real KontrolCore extension running in a headless Chromium, not a separate re-creation, so your scenarios and every step behave the same way. There is one server per project.</p>`, VIS.run),
+      section('A machine in your team', `<p>A server joins your team as a machine, named with your name and "KontrolCore Server". Send it a session and the answer appears in the team's results grid like any other machine's, with a verdict or the reason it did not run.</p><p>You can also keep a schedule on the server. It then runs the session with your own browser closed, and the result is recorded in the grid like any other run.</p>`, '', { tinted: true }),
+      section('Logins', `<p>Scenarios can sign in with ordinary steps, including a step for one-time codes. If a site needs you to sign in yourself, the server can open its own browser profile in a visible window once. You sign in there, and the server returns to headless with the sign-in kept. A sign-in check tells you whether the server is still signed in.</p>`),
+      section('Set it up', `<p>Pair it from the Servers tab with the server's token, then start it. A server can run on this computer or on another one. Between computers the link is encrypted. ${OWN('where to download the installer or the Docker image, and which operating systems are supported at release')}</p>`, '', { tinted: true }),
+      section('Which plan covers it', `<p>A server does not use one of your three device seats. ${OWN('confirm that one licence key covers up to ten servers, that none counts as a device, and that the free trial does not include servers')}</p><p>There is no subscription for KontrolCore.</p>`),
     ],
   });
 
@@ -631,6 +632,49 @@ if (NEXT) {
   });
 }
 
+// ---------------------------------------------------------------- the features page (what the released product does today; planned items stay out until release)
+const LIMITS_NOW = `<ul class="plain wide"><li>KontrolCore is a Chrome extension: it tests in Chrome only.</li><li>Scenarios run while Chrome is open on a machine that is on.</li><li>Each run happens in a real browser window on your own computer. It is not a headless tool.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
+const LIMITS_NEXT = `<ul class="plain wide"><li>KontrolCore is a Chrome extension: it tests in Chrome only.</li><li>Scenarios run while Chrome is open on a machine that is on, or on a headless test server in your team. See <a href="/headless-test-server/">headless test servers</a>.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
+out('features.html', shell({
+  file: '/features/', title: 'KontrolCore features: record, run, monitor and get alerted', desc: 'No-code recorder, every step type, loops and schedules, test sessions, metrics, alerts and phone commands. Runs in your own Chrome. No subscription.',
+  body: [
+    pageHero({
+      eyebrow: 'Features', title: 'Everything you need to <span class="accent">test and watch a site.</span>',
+      lead: 'Record a scenario, run it once, on a loop or on a schedule, and get told when it fails. No code, no subscription, and it all runs in your own Chrome.',
+      art: heroArt(['No code', `${tick}<span>Alerts</span>`, 'No subscription']),
+    }),
+    section('Build scenarios without code', `<p class="lead">Record yourself using the site, or list the steps by hand.</p>
+      <ul class="plain two"><li>The recorder captures clicks, typing, dropdown choices and menus you hover over.</li><li>It follows you into new tabs and records inside other sites' frames, such as a payment box.</li><li>Every step type is free: go to a page, click, type, hover, scroll, press a key, wait, go back or forward, switch tab.</li><li>Checks: text present or absent, element visible, element count, URL, element attribute, looks the same, accessible (WCAG), media playing, no failed requests, no broken links.</li><li>Send an API request and check its status, its JSON and how long it took.</li><li>Watch a number, such as a price or a count.</li><li>Elements are found by visible text, label, placeholder or accessible name, so steps read like "Click Pay now" and survive a redesign.</li><li>Pick on page, Check on page and Test this step show what a step will find before you run it.</li><li>Self Heal suggests a replacement when an element has moved.</li><li>Run the same steps with different data from a CSV of up to 2,000 rows.</li><li>Starter scenarios and practice pages, plus duplicate and archive.</li></ul>`, VIS.build),
+    section('Draft and tidy with AI, if you want it', `<p class="lead">Off by default, and it uses your own Anthropic key.</p>
+      <ul class="plain"><li>Draft with AI builds a scenario from a goal in plain words.</li><li>The recording copilot suggests the next step.</li><li>Tidy with AI gives steps plain names and spots repeats. Suggest checks reads a page and proposes what is worth checking.</li><li>Explain a failure in plain English, and analyse a pattern of failures as flaky, a regression, environmental or unclear.</li></ul>
+      <p>What the AI features send is listed on the <a href="/privacy-and-security/">privacy and security page</a>.</p>`, '', { tinted: true }),
+    section('Run it your way', `<ul class="plain two"><li><strong>Once, on a loop, or on a schedule:</strong> a schedule runs at a set time on the days you choose (Pro). Free allows up to three loops at once, at least five minutes apart; Pro goes down to 15 seconds.</li><li><strong>Run, Test and Debug:</strong> Test runs once in a window you can watch and stores nothing. Debug steps through with breakpoints, step over, into and out, retry and run to here.</li><li><strong>Triggers:</strong> start a scenario when Chrome starts or when a matching page opens (Pro to start).</li><li><strong>Test sessions:</strong> run several scenarios one after another and get one verdict. Scheduling and monitoring sessions need Pro.</li><li><strong>Video:</strong> record a run to video (Pro).</li><li><strong>Your phone or a pipeline:</strong> control scenarios from your phone, or run one from a CI job or cron entry with a script (Pro).</li></ul>`, VIS.run),
+    section('See what happened', `<ul class="plain two"><li>Every run is stored with its result, timings and a screenshot of a failed step.</li><li>Results can be filtered, saved as views, kept live and saved as HTML reports.</li><li>Failures are grouped by cause, so four runs with the same problem read as one line.</li><li>Copy bug report makes text to paste into Jira, GitHub, Slack or an email.</li><li>Metrics show average, median and 95th-percentile times, streaks and a reliability bar for the last 60 runs.</li><li>Charts: load time, Core Web Vitals, step time, step failure rate, pass rate, failures by hour and spread.</li><li>Export the numbers as a CSV, or share a status page that has no steps or addresses in it.</li></ul>`, VIS.told, { rev: true, tinted: true }),
+    section('Get told when it breaks', `<ul class="plain two"><li>A scenario that keeps failing is one incident, not one alert per run, and recovery is always announced.</li><li>Rules read as sentences: tell me on this computer or my phone, mark it urgent, add an AI explanation, pause or stop the scenario. Pro adds posting to a webhook and running another scenario.</li><li>Conditions include failures in a row, a step name, a slow run, reliability, no run recorded for a while and a daily summary.</li><li>Wait before telling me, do not repeat within a set time, and remind me until I acknowledge it.</li><li>Preview replays the last seven days to show how often a rule would have fired.</li><li>Watch a page tells you when some text appears or disappears.</li><li>Phone alerts and commands use ntfy. Commands include START, PAUSE, STOP, RESET, ROW, ACK, SNOOZE and STATUS, each ending with a one-time code. Do-not-disturb hours and snooze are built in.</li></ul>`),
+    section('Private by design', `<p class="lead">Scenarios, results and settings stay in your browser.</p>
+      <p>Nothing is sent in the background for analytics. Every way KontrolCore can send something elsewhere is listed in Settings, with a receipt of the last 100 sends (host and size, never content). When no scenario is running in a tab, nothing runs there. See the full list on the <a href="/privacy-and-security/">privacy and security page</a>.</p>`, VIS.shield, { rev: true, tinted: true }),
+    `<section class="band"><div class="wrap">
+  <h2 class="section-title">Free, and Pro for a one-off $29</h2>
+  <div class="plans">
+    <article>
+      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="14"/><path d="M60 8v20M60 92v20M8 60h20M92 60h20"/></svg>
+      <h3>Standard, free</h3>
+      <ul class="plain"><li>Every step type and the recorder</li><li>Once runs, Run Now, Test and Debug of anything</li><li>Results, metrics, reports and the status page</li><li>Notifications, phone alerts and phone commands</li><li>AI features, with your own key</li><li>Up to three loops at once</li><li>Test sessions run by hand</li></ul>
+    </article>
+    <article class="pro">
+      <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="60" r="24"/><circle cx="40" cy="60" r="8"/><path d="M64 60h48M96 60v16M108 60v10"/></svg>
+      <h3>Pro, $29 once</h3>
+      <ul class="plain"><li>Scheduled runs and loops down to 15 seconds</li><li>Video recording of runs</li><li>The Workflow editor and logic steps</li><li>Webhooks, and running another scenario from an alert</li><li>Triggers that start a scenario by themselves</li><li>Running a scenario from a pipeline</li><li>Scheduled and monitoring test sessions</li></ul>
+      <p class="actions"><a class="btn primary" href="${BUY}">Buy Pro</a></p>
+      <p class="note">One key covers up to three of your devices, with no subscription. Refundable within 30 days. See <a href="/pricing/">pricing</a>.</p>
+    </article>
+  </div>
+</div></section>`,
+    section('What it does not do', NEXT ? LIMITS_NEXT : LIMITS_NOW, '', { tinted: true }),
+    closingBand('Try it on your own site.', 'Install it, record one scenario, and see what it tells you.'),
+  ].join('\n'),
+}));
+
 // the guides hub
 out('guides.html', shell({
   file: '/guides/', title: 'KontrolCore guides: QA automation, no-code testing and more', desc: 'Guides to automated website testing with KontrolCore: QA automation, no-code testing, running tests locally or from a pipeline, and headless vs real browsers.',
@@ -651,7 +695,7 @@ writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
   file: '/404', path: '/404/', noindex: true, title: 'Page not found - KontrolCore', desc: 'That page does not exist on the KontrolCore site.',
   body: [
     pageHero({ eyebrow: 'Error 404', title: 'That page <span class="accent">does not exist.</span>', lead: 'The address may be mistyped, or the page may have moved. Try one of these instead:' }),
-    `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
+    `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
   ].join('\n'),
 })));
 const sitemap = [...sitemapPaths].sort();

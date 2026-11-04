@@ -19,8 +19,10 @@ Do not commit that output: undo it with `git checkout -- . && git clean -fd`.
 1. Answer each marker (search `OWN(` in `tools/build.mjs`) and replace it with the real text. Today they are:
    - team pack sizes and prices (after the team-pack terms are approved)
    - whether to name Google Firebase on the site, and the team channel on the privacy page
-   - whether a headless server reports into the team results grid like any other machine
-   - how to set up a server machine, what it needs, and how it is licensed and priced
+   - where the server installer or Docker image is downloaded from, and which operating systems are supported at release
+     (the repo says the Docker image is private for now)
+   - confirm that one licence key covers up to ten servers, that none counts as a device, and that the free trial does not include servers
+     (the repo's design notes say so, KON-410, but it is a licensing decision to confirm)
 2. `KONTROL_NEXT=1 node tools/build.mjs`. It refuses to finish while any marker is left. Commit the result.
 3. Also needed before release, outside these pages:
    - the pricing page needs its own team-pack section (it is not part of this switch)
@@ -29,6 +31,17 @@ Do not commit that output: undo it with `git checkout -- . && git clean -fd`.
    - the extension's own help and the Chrome Web Store listing
    - the free trial does not include team features (the pages already say so)
    - re-run the Rich Results Test and submit the new sitemap in Search Console
+
+## The features page
+`/features/` describes what the released product does today and is live. With `KONTROL_NEXT` set, its "What it does not do" section swaps to
+a version that no longer says "not headless" and links to the server page. At release also:
+- the repo's next version renames "test sessions" to "suites" and changes several screens: re-read the features page and the guides against the new manual
+- the features page lists the free and Pro features as of today: check it against the new release's tiers
+
+## Facts for the server and team pages
+They come from the extension repo (`design/kontrol-server.md`, `server/README.md`): the server is the real extension in a headless Chromium, joins the team as a
+machine, can keep a schedule that runs with your browser closed, supports a one-time visible sign-in, and between computers uses an encrypted link. Re-check them against the
+release before publishing.
 
 ## Not claimed
 Nothing on these pages promises a date. "Headless" appears only for the server, as you described it. Distributed runs are described as the repo
