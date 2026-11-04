@@ -461,6 +461,19 @@ const GUIDES = [
   { slug: 'local-and-remote-execution', title: 'Run tests locally, from your phone or from a pipeline', card: 'Local by default. Control it from your phone, or start it from a CI job or cron entry.' },
   { slug: 'headless-vs-real-browser', title: 'Headless browser testing vs a real browser', card: 'KontrolCore runs in a real Chrome window. When that is right, and how to export to Playwright.' },
 ];
+// ---- The next release (team runs and headless servers). Built only when KONTROL_NEXT is set: "preview" to look at it, "1" to publish it.
+// Off by default, so none of it is generated, linked or in the sitemap. Anything the repo and the owner have not told us is an OWN() marker;
+// with KONTROL_NEXT=1 the build fails while any marker is left. See docs/next-release.md.
+const NEXT = process.env.KONTROL_NEXT || '';
+const ownerNotes = [];
+const OWN = (what) => { ownerNotes.push(what); return `<mark class="owner">[[OWNER: ${what}]]</mark>`; };
+if (NEXT) {
+  GUIDES.push(
+    { slug: 'team-test-automation', title: 'Team test automation: share scenarios, review changes, run on every machine', card: 'Shared scenarios, second-person review, and one session run on every machine in your team.' },
+    { slug: 'distributed-browser-automation', title: 'Local and distributed browser automation', card: 'Run on this computer, or send one session to every machine in your team and see a result from each.' },
+    { slug: 'headless-test-server', title: 'Run tests on a server, headless', card: 'A machine in your team can be a server that runs tests headless, with no browser window.' },
+  );
+}
 const guideLinks = (except) => `<ul class="plain wide">${GUIDES.filter((g) => g.slug !== except).map((g) => `<li><a href="/${g.slug}/">${g.title}</a></li>`).join('')}</ul>`;
 const priceNote = `<p>The free version has every step type. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p>`;
 const guide = (g, { desc, eyebrow = 'Guide', heroTitle, lead, art, sections }) => out(`${g.slug}.html`, shell({
@@ -533,6 +546,91 @@ guide(GUIDES[3], {
   ],
 });
 
+if (NEXT) {
+  const exampleGrid = `<div class="tablecard"><div class="tablewrap"><table>
+    <caption class="note">Example: a session of three scenarios sent to three machines. Every cell says in words what happened.</caption>
+    <thead><tr><th scope="col">Scenario</th><th scope="col">Office desktop</th><th scope="col">Laptop</th><th scope="col">Test server</th></tr></thead>
+    <tbody><tr><th scope="row">Checkout</th><td>Passed</td><td>Passed</td><td>Failed</td></tr>
+    <tr><th scope="row">Login</th><td>Passed</td><td>Passed</td><td>Passed</td></tr>
+    <tr><th scope="row">Search</th><td>Passed</td><td>Not run: needs Search v4, has v3</td><td>Passed</td></tr></tbody></table></div></div>`;
+  const teamPrice = `<p>Team features are included with Pro on your own three devices. To work with other people, a team pack is a one-off payment with no subscription, and it includes Pro on every machine in the team. ${OWN('team pack sizes and prices, once the team-pack terms are approved')} The free 30-day trial does not include team features.</p>`;
+
+  guide(GUIDES[4], {
+    desc: 'Share scenarios with your team, review each other\'s changes, and run one session on every machine. One-off team packs, no subscription.',
+    heroTitle: 'Team test automation, <span class="accent">on your own machines.</span>',
+    lead: 'Share scenarios, review each other\'s changes like code, and run one session on every machine in your team, from the Chrome each person already has. No subscription.',
+    art: heroArt(['Second-person review', `${tick}<span>Run on every machine</span>`, 'No subscription']),
+    sections: [
+      section('Shared scenarios, reviewed by a second person', `<p class="lead">A team scenario is read-only on each machine. Changes go through a proposal.</p>
+        <p>Anyone can propose a change. Someone other than the person who proposed it has to accept it, and a change made against an out-of-date version is flagged as stale. A rejection needs a reason. To go back, restore an earlier version as a new proposal, which is reviewed the same way.</p>`, VIS.build),
+      section('Review changes like code', `<p>The review screen shows what changed step by step: unchanged runs of steps fold away, and in a changed step only the words that differ are marked, in a split or a unified view. Add comments to a step, resolve them, and approve or request changes. Request changes is a flag and never blocks an accept. You can ask up to five people to review, and any one of them may decide.</p>`, VIS.run, { rev: true, tinted: true }),
+      section('Run a session on every machine', `<p class="lead">Send one test session to the machines in your team and see a result from each.</p>
+        <p>Any member can send a session. Each machine decides for itself: it runs a session only if its own remote runs switch is on, and that switch is off by default. A machine runs exactly the versions the session names, and if it cannot, it says why in words, such as "not run: needs Checkout v7, has v6".</p>
+        <p>Results come back as a grid of scenarios by machine. See <a href="/distributed-browser-automation/">distributed browser automation</a>.</p>`, VIS.told),
+      section('Your machines, joined on purpose', `<p>Nothing is sent to a team until a machine joins it, with a team code from the owner. The owner sees the members, can remove one and can change the team code. Team data is stored in a shared team database. ${OWN('confirm naming Google Firebase here, and that the team channel is on the privacy page before release')}</p>`, VIS.shield, { rev: true, tinted: true }),
+      section('Price', teamPrice, '', {}),
+    ],
+  });
+
+  guide(GUIDES[5], {
+    desc: 'Run a scenario on this computer, or send one session to every machine in your team and see a result from each. Local and distributed browser automation, no subscription.',
+    heroTitle: 'Local and distributed <span class="accent">browser automation.</span>',
+    lead: 'Run a scenario on this computer. Or send one session to every machine in your team, and see what each one made of it.',
+    art: heroArt(['Local', `${tick}<span>Distributed</span>`, 'No subscription']),
+    sections: [
+      section('Local: your own Chrome', `<p class="lead">Every scenario runs in the Chrome on your computer.</p><p>That is the default, and it needs no team. See <a href="/local-and-remote-execution/">running tests locally, from your phone or from a pipeline</a>.</p>`, VIS.build),
+      section('Distributed: one session, many machines', `<p class="lead">Send a session to every machine in your team.</p><p>Each machine runs it in its own browser and reports back a verdict, or says in words why it did not run. You see all of it in one grid.</p>${exampleGrid}`, '', { tinted: true }),
+      section('Why more than one machine', `<p>Machines differ: the operating system, the Chrome version, the network, the office they sit in. A page that works on your computer can fail on another. Running on the machines you actually have shows you that.</p><p>One of those machines can be a server that runs tests headless: see <a href="/headless-test-server/">headless test servers</a>.</p>`),
+      section('Price', teamPrice, '', { tinted: true }),
+    ],
+  });
+
+  guide(GUIDES[6], {
+    desc: 'A machine in your team can be a server that runs tests headless, with no browser window. Remote server execution for your KontrolCore scenarios.',
+    heroTitle: 'Headless test servers, <span class="accent">in your team.</span>',
+    lead: 'A machine in your team can be a server that runs tests headless, with no browser window.',
+    art: heroArt(['Headless', `${tick}<span>A machine in your team</span>`, 'No window']),
+    sections: [
+      section('What a headless server is', `<p class="lead">A headless browser runs without a visible window.</p><p>On your own computer KontrolCore runs in a real Chrome window. A server runs your tests headless instead, so it can sit in a rack or a data centre. ${OWN('confirm that a headless server reports into the team results grid like any other machine')}</p>`, VIS.run),
+      section('Set it up', `<p>${OWN('how to set up a server machine: installing it, joining the team and turning remote runs on')}</p>`, '', { tinted: true }),
+      section('What it needs', `<p>${OWN('requirements: operating systems, how it is started, and anything it needs installed')}</p>`),
+      section('Which plan covers it', `<p>${OWN('how server machines are licensed and priced: your own Pro devices, team pack machines, or separately')}</p><p>There is no subscription for KontrolCore.</p>`, '', { tinted: true }),
+    ],
+  });
+
+  guide(GUIDES[2], {
+    desc: 'Run website tests in your own Chrome, headless on a server, or on every machine in your team. Control them from your phone or start them from a CI pipeline.',
+    heroTitle: 'Run tests locally, <span class="accent">on a server or across machines.</span>',
+    lead: 'KontrolCore runs scenarios in the Chrome on your computer, headless on a server, or on every machine in your team. You can control them from your phone, and Pro lets a CI job or cron entry run one and wait for the answer.',
+    art: heroArt(['Local by default', `${tick}<span>Server (headless)</span>`, 'Every machine']),
+    sections: [
+    section('Local by default', `<p class="lead">Scenarios run in your own Chrome, on your own computer.</p>
+      <p>Each run uses its own window, opened without taking focus. Scenarios, results and settings stay in your browser unless you turn on something that sends them elsewhere, and every such feature is listed on the <a href="/privacy-and-security/">privacy and security page</a>.</p>`, VIS.build),
+    section('Control it from your phone', `<p>Turn on phone alerts and phone commands and you can control KontrolCore from your phone through an ntfy topic you choose, with commands such as START, PAUSE, STOP, ACK, SNOOZE and STATUS followed by a scenario's name. Every command ends with a one-time code from your authenticator app, so a message on the topic cannot be replayed. Phone alerts and commands are free; the RUN command, used by pipelines, needs Pro.</p>`, VIS.told, { rev: true, tinted: true }),
+    section('Run it from a pipeline or a cron job', `<p class="lead">Pro. A script posts <code>RUN</code> and the scenario's name, and waits for the answer.</p>
+      <p>Copy <code>kontrol-run.sh</code> from the Channels screen. It needs only bash and curl. It exits 0 if the scenario passed, 1 if it failed, and 2 if KontrolCore could not run it, so a pipeline can tell "the site is broken" from "it did not run".</p>
+      <p>The scenario must be a Once scenario with a unique name, and Chrome must be running on the computer with KontrolCore. KontrolCore checks the topic about once a minute, so a run starts up to a minute after the script asks.</p>`),
+      section('Run it on a server', `<p>A machine in your team can be a server that runs tests headless, with no browser window. See <a href="/headless-test-server/">headless test servers</a>.</p>`, '', { tinted: true }),
+      section('Run it across machines', `<p>Send one session to every machine in your team and see a result from each. See <a href="/distributed-browser-automation/">distributed browser automation</a> and <a href="/team-test-automation/">team test automation</a>.</p>${priceNote}`),
+    ],
+  });
+
+  guide(GUIDES[3], {
+    desc: 'KontrolCore runs in a real Chrome window on your computer and headless on a server. See when to use each, and how to export a scenario to Playwright.',
+    heroTitle: 'Headless browser testing <span class="accent">or a real browser?</span>',
+    lead: 'A headless browser runs without a visible window, which suits servers and CI. A real browser is what your visitors use. KontrolCore does both: a real Chrome window on your computer, and headless on a server.',
+    art: heroArt(['Real Chrome window', `${tick}<span>Headless server</span>`, 'No subscription']),
+    sections: [
+      section('Real Chrome on your computer', `<p class="lead">Every run on your computer happens in an ordinary Chrome window.</p><p>Each run opens in its own window without taking focus, so a failure screenshot shows what a visitor would have seen.</p>`, VIS.build),
+    section('When a real browser is the better choice', `<ul class="plain"><li>You want the test to see the page as a visitor does, in the browser they use.</li><li>You want to record by using the site, then replay it, with no code.</li><li>You want results, screenshots and metrics in one place, and to be told when something fails.</li></ul>`, VIS.run, { rev: true, tinted: true }),
+      section('Headless on a server', `<p>A machine in your team can be a server that runs tests headless. See <a href="/headless-test-server/">headless test servers</a>.</p>`),
+    section('Or take it into code', `<p>Export the scenario as a Playwright test file (<code>.spec.js</code>, for <code>@playwright/test</code>). Playwright runs tests headless by default, so you can put the file in a build pipeline.</p>
+      <p>Each step becomes the nearest Playwright call: clicks, typing, waits, page checks, element checks and requests. Steps with no honest equivalent, such as the visual match, the accessibility and media checks, Watch a number, the failed-requests check, tabs and the logic steps, are left as comments, and you are told how many.</p>`),
+      section('Cost', `<p>There is no subscription for KontrolCore.</p>${priceNote}`, '', { tinted: true }),
+    ],
+  });
+}
+
 // the guides hub
 out('guides.html', shell({
   file: '/guides/', title: 'KontrolCore guides: QA automation, no-code testing and more', desc: 'Guides to automated website testing with KontrolCore: QA automation, no-code testing, running tests locally or from a pipeline, and headless vs real browsers.',
@@ -543,6 +641,11 @@ out('guides.html', shell({
   ].join('\n'),
 }));
 
+if (NEXT) {
+  const home = readFileSync(join(ROOT, 'index.html'), 'utf8');
+  const more = GUIDES.slice(4).map((g) => `<li class="post"><h2><a href="/${g.slug}/">${g.title}</a></h2><p>${g.card}</p></li>`).join('');
+  if (home.includes('<!--guides-more-->')) writeFileSync(join(ROOT, 'index.html'), home.replace('<!--guides-more-->', more));
+}
 // ---------------------------------------------------------------- the 404 page, sitemap.xml and robots.txt
 writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
   file: '/404', path: '/404/', noindex: true, title: 'Page not found - KontrolCore', desc: 'That page does not exist on the KontrolCore site.',
@@ -555,4 +658,8 @@ const sitemap = [...sitemapPaths].sort();
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+if (NEXT === '1' && ownerNotes.length) {
+  console.error(`\nKONTROL_NEXT=1 but ${ownerNotes.length} owner note(s) are still open. Fill them in (tools/build.mjs), then build again:\n - ${ownerNotes.join('\n - ')}`);
+  process.exit(1);
+}
 console.log(`built how it works, pricing, privacy and security, licence page, ${posts.length} posts, blog index and 4 policy pages`);

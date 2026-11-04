@@ -363,3 +363,5 @@ footer.site{background:var(--panel)}
 .plain.two{columns:2;column-gap:40px;max-width:none}
 .plain.two li{break-inside:avoid}
 @media (max-width:700px){.plain.two{columns:1}}
+
+mark.owner{background:#fde68a;color:#3a2a00;padding:1px 6px;border-radius:4px;font-weight:600}
