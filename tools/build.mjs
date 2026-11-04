@@ -14,7 +14,7 @@ const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
 const FONT_PRELOADS = [400, 500, 600].map((w) => `<link rel="preload" href="/fonts/montserrat-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
-const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
+const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -172,7 +172,7 @@ ${body}
 <footer class="site">
   <div class="wrap foot">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
-    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
 </body>
@@ -250,7 +250,7 @@ const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d
 const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
 const ROWS = [['Every step type', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 0, 1]];
 out('pricing.html', shell({
-  file: '/pricing', title: 'KontrolCore pricing: free, or Pro for a one-off $29', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  file: '/pricing', title: 'KontrolCore pricing: free, or $29 once with no subscription', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
   body: [
     pageHero({
       eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
@@ -448,12 +448,107 @@ writeFileSync(join(ROOT, '_redirects'), [
   ...posts.map((p) => `/blog/${p.slug}.html /blog/${p.slug}/ 301`),
 ].join('\n') + '\n');
 
+
+// ---------------------------------------------------------------- guides (target phrases: QA automation testing, no code, local or remote execution, headless, no subscription)
+const section = (title, copy, vis = '', { rev = false, tinted = false } = {}) => `<section class="band${tinted ? ' tinted' : ''}">
+  <div class="wrap${vis ? ` split${rev ? ' rev' : ''}` : ''}">
+    <div class="copy"><h2 class="section-title">${title}</h2>${copy}</div>${vis}
+  </div>
+</section>`;
+const GUIDES = [
+  { slug: 'qa-automation-testing', title: 'QA automation testing without a QA team', card: 'Assertions, test sessions, schedules and alerts, run in your own Chrome.' },
+  { slug: 'no-code-testing', title: 'No-code website testing in Chrome', card: 'Record a test and replay it, or build it from a list of steps. No code to write.' },
+  { slug: 'local-and-remote-execution', title: 'Run tests locally, from your phone or from a pipeline', card: 'Local by default. Control it from your phone, or start it from a CI job or cron entry.' },
+  { slug: 'headless-vs-real-browser', title: 'Headless browser testing vs a real browser', card: 'KontrolCore runs in a real Chrome window. When that is right, and how to export to Playwright.' },
+];
+const guideLinks = (except) => `<ul class="plain wide">${GUIDES.filter((g) => g.slug !== except).map((g) => `<li><a href="/${g.slug}/">${g.title}</a></li>`).join('')}</ul>`;
+const priceNote = `<p>The free version has every step type. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p>`;
+const guide = (g, { desc, eyebrow = 'Guide', heroTitle, lead, art, sections }) => out(`${g.slug}.html`, shell({
+  file: '/guides/', path: `/${g.slug}/`, title: `${g.title} | KontrolCore`, desc,
+  body: [pageHero({ eyebrow, title: heroTitle, lead, art }), ...sections, section('More guides', guideLinks(g.slug), '', { tinted: true }), closingBand('Try it on your own site.', 'Install it, record one scenario, and see what it tells you.')].join('\n'),
+}));
+
+guide(GUIDES[0], {
+  desc: 'Automate QA checks in your own Chrome: assertions, test sessions, schedules and alerts. No code, no subscription: free, with Pro $29 once.',
+  heroTitle: 'QA automation testing <span class="accent">without a QA team.</span>',
+  lead: 'KontrolCore turns the checks a QA person runs by hand into scenarios that run in your own Chrome: on demand, on a loop, on a schedule, or from your build pipeline. Free to start, no subscription.',
+  art: heroArt(['Assertions', `${tick}<span>Test sessions</span>`, 'No subscription']),
+  sections: [
+    section('The checks a scenario can make', `<p class="lead">Every step type is in the free version.</p>
+      <ul class="plain two"><li>Text is present, or absent</li><li>An element is visible</li><li>How many elements match</li><li>The URL contains something</li><li>An element's attribute</li><li>The page looks the same (visual match)</li><li>The page is accessible (WCAG)</li><li>Media is playing</li><li>No requests failed</li><li>No broken links</li><li>Send a request to an API</li><li>Watch a number</li></ul>
+      <p>Around them, the usual actions: go to a page, click, type, hover, scroll, press a key, wait, go back or forward, and switch tab.</p>`, VIS.run),
+    section('Group scenarios into a test session', `<p class="lead">One verdict for the whole site.</p>
+      <p>A test session runs several scenarios one after another and says passed if every scenario passed, failed if any did. Use it for "is the whole site OK?" before a release.</p>
+      <p>Each scenario runs once, as an ordinary run, so it shows in results and metrics and raises alerts like any other run. Running a session by hand is free. Running it at a set time each day needs Pro.</p>`, VIS.build, { rev: true, tinted: true }),
+    section('Repeat it with different data', `<p class="lead">Give a scenario a CSV and use <code>{{column}}</code> in its steps.</p>
+      <p>The same scenario then runs for each row. Pro adds logic steps (If/Else, While, Break, Stop Loop and Run Scenario) and the Workflow editor for scenarios that need to make decisions.</p>`),
+    section('Know the moment it fails', `<p>Results and metrics stay in the extension, with a screenshot of the failed step. Notifications tell you when something fails, and you can send alerts to your phone or to a webhook you set up. Pro adds video recording of runs.</p>${priceNote}`, VIS.told, { tinted: true }),
+  ],
+});
+
+guide(GUIDES[1], {
+  desc: 'Record a website test and replay it, or build it from a list of steps. No code to write, no subscription, and everything runs in your own browser.',
+  heroTitle: 'No-code website testing <span class="accent">in Chrome.</span>',
+  lead: 'Record yourself using the site, or list the steps by hand. There is no code to write, no subscription to pay for, and the test runs in your own browser.',
+  art: heroArt(['No code', `${tick}<span>Record and replay</span>`, 'No subscription']),
+  sections: [
+    section('Record it, or list the steps', `<p class="lead">The recorder captures what you do on a page.</p>
+      <p>If you would rather build it yourself, add steps from a list: go to a page, click, type, hover, scroll, press a key, wait, go back or forward, and switch tab. Pick an element on the page and KontrolCore keeps a small picture of it on the step.</p>`, VIS.build),
+    section('Add checks without code', `<p>Choose a check from a list: text present or absent, an element visible, an element count, the URL, an element's attribute, the page looks the same, the page is accessible, no failed requests, no broken links. Every step type is in the free version.</p>
+      <p>See <a href="/qa-automation-testing/">QA automation testing</a> for the full list and for test sessions.</p>`, VIS.run, { rev: true, tinted: true }),
+    section('Bring flows in, or take them out', `<p>Import a recording exported from Chrome's Recorder (DevTools, Recorder, Export, JSON), or export a scenario as a Playwright test file for <code>@playwright/test</code>. Steps with no equivalent in Playwright are left as comments, and you are told how many.</p>`),
+    section('AI features, if you want them', `<p>AI features can help draft a scenario or suggest checks. They are off by default and use your own Anthropic key, and what they send is listed on the <a href="/privacy-and-security/">privacy and security page</a>.</p>${priceNote}`, VIS.shield, { tinted: true }),
+  ],
+});
+
+guide(GUIDES[2], {
+  desc: 'Run website tests in your own Chrome, control them from your phone, or start them from a CI pipeline or cron job on a machine where Chrome is open.',
+  heroTitle: 'Run tests locally, <span class="accent">from your phone or a pipeline.</span>',
+  lead: 'KontrolCore runs scenarios in the Chrome on your computer. You can control them from your phone, and Pro lets a CI job or cron entry run one and wait for the answer.',
+  art: heroArt(['Local by default', `${tick}<span>Phone commands</span>`, 'Pipeline (Pro)']),
+  sections: [
+    section('Local by default', `<p class="lead">Scenarios run in your own Chrome, on your own computer.</p>
+      <p>Each run uses its own window, opened without taking focus. Scenarios, results and settings stay in your browser unless you turn on something that sends them elsewhere, and every such feature is listed on the <a href="/privacy-and-security/">privacy and security page</a>.</p>`, VIS.build),
+    section('Control it from your phone', `<p>Turn on phone alerts and phone commands and you can control KontrolCore from your phone through an ntfy topic you choose, with commands such as START, PAUSE, STOP, ACK, SNOOZE and STATUS followed by a scenario's name. Every command ends with a one-time code from your authenticator app, so a message on the topic cannot be replayed. Phone alerts and commands are free; the RUN command, used by pipelines, needs Pro.</p>`, VIS.told, { rev: true, tinted: true }),
+    section('Run it from a pipeline or a cron job', `<p class="lead">Pro. A script posts <code>RUN</code> and the scenario's name, and waits for the answer.</p>
+      <p>Copy <code>kontrol-run.sh</code> from the Channels screen. It needs only bash and curl. It exits 0 if the scenario passed, 1 if it failed, and 2 if KontrolCore could not run it, so a pipeline can tell "the site is broken" from "it did not run".</p>
+      <p>The scenario must be a Once scenario with a unique name, and Chrome must be running on the computer with KontrolCore. KontrolCore checks the topic about once a minute, so a run starts up to a minute after the script asks.</p>`),
+    section('What it is not', `<p>KontrolCore does not run your tests on servers we host. The browser is the one on the machine where KontrolCore is installed. To run tests on a server or a spare machine, open Chrome there with the extension and use the phone commands or the pipeline script to start them. It does not run scenarios across several machines at once.</p>
+      <p>If you need a headless run, read <a href="/headless-vs-real-browser/">headless browser testing vs a real browser</a>.</p>${priceNote}`, '', { tinted: true }),
+  ],
+});
+
+guide(GUIDES[3], {
+  desc: 'KontrolCore runs in a real Chrome window, not a headless browser. See when that is the right choice and how to export a scenario to Playwright for headless runs.',
+  heroTitle: 'Headless browser testing <span class="accent">or a real browser?</span>',
+  lead: 'A headless browser runs without a visible window, which suits servers and CI. A real browser is what your visitors use. KontrolCore is the second kind.',
+  art: heroArt(['Real Chrome window', `${tick}<span>Export to Playwright</span>`, 'No subscription']),
+  sections: [
+    section('KontrolCore runs in real Chrome', `<p class="lead">It is a Chrome extension, so every run happens in an ordinary Chrome window.</p>
+      <p>Each run opens in its own window without taking focus, so a failure screenshot shows what a visitor would have seen. KontrolCore is not a headless tool, and it only runs in Chrome.</p>`, VIS.build),
+    section('When a real browser is the better choice', `<ul class="plain"><li>You want the test to see the page as a visitor does, in the browser they use.</li><li>You want to record by using the site, then replay it, with no code.</li><li>You want results, screenshots and metrics in one place, and to be told when something fails.</li></ul>`, VIS.run, { rev: true, tinted: true }),
+    section('When you need a headless run', `<p>Export the scenario as a Playwright test file (<code>.spec.js</code>, for <code>@playwright/test</code>). Playwright runs tests headless by default, so you can put the file in a build pipeline.</p>
+      <p>Each step becomes the nearest Playwright call: clicks, typing, waits, page checks, element checks and requests. Steps with no honest equivalent, such as the visual match, the accessibility and media checks, Watch a number, the failed-requests check, tabs and the logic steps, are left as comments, and you are told how many.</p>`),
+    section('Cost', `<p>Exporting is part of the extension. There is no subscription for KontrolCore.</p>${priceNote}`, '', { tinted: true }),
+  ],
+});
+
+// the guides hub
+out('guides.html', shell({
+  file: '/guides/', title: 'KontrolCore guides: QA automation, no-code testing and more', desc: 'Guides to automated website testing with KontrolCore: QA automation, no-code testing, running tests locally or from a pipeline, and headless vs real browsers.',
+  body: [
+    pageHero({ eyebrow: 'Guides', title: 'Automated website testing, <span class="accent">explained.</span>', lead: 'What KontrolCore can do, how it runs, and what it does not do.', art: heroArt(['QA automation', 'No code', `${tick}<span>No subscription</span>`]) }),
+    `<section class="band"><div class="wrap"><ul class="posts">${GUIDES.map((g) => `<li class="post"><h2><a href="/${g.slug}/">${g.title}</a></h2><p>${g.card}</p></li>`).join('')}</ul></div></section>`,
+    closingBand('Try it on your own site.', 'Install it, record one scenario, and see what it tells you.'),
+  ].join('\n'),
+}));
+
 // ---------------------------------------------------------------- the 404 page, sitemap.xml and robots.txt
 writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
   file: '/404', path: '/404/', noindex: true, title: 'Page not found - KontrolCore', desc: 'That page does not exist on the KontrolCore site.',
   body: [
     pageHero({ eyebrow: 'Error 404', title: 'That page <span class="accent">does not exist.</span>', lead: 'The address may be mistyped, or the page may have moved. Try one of these instead:' }),
-    `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
+    `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
   ].join('\n'),
 })));
 const sitemap = [...sitemapPaths].sort();
