@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KontrolCore privacy policy</title>
-<meta name="description" content="What the KontrolCore Chrome extension stores, what leaves your computer, and when.">
+<meta name="description" content="What the KontrolCore browser extension (Chrome and Edge) stores, what leaves your computer, and when.">
 <link rel="canonical" href="https://www.kontrolcore.com/privacy/">
 <meta name="theme-color" content="#f1f9fc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1b222c" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KontrolCore privacy policy">
-<meta property="og:description" content="What the KontrolCore Chrome extension stores, what leaves your computer, and when.">
+<meta property="og:description" content="What the KontrolCore browser extension (Chrome and Edge) stores, what leaves your computer, and when.">
 <meta property="og:url" content="https://www.kontrolcore.com/privacy/">
 <meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="KontrolCore: automate without complexity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="KontrolCore privacy policy">
-<meta name="twitter:description" content="What the KontrolCore Chrome extension stores, what leaves your computer, and when.">
+<meta name="twitter:description" content="What the KontrolCore browser extension (Chrome and Edge) stores, what leaves your computer, and when.">
 <meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <link rel="preload" href="/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +55,7 @@
     <div class="copy">
       <p class="eyebrow">Legal</p>
       <h1>KontrolCore privacy policy</h1>
-      <p class="lead">Applies to the KontrolCore Chrome extension. Last updated 3 October 2026.</p>
+      <p class="lead">Applies to the KontrolCore browser extension (Chrome and Edge). Last updated 7 November 2026.</p>
       
     </div>
     
@@ -64,16 +64,18 @@
 <section class="band"><div class="wrap legal">
   
   
+  
 
-  <p class="summary"><strong>In short:</strong> KontrolCore keeps your scenarios, steps, run history and settings on your own computer. It has no analytics, no advertising and no tracking, and it does not sell data. Information leaves your computer only when you use one of the features listed in section 2, and only what that feature needs.</p>
+  <p class="summary"><strong>In short:</strong> KontrolCore keeps your scenarios, steps, run history and settings on your own computer. It has no analytics, no advertising and no tracking, and it does not sell data. Information leaves your computer only when you use one of the features listed in section 2, and only what that feature needs. If you join a team, the scenarios you submit to it are shared with that team (see Team in section 2).</p>
 
   <h2>1. What stays on your computer</h2>
-  <p>KontrolCore stores the following in Chrome's extension storage on your device. It is not sent to us.</p>
+  <p>KontrolCore stores the following in your browser's extension storage on your device. It is not sent to us.</p>
   <ul>
     <li>Your scenarios, their steps and run settings, and any run data (CSV) you import.</li>
     <li>Run history: results, timings, step details, screenshots of failed steps and any run videos you record.</li>
     <li>Your settings, including alert rules, triggers and the phone-command passcode.</li>
-    <li>Your licence key and its status, and a random device identifier that KontrolCore creates for licence checks, sent with the name of your browser (for example Chrome) so you can tell your devices apart when you free a seat.</li>
+    <li>Your licence key and its status, and a random device identifier that KontrolCore creates for licence checks, sent with the name of your browser (for example Chrome) so you can tell your devices apart when you free a seat. A KontrolCore Server also says that it is a server, so it is counted apart from your devices.</li>
+    <li>Everything about a team you have joined that your machine has read from the team's database, so that it can show it without asking again: the team's scenarios, proposals and reviews, and a local index of what happened (the Audit tab).</li>
     <li>Your Anthropic API key, if you choose to use the AI features, the ntfy topic name, and any webhook addresses you enter.</li>
   </ul>
   <p>You can delete run history from inside KontrolCore at any time. Removing the extension deletes everything it stored.</p>
@@ -93,6 +95,10 @@
       <tr><td>Send a request step</td><td>A scenario step you write can send an HTTP request to an address you choose, with the headers and body you give it. The request goes from your browser straight to that address, never through KontrolCore's servers, and nothing is sent unless a scenario containing the step is run.</td></tr>
       <tr><td>No broken links check</td><td>A scenario step you add can check the links on a page. It asks each link, from your browser to the site the link points to (a request with no cookies and nothing from the page), only when a scenario containing the step is run. Nothing goes through KontrolCore's servers.</td></tr>
       <tr><td>Buying KontrolCore Pro</td><td>The upgrade button opens a checkout page run by a payment provider. KontrolCore never sees your card details.</td></tr>
+      <tr><td>Your licence on our website</td><td>If you use the licence page on KontrolCore's website, the licence key you type there goes to KontrolCore's licence service, which sends back whether the licence is active, how many devices it covers, and the browser name and last-seen time of each device using it, so you can free one. This only happens when you use that page; KontrolCore itself does not send it.</td></tr>
+      <tr><td>Team (only if you join a team)</td><td>Nothing is sent to a team until you join one. To sign you in, your licence key (or, for a team you joined with a code, the code and then a secret the service gave this machine), the random device identifier and the name you chose for reviews go to KontrolCore's licence service, which answers with a one-hour token. To share, the scenarios you submit to your team (their steps, including any text a step types, their settings and element pictures; never run history, imported run data, screenshots or videos), your proposals, reviews and comments, who you ask to review, your name and your picture, and a short check-in (your name, the name of your browser, whether this machine takes remote runs, and whether it is idle or running) so teammates can see you are there, go to the team's database, which is hosted at Google (Firebase). While a Workspace window is open on a machine that has joined, one open connection tells the database the moment something changes; it is closed when the window is hidden. Members of your team can read what you submit, and so can KontrolCore, which runs the team database (a database at Google (Firebase) in a KontrolCore project, stored in Europe). Commands to run a suite and their answers are deleted after 30 days; scenarios, proposals and reviews stay until you delete the team's data (Settings, Team, Delete team data).</td></tr>
+      <tr><td>KontrolCore Server (only if you set one up)</td><td>Nothing is sent to a server until you set one up for the project. On the same computer, the server's access token goes to it (to prove it is you). On another computer, nothing readable and never the token: every request and answer is encrypted with keys made from the token. When you press Connect, the pairing code you typed goes to the server on this computer and, once paired, your licence key and the project name go to it so it can set itself up as one of your machines. When you press Run on server for a personal suite, that suite and its scenarios (steps and settings) go to the server and the results come back. A video of a run stays on the server and is fetched from it only when you ask.</td></tr>
+      <tr><td>KontrolCore Server downloads (only if you press a download button)</td><td>To get a download link for the server program: your licence key (or, for a team pack, the team credentials this machine holds), the device identifier and the system you asked for, to KontrolCore's licence service, which answers with links that work for an hour. The file comes from the same service. Nothing about your scenarios is sent.</td></tr>
     </tbody>
   </table>
   <p>KontrolCore's licence and suggestion services use your IP address only to limit how many requests one caller can make in a short time. They do not keep a record of it.</p>
@@ -105,12 +111,14 @@
   </ul>
 
   <h2>4. Why KontrolCore asks for access to all websites</h2>
-  <p>A scenario can target any address you choose, so Chrome asks KontrolCore for permission to run on all sites. It uses that permission only to carry out the steps you built, in the windows it opens for them.</p>
+  <p>A scenario can target any address you choose, so your browser asks KontrolCore for permission to run on all sites. It uses that permission only to carry out the steps you built, in the windows it opens for them.</p>
 
   <h2>5. Your choices</h2>
   <ul>
-    <li>Leave the features in section 2 switched off and nothing leaves your computer except a licence check, if you have a licence.</li>
+    <li>Leave the features in section 2 switched off, do not join a team and do not set up a server, and nothing leaves your computer except a licence check, if you have a licence.</li>
     <li>Delete run history from inside KontrolCore, or remove the extension to delete everything it stored.</li>
+    <li>To leave a team, use Leave in the Team tab: your machine stops sending to the team and drops the copy of the team's data it kept.</li>
+    <li>To delete what a team stored in the team database, use Delete team data (the red action in Settings, Team): it removes the team's scenarios, proposals, reviews, comments, machines, names and pictures from the database for everyone in the team. Scenarios already on your computers stay there.</li>
     <li>To ask about, or have removed, anything you sent through the suggestion box, use the suggestion box again and say so, giving the email address you used.</li>
   </ul>
 

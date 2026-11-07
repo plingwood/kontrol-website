@@ -429,7 +429,8 @@ for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['ter
   const main = raw.match(/<main>([\s\S]*?)<\/main>/)[1];
   const h1 = main.match(/<h1>([\s\S]*?)<\/h1>/)[1];
   const updated = (main.match(/<p class="updated">([\s\S]*?)<\/p>/) || [, ''])[1];
-  const rest = main.replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<p class="updated">[\s\S]*?<\/p>/, '');
+  // the extension repo's hosted pages carry their own logo block (two inline pictures) above the title: the site's header already has the logo
+  const rest = main.replace(/<div class="brand">[\s\S]*?<\/div>/, '').replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<p class="updated">[\s\S]*?<\/p>/, '');
   out(file, shell({
     file: route, title, desc,
     body: [
@@ -567,7 +568,7 @@ if (NEXT) {
       section('Run a session on every machine', `<p class="lead">Send one test session to the machines in your team and see a result from each.</p>
         <p>Any member can send a session. Each machine decides for itself: it runs a session only if its own remote runs switch is on, and that switch is off by default. A machine runs exactly the versions the session names, and if it cannot, it says why in words, such as "not run: needs Checkout v7, has v6".</p>
         <p>Results come back as a grid of scenarios by machine. See <a href="/distributed-browser-automation/">distributed browser automation</a>.</p>`, VIS.told),
-      section('Your machines, joined on purpose', `<p>Nothing is sent to a team until a machine joins it, with a team code from the owner. The owner sees the members, can remove one and can change the team code. Team data is stored in a shared team database. ${OWN('confirm naming Google Firebase here, and that the team channel is on the privacy page before release')}</p>`, VIS.shield, { rev: true, tinted: true }),
+      section('Your machines, joined on purpose', `<p>Nothing is sent to a team until a machine joins it, with a team code from the owner. The owner sees the members, can remove one and can change the team code. Team data is stored in a shared team database. ${OWN('the privacy policy already names Google Firebase for team data; confirm you want it named on this page too')}</p>`, VIS.shield, { rev: true, tinted: true }),
       section('Price', teamPrice, '', {}),
     ],
   });

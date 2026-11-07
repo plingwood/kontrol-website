@@ -18,7 +18,7 @@ Do not commit that output: undo it with `git checkout -- . && git clean -fd`.
 ## Publish it at release
 1. Answer each marker (search `OWN(` in `tools/build.mjs`) and replace it with the real text. Today they are:
    - team pack sizes and prices (after the team-pack terms are approved)
-   - whether to name Google Firebase on the site, and the team channel on the privacy page
+   - whether to name Google Firebase on the team page (the privacy policy already names it)
    - where the server installer or Docker image is downloaded from, and which operating systems are supported at release
      (the repo says the Docker image is private for now)
    - confirm that one licence key covers up to ten servers, that none counts as a device, and that the free trial does not include servers
@@ -42,6 +42,12 @@ a version that no longer says "not headless" and links to the server page. At re
 They come from the extension repo (`design/kontrol-server.md`, `server/README.md`): the server is the real extension in a headless Chromium, joins the team as a
 machine, can keep a schedule that runs with your browser closed, supports a one-time visible sign-in, and between computers uses an encrypted link. Re-check them against the
 release before publishing.
+
+## The privacy and terms pages already cover the team and the server
+`legal/src/privacy.html` and `terms.html` are copied from the extension repo and now describe the team feature, team packs, the server and server downloads.
+That text is live on the site, so the team feature is already public there. The "What can leave your computer" table on the privacy and security
+page (`content/privacy-table.html`) does not list the team and server channels yet: add them when the team pages go live. Refunds and security pages
+were not re-copied: compare them with the extension repo too.
 
 ## Not claimed
 Nothing on these pages promises a date. "Headless" appears only for the server, as you described it. Distributed runs are described as the repo
