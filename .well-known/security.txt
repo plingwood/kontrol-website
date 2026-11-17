@@ -1,4 +1,4 @@
-# KONTROL security contact (RFC 9116). Served at https://kontrolcore.com/.well-known/security.txt
+# KontrolCore security contact (RFC 9116). Served at https://kontrolcore.com/.well-known/security.txt
 # Renew the Expires date before it passes.
 Contact: mailto:kontrolapplication@gmail.com
 Expires: 2027-09-30T00:00:00.000Z

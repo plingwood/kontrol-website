@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run tests on a server, headless | KontrolCore</title>
+<meta name="description" content="A machine in your team can be a server that runs tests headless, with no browser window. It runs the real KontrolCore extension, on a schedule, with your browser closed.">
+<link rel="canonical" href="https://www.kontrolcore.com/headless-test-server/">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="KontrolCore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Run tests on a server, headless | KontrolCore">
+<meta property="og:description" content="A machine in your team can be a server that runs tests headless, with no browser window. It runs the real KontrolCore extension, on a schedule, with your browser closed.">
+<meta property="og:url" content="https://www.kontrolcore.com/headless-test-server/">
+<meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KontrolCore: automate without complexity">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run tests on a server, headless | KontrolCore">
+<meta name="twitter:description" content="A machine in your team can be a server that runs tests headless, with no browser window. It runs the real KontrolCore extension, on a schedule, with your browser closed.">
+<meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/images/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/favicon-180.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
+<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
+<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
+<path class="gem" d="M80 64l13 7.5v17L80 96l-13-7.5v-17z"/></g></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/guides/" aria-current="page">Guides</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/">Your licence</a></nav>
+    <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a>
+  </div>
+</header>
+<main id="main">
+<section class="band night page-hero">
+  
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">Guide</p>
+      <h1>Headless test servers, <span class="accent">in your team.</span></h1>
+      <p class="lead">A machine in your team can be a server that runs tests headless, with no browser window, and reports its results like any other machine.</p>
+      
+    </div>
+    <div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-mark.svg" alt="" width="220" height="220"></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap split">
+    <div class="copy"><h2 class="section-title">What a headless server is</h2><p class="lead">A headless browser runs without a visible window.</p><p>On your own computer KontrolCore runs in a real Chrome window. A server runs your tests headless instead. It is the real KontrolCore extension running in a headless Chromium, not a separate re-creation, so your scenarios and every step behave the same way. You can have several servers.</p></div><div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+<g class="row"><circle class="okc" cx="34" cy="38" r="10"/><path class="okp" d="M29 38l4 4 7-8"/><rect class="bar" x="54" y="33" width="88" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="75" r="10"/><path class="okp" d="M29 75l4 4 7-8"/><rect class="bar" x="54" y="70" width="64" height="10" rx="5"/></g>
+<g class="row"><circle class="okc" cx="34" cy="112" r="10"/><path class="okp" d="M29 112l4 4 7-8"/><rect class="bar" x="54" y="107" width="76" height="10" rx="5"/></g>
+<circle class="clk" cx="188" cy="75" r="34"/><path class="clk h" d="M188 55v20l14 9"/>
+<path class="arr" d="M156 52a38 38 0 0 1 64-6M220 98a38 38 0 0 1-64 6"/><path class="arr" d="M222 34v14h-14M154 116v-14h14"/></svg></div>
+  </div>
+</section>
+<section class="band tinted">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">A machine in your team</h2><p>A server joins your team as a machine, named with your name and "KontrolCore Server". Send it a session and the answer appears in the team's results grid like any other machine's, with a verdict or the reason it did not run.</p><p>You can also keep a schedule on the server. It then runs the session with your own browser closed, and the result is recorded in the grid like any other run.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Logins</h2><p>Scenarios can sign in with ordinary steps, including a step for one-time codes. If a site needs you to sign in yourself, the server can open its own browser profile in a visible window once. You sign in there, and the server returns to headless with the sign-in kept. A sign-in check tells you whether the server is still signed in.</p></div>
+  </div>
+</section>
+<section class="band tinted">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Set it up</h2><p>Download the installer from the Servers tab (a licence or a team pack is needed; the free trial does not include it). There is a Windows installer and a Linux installer for Ubuntu 22.04 and 24.04, Debian 12 and systems built on them, such as Linux Mint. The Windows installer is not code-signed yet, so Windows warns before it runs.</p>
+        <p>The installer shows a server code. In the Servers tab press the plus, type the server's address and the code, and the server joins your team as one of its machines. Another computer works the same way: allowing other computers is a separate switch on the server, and between computers every request is encrypted. A server uses Chromium, or the Edge or Chrome installed on that machine.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Several servers, one session at a time</h2><p>The Servers tab lists your servers, each with Start, Stop, Restart, its schedules and its console. A server runs one session at a time and queues the rest, so more servers means more sessions at once. Each has its own browser profile, so each is signed in once to the sites your tests use, and a check tells you when a sign-in has expired.</p></div>
+  </div>
+</section>
+<section class="band tinted">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Which plan covers it</h2><p>A server does not use one of your three device seats. One licence key covers up to ten servers, and servers are free in a team pack too. The free 30-day trial does not include servers or Team. There is no subscription for KontrolCore.</p></div>
+  </div>
+</section>
+<section class="band tinted">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">More guides</h2><ul class="plain wide"><li><a href="/qa-automation-testing/">QA automation testing without a QA team</a></li><li><a href="/no-code-testing/">No-code website testing in Chrome</a></li><li><a href="/local-and-remote-execution/">Run tests locally, from your phone or from a pipeline</a></li><li><a href="/headless-vs-real-browser/">Headless browser testing vs a real browser</a></li><li><a href="/team-test-automation/">Team test automation: share scenarios, review changes, run on every machine</a></li><li><a href="/distributed-browser-automation/">Local and distributed browser automation</a></li></ul></div>
+  </div>
+</section>
+<section class="band night closing">
+  
+  <div class="wrap">
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <h2>Try it on your own site.</h2>
+    <p class="lead">Install it, record one scenario, and see what it tells you.</p>
+    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+  </div>
+</section>
+</main>
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+  </div>
+</footer>
+</body>
+</html>
