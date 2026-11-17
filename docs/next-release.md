@@ -17,6 +17,7 @@ Servers: Windows and Linux installers (Ubuntu 22.04 and 24.04, Debian 12 and sys
 does not include Team or servers. Remote runs are on by default on each machine. The Docker image is not mentioned anywhere on the site, on purpose.
 
 ## Still to do by hand
-- Team pack buy buttons (Stripe links), and the Edge Add-ons link next to the Chrome Web Store one.
+- Team pack buy buttons: the owner gave three Stripe links on 2026-11-17 but they are **test-mode links** (`buy.stripe.com/test_...`), so they are not on the site. Add each pack's live link next to its row in the team pack table (`teamPrice` in `tools/build.mjs`).
+- (Done: the Edge Add-ons link is next to the Chrome Web Store one in the footer, the home page, the Standard plan and the closing band.)
 - Search Console: submit the new sitemap and request indexing for the new pages; re-run the Rich Results Test.
 - Re-check the features page against the next release (labels are not shared with a team yet; the manuals' Team screenshots are from before the review screen rework).

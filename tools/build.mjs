@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = 'https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo';
+const EDGE = 'https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc';
 const BUY = 'https://buy.stripe.com/28E9AV2NFbxI3N3fOfa3u01';
 const API = 'https://kontrol-license.plingwood.workers.dev';
 const SITE = 'https://www.kontrolcore.com';
@@ -157,7 +158,7 @@ ${body}
 <footer class="site">
   <div class="wrap foot">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
-    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+    <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="${EDGE}">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
 </body>
@@ -185,7 +186,7 @@ const closingBand = (title, lead) => `<section class="band night closing">
     <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
-    <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a></p>
+    <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a> <a class="btn big" href="${EDGE}">Add to Edge</a></p>
   </div>
 </section>`;
 
@@ -244,7 +245,7 @@ out('pricing.html', shell({
       <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="44"/><circle cx="60" cy="60" r="14"/><path d="M60 8v20M60 92v20M8 60h20M92 60h20"/></svg>
       <h2>Standard</h2><p class="price">Free</p>
       <ul class="plain"><li>Every action and check step, and the recorder</li><li>Run Now, Test and Debug of anything</li><li>Results, metrics and notifications</li><li>Phone remote control and AI features</li><li>Up to three Loops at once</li><li>Suites run by hand</li></ul>
-      <p class="actions"><a class="btn" href="${STORE}">Add to Chrome</a></p>
+      <p class="actions"><a class="btn" href="${STORE}">Add to Chrome</a> <a class="btn" href="${EDGE}">Add to Edge</a></p>
     </article>
     <article class="pro">
       <svg class="deco" viewBox="0 0 120 120" aria-hidden="true"><circle cx="40" cy="60" r="24"/><circle cx="40" cy="60" r="8"/><path d="M64 60h48M96 60v16M108 60v10"/></svg>
