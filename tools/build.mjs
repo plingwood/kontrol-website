@@ -149,7 +149,6 @@ ${CHIP}<a class="skip" href="#main">Skip to content</a>
   <div class="wrap bar">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <nav aria-label="Main">${nav}</nav>
-    <a class="btn primary" href="${STORE}">Add to Chrome</a>
   </div>
 </header>
 <main id="main">
