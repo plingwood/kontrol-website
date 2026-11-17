@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="KontrolCore">
+  <title>KontrolCore</title>
+  <defs>
+    <linearGradient id="kc" gradientUnits="userSpaceOnUse" x1="10.19" y1="0" x2="117.81" y2="0">
+      <stop offset="0" stop-color="#0F6EE6"/><stop offset="0.42" stop-color="#1488F2"/><stop offset="0.62" stop-color="#26A6EE"/><stop offset="1" stop-color="#31BBEF"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#kc)" fill-rule="evenodd" d="M75.28 8 L117.81 8 L117.81 49.95 L91.36 49.95 L91.36 29.93 L57.93 63.43 L87.87 93.37 L91.3 93.37 L91.3 77.16 L117.81 77.16 L117.81 120 L76.3 120 L36.83 80.53 L36.83 119.94 L10.19 119.94 L10.19 96.8 L19.47 87.52 L19.47 110.66 L27.55 110.66 L27.55 80.08 L38.48 69.09 L79.86 110.47 L108.59 110.47 L108.59 86.69 L100.58 86.69 L100.58 102.58 L83.42 102.58 L44.33 63.49 L82.91 24.97 L100.52 24.97 L100.52 40.54 L108.59 40.54 L108.59 17.34 L78.84 17.34 L10.26 85.93 L10.26 8.13 L36.89 8.13 L36.89 46.39 Z M19.47 17.28 L27.55 17.28 L27.55 55.67 L19.47 63.75 Z"/>
+</svg>

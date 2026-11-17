@@ -6,8 +6,8 @@
 <title>KontrolCore: no-code QA automation testing, no subscription</title>
 <meta name="description" content="No-code QA automation testing in Chrome: record a scenario, run it locally or from a pipeline, get told when it breaks. Free, or $29 once. No subscription.">
 <link rel="canonical" href="https://www.kontrolcore.com/">
-<meta name="theme-color" content="#f1f9fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b222c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="KontrolCore: no-code QA automation testing, no subscription">
@@ -21,9 +21,7 @@
 <meta name="twitter:title" content="KontrolCore: no-code QA automation testing, no subscription">
 <meta name="twitter:description" content="No-code QA automation testing in Chrome: record a scenario, run it locally or from a pipeline, get told when it breaks. Free, or $29 once. No subscription.">
 <meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
-<link rel="preload" href="/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/fonts/montserrat-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
 <link rel="stylesheet" href="/style.css">
@@ -39,7 +37,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <nav aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/">Your licence</a></nav>
     <a class="btn primary" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a>
   </div>
@@ -47,17 +45,7 @@
 <main id="main">
 
 <section class="band night hero-split">
-  <svg class="traces" viewBox="0 0 1440 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 510h1440M0 595h1440M0 680h1440M0 0v680M120 0v680M240 0v680M360 0v680M480 0v680M600 0v680M720 0v680M840 0v680M960 0v680M1080 0v680M1200 0v680M1320 0v680M1440 0v680"/></g>
-    <g class="trace c"><path d="M1440 90H1180L1140 130H900L860 170H700"/><circle cx="700" cy="170" r="5"/></g>
-    <g class="trace g"><path d="M1440 590H1260L1220 550H980L940 510H760"/><circle cx="760" cy="510" r="5"/></g>
-    <g class="trace g"><path d="M1440 40H1000L970 70H820"/><circle cx="820" cy="70" r="5"/></g>
-    <g class="trace c"><path d="M1440 640H1100L1070 610H880"/><circle cx="880" cy="610" r="5"/></g>
-    
-    
-    <g class="pulse c"><path d="M1440 90H1180L1140 130H900L860 170H700"/></g>
-    <g class="pulse g"><path d="M1440 590H1260L1220 550H980L940 510H760"/></g>
-  </svg>
+  
   <div class="wrap split">
     <div class="copy">
       <p class="eyebrow">Automated testing software</p>
@@ -68,29 +56,10 @@
       <p class="note">Pro is a one-off $29. One key covers up to three of your devices.</p>
     </div>
 
-    <div class="stage">
-      <div class="float rec" aria-hidden="true"><span class="rdot"></span>Recording</div>
-      <div class="float loop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-4.9M19 12a7 7 0 0 1-12 4.9"/><path d="M17.5 3.5v4h-4M6.5 20.5v-4h4"/></svg>Loop, every 5 minutes</div>
-      <div class="float ok" aria-hidden="true"><span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span><strong>Checkout, as a guest</strong><br>All 6 steps passed</span></div>
-      <figure class="run" aria-label="An example run of a scenario, with one failed step">
-      <figcaption class="run-bar">
-        <span class="dot fail" aria-hidden="true"></span>
-        <span class="run-name">Checkout, as a guest</span>
-        <span class="run-tag">Example run</span>
-      </figcaption>
-      <ol class="steps">
-        <li style="--i:0"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Go to <code>https://shop.example/</code></span><span class="t">0.8 s</span><span class="sr">Passed</span></li>
-        <li style="--i:1"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Click <code>[data-test="add-to-cart"]</code></span><span class="t">0.2 s</span><span class="sr">Passed</span></li>
-        <li style="--i:2"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Click <code>#checkout</code></span><span class="t">0.3 s</span><span class="sr">Passed</span></li>
-        <li style="--i:3"><span class="mk pass" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><span class="what">Type into <code>input[name="email"]</code></span><span class="t">0.4 s</span><span class="sr">Passed</span></li>
-        <li style="--i:4" class="bad"><span class="mk fail" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></span><span class="what">Check that "Order confirmed" is visible<small>Not found after 10 s</small></span><span class="t">10.0 s</span><span class="sr">Failed</span></li>
-        <li style="--i:5" class="skip-row"><span class="mk skipped" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 8h8"/></svg></span><span class="what">Take a screenshot</span><span class="t">Skipped</span></li>
-      </ol>
-      <div class="alert" role="note">
-        <svg class="ic-phone" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-        <span><strong>Sent to your phone:</strong> "Checkout, as a guest" failed at step 5.</span>
-      </div>
-    </figure>
+    <div class="stage shotstage">
+      <figure class="shot" aria-label="The KontrolCore workspace: scenarios, runs and what needs attention">
+        <img src="/images/app-overview.jpg" alt="The KontrolCore Overview: five scenarios, one failing, with the failing step named and the recent runs listed" width="1920" height="1230" fetchpriority="high">
+      </figure>
     </div>
   </div>
 </section>
@@ -137,10 +106,7 @@
 </section>
 
 <section class="band night">
-  <svg class="traces dim" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <use href="#chip" class="chipuse c" x="10" y="360" width="150" height="150"/><g class="trace c"><path d="M150 440H280L320 400H600"/><circle cx="600" cy="400" r="5"/></g>
-    <use href="#chip" class="chipuse g" x="1290" y="20" width="150" height="150"/><g class="trace g"><path d="M1305 100H1180L1140 140H820"/><circle cx="820" cy="140" r="5"/></g>
-  </svg>
+  
   <div class="wrap">
     <h2 class="section-title">Everything you need to watch a site</h2>
     <ol class="rail">
@@ -272,13 +238,9 @@
 </section>
 
 <section class="band night closing">
-  <svg class="traces" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <use href="#chip" class="chipuse c" x="40" y="130" width="170" height="170"/><g class="trace c"><path d="M200 215H280L310 185H400"/><circle cx="400" cy="185" r="5"/></g><g class="trace c"><path d="M200 245H270L300 275H380"/><circle cx="380" cy="275" r="5"/></g>
-    <use href="#chip" class="chipuse g" x="1230" y="130" width="170" height="170"/><g class="trace g"><path d="M1240 215H1160L1130 185H1040"/><circle cx="1040" cy="185" r="5"/></g><g class="trace g"><path d="M1240 245H1170L1140 275H1060"/><circle cx="1060" cy="275" r="5"/></g>
-    <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
-  </svg>
+  
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>Point it at your own site.</h2>
     <p class="lead">Install it, record one scenario, and see what it tells you.</p>
     <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
@@ -288,7 +250,7 @@
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
   </div>
 </footer>
