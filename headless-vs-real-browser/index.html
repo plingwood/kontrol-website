@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Headless browser testing vs a real browser | KontrolCore</title>
-<meta name="description" content="KontrolCore runs in a real Chrome window, not a headless browser. See when that is the right choice and how to export a scenario to Playwright for headless runs.">
+<meta name="description" content="KontrolCore runs in a real Chrome window on your computer and headless on a server. See when to use each, and how to export a scenario to Playwright.">
 <link rel="canonical" href="https://www.kontrolcore.com/headless-vs-real-browser/">
 <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Headless browser testing vs a real browser | KontrolCore">
-<meta property="og:description" content="KontrolCore runs in a real Chrome window, not a headless browser. See when that is the right choice and how to export a scenario to Playwright for headless runs.">
+<meta property="og:description" content="KontrolCore runs in a real Chrome window on your computer and headless on a server. See when to use each, and how to export a scenario to Playwright.">
 <meta property="og:url" content="https://www.kontrolcore.com/headless-vs-real-browser/">
 <meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="KontrolCore: automate without complexity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Headless browser testing vs a real browser | KontrolCore">
-<meta name="twitter:description" content="KontrolCore runs in a real Chrome window, not a headless browser. See when that is the right choice and how to export a scenario to Playwright for headless runs.">
+<meta name="twitter:description" content="KontrolCore runs in a real Chrome window on your computer and headless on a server. See when to use each, and how to export a scenario to Playwright.">
 <meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
@@ -48,7 +48,7 @@
     <div class="copy">
       <p class="eyebrow">Guide</p>
       <h1>Headless browser testing <span class="accent">or a real browser?</span></h1>
-      <p class="lead">A headless browser runs without a visible window, which suits servers and CI. A real browser is what your visitors use. KontrolCore is the second kind.</p>
+      <p class="lead">A headless browser runs without a visible window, which suits servers and CI. A real browser is what your visitors use. KontrolCore does both: a real Chrome window on your computer, and headless on a server.</p>
       
     </div>
     <div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-mark.svg" alt="" width="220" height="220"></div>
@@ -56,8 +56,7 @@
 </section>
 <section class="band">
   <div class="wrap split">
-    <div class="copy"><h2 class="section-title">KontrolCore runs in real Chrome</h2><p class="lead">It is a Chrome extension, so every run happens in an ordinary Chrome window.</p>
-      <p>Each run opens in its own window without taking focus, so a failure screenshot shows what a visitor would have seen. KontrolCore is not a headless tool, and it only runs in Chrome.</p></div><div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
+    <div class="copy"><h2 class="section-title">Real Chrome on your computer</h2><p class="lead">Every run on your computer happens in an ordinary Chrome window.</p><p>Each run opens in its own window without taking focus, so a failure screenshot shows what a visitor would have seen.</p></div><div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
 <rect class="fr" x="8" y="8" width="224" height="134" rx="10"/><path class="ln" d="M8 34h224"/><circle class="d" cx="22" cy="21" r="3.5"/><circle class="d" cx="34" cy="21" r="3.5"/><circle class="d" cx="46" cy="21" r="3.5"/>
 <rect class="el b" x="30" y="56" width="84" height="30" rx="7"/><path class="ln" d="M30 106h130M30 120h96"/>
 <path class="cur" d="M96 82l22 10-9 3 5 9-5 3-5-9-6 6z"/>
@@ -77,18 +76,23 @@
 </section>
 <section class="band">
   <div class="wrap">
-    <div class="copy"><h2 class="section-title">When you need a headless run</h2><p>Export the scenario as a Playwright test file (<code>.spec.js</code>, for <code>@playwright/test</code>). Playwright runs tests headless by default, so you can put the file in a build pipeline.</p>
+    <div class="copy"><h2 class="section-title">Headless on a server</h2><p>A machine in your team can be a server that runs tests headless. See <a href="/headless-test-server/">headless test servers</a>.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Or take it into code</h2><p>Export the scenario as a Playwright test file (<code>.spec.js</code>, for <code>@playwright/test</code>). Playwright runs tests headless by default, so you can put the file in a build pipeline.</p>
       <p>Each step becomes the nearest Playwright call: clicks, typing, waits, page checks, element checks and requests. Steps with no honest equivalent, such as the visual match, the accessibility and media checks, Watch a number, the failed-requests check, tabs and the logic steps, are left as comments, and you are told how many.</p></div>
   </div>
 </section>
 <section class="band tinted">
   <div class="wrap">
-    <div class="copy"><h2 class="section-title">Cost</h2><p>Exporting is part of the extension. There is no subscription for KontrolCore.</p><p>The free version has every step type. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p></div>
+    <div class="copy"><h2 class="section-title">Cost</h2><p>There is no subscription for KontrolCore.</p><p>The free version has every action and check step. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p></div>
   </div>
 </section>
 <section class="band tinted">
   <div class="wrap">
-    <div class="copy"><h2 class="section-title">More guides</h2><ul class="plain wide"><li><a href="/qa-automation-testing/">QA automation testing without a QA team</a></li><li><a href="/no-code-testing/">No-code website testing in Chrome</a></li><li><a href="/local-and-remote-execution/">Run tests locally, from your phone or from a pipeline</a></li></ul></div>
+    <div class="copy"><h2 class="section-title">More guides</h2><ul class="plain wide"><li><a href="/qa-automation-testing/">QA automation testing without a QA team</a></li><li><a href="/no-code-testing/">No-code website testing in Chrome</a></li><li><a href="/local-and-remote-execution/">Run tests locally, from your phone or from a pipeline</a></li><li><a href="/team-test-automation/">Team test automation: share scenarios, review changes, run on every machine</a></li><li><a href="/distributed-browser-automation/">Local and distributed browser automation</a></li><li><a href="/headless-test-server/">Run tests on a server, headless</a></li></ul></div>
   </div>
 </section>
 <section class="band night closing">
@@ -97,14 +101,14 @@
     <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>Try it on your own site.</h2>
     <p class="lead">Install it, record one scenario, and see what it tells you.</p>
-    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a> <a class="btn big" href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Add to Edge</a></p>
   </div>
 </section>
 </main>
 <footer class="site">
   <div class="wrap foot">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
-    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
   </div>
 </footer>
 </body>

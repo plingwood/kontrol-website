@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run tests locally, from your phone or from a pipeline | KontrolCore</title>
-<meta name="description" content="Run website tests in your own Chrome, control them from your phone, or start them from a CI pipeline or cron job on a machine where Chrome is open.">
+<meta name="description" content="Run website tests in your own Chrome, headless on a server, or on every machine in your team. Control them from your phone or start them from a CI pipeline.">
 <link rel="canonical" href="https://www.kontrolcore.com/local-and-remote-execution/">
 <meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Run tests locally, from your phone or from a pipeline | KontrolCore">
-<meta property="og:description" content="Run website tests in your own Chrome, control them from your phone, or start them from a CI pipeline or cron job on a machine where Chrome is open.">
+<meta property="og:description" content="Run website tests in your own Chrome, headless on a server, or on every machine in your team. Control them from your phone or start them from a CI pipeline.">
 <meta property="og:url" content="https://www.kontrolcore.com/local-and-remote-execution/">
 <meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="KontrolCore: automate without complexity">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Run tests locally, from your phone or from a pipeline | KontrolCore">
-<meta name="twitter:description" content="Run website tests in your own Chrome, control them from your phone, or start them from a CI pipeline or cron job on a machine where Chrome is open.">
+<meta name="twitter:description" content="Run website tests in your own Chrome, headless on a server, or on every machine in your team. Control them from your phone or start them from a CI pipeline.">
 <meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
@@ -47,8 +47,8 @@
   <div class="wrap split">
     <div class="copy">
       <p class="eyebrow">Guide</p>
-      <h1>Run tests locally, <span class="accent">from your phone or a pipeline.</span></h1>
-      <p class="lead">KontrolCore runs scenarios in the Chrome on your computer. You can control them from your phone, and Pro lets a CI job or cron entry run one and wait for the answer.</p>
+      <h1>Run tests locally, <span class="accent">on a server or across machines.</span></h1>
+      <p class="lead">KontrolCore runs scenarios in the Chrome on your computer, headless on a server, or on every machine in your team. You can control them from your phone, and Pro lets a CI job or cron entry run one and wait for the answer.</p>
       
     </div>
     <div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-mark.svg" alt="" width="220" height="220"></div>
@@ -83,13 +83,17 @@
 </section>
 <section class="band tinted">
   <div class="wrap">
-    <div class="copy"><h2 class="section-title">What it is not</h2><p>KontrolCore does not run your tests on servers we host. The browser is the one on the machine where KontrolCore is installed. To run tests on a server or a spare machine, open Chrome there with the extension and use the phone commands or the pipeline script to start them. It does not run scenarios across several machines at once.</p>
-      <p>If you need a headless run, read <a href="/headless-vs-real-browser/">headless browser testing vs a real browser</a>.</p><p>The free version has every step type. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p></div>
+    <div class="copy"><h2 class="section-title">Run it on a server</h2><p>A machine in your team can be a server that runs tests headless, with no browser window. See <a href="/headless-test-server/">headless test servers</a>.</p></div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="copy"><h2 class="section-title">Run it across machines</h2><p>Send one session to every machine in your team and see a result from each. See <a href="/distributed-browser-automation/">distributed browser automation</a> and <a href="/team-test-automation/">team test automation</a>.</p><p>The free version has every action and check step. Pro is a one-off $29 with no subscription, and one key covers up to three of your devices. See <a href="/pricing/">pricing</a>.</p></div>
   </div>
 </section>
 <section class="band tinted">
   <div class="wrap">
-    <div class="copy"><h2 class="section-title">More guides</h2><ul class="plain wide"><li><a href="/qa-automation-testing/">QA automation testing without a QA team</a></li><li><a href="/no-code-testing/">No-code website testing in Chrome</a></li><li><a href="/headless-vs-real-browser/">Headless browser testing vs a real browser</a></li></ul></div>
+    <div class="copy"><h2 class="section-title">More guides</h2><ul class="plain wide"><li><a href="/qa-automation-testing/">QA automation testing without a QA team</a></li><li><a href="/no-code-testing/">No-code website testing in Chrome</a></li><li><a href="/headless-vs-real-browser/">Headless browser testing vs a real browser</a></li><li><a href="/team-test-automation/">Team test automation: share scenarios, review changes, run on every machine</a></li><li><a href="/distributed-browser-automation/">Local and distributed browser automation</a></li><li><a href="/headless-test-server/">Run tests on a server, headless</a></li></ul></div>
   </div>
 </section>
 <section class="band night closing">
@@ -98,14 +102,14 @@
     <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>Try it on your own site.</h2>
     <p class="lead">Install it, record one scenario, and see what it tells you.</p>
-    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a></p>
+    <p class="actions"><a class="btn primary big" href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Add to Chrome</a> <a class="btn big" href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Add to Edge</a></p>
   </div>
 </section>
 </main>
 <footer class="site">
   <div class="wrap foot">
     <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
-    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
   </div>
 </footer>
 </body>
