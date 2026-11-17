@@ -13,7 +13,7 @@ const API = 'https://kontrol-license.plingwood.workers.dev';
 const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
-const FONT_PRELOADS = [400, 500, 600].map((w) => `<link rel="preload" href="/fonts/montserrat-latin-${w}-normal.woff2" as="font" type="font/woff2" crossorigin>`).join('\n');
+const FONT_PRELOADS = `<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -73,24 +73,9 @@ const CHIP = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 </defs></svg>
 `;
 const GRID = '<g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>';
-const PAGE_TRACES = `<svg class="traces" viewBox="0 0 1440 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">${GRID}
-    <g class="trace c"><path d="M1440 70H1160L1130 100H980"/><circle cx="980" cy="100" r="5"/></g>
-    <g class="trace g"><path d="M1440 380H1240L1210 350H1040"/><circle cx="1040" cy="350" r="5"/></g>
-    <g class="trace c faint"><path d="M0 400H200L230 370H400"/><circle cx="400" cy="370" r="5"/></g>
-    <g class="pulse c"><path d="M1440 70H1160L1130 100H980"/></g><g class="pulse g"><path d="M1440 380H1240L1210 350H1040"/></g>
-  </svg>`;
+const PAGE_TRACES = ``;
 // A chip with traces running out to both sides, and floating labels around it (decorative).
-const heroArt = (floats = []) => `<div class="stage heroart" aria-hidden="true">
-      <svg class="chipart" viewBox="0 0 420 260" focusable="false">
-        <use href="#chip" class="chipuse c" x="135" y="55" width="150" height="150"/>
-        <g class="trace c"><path d="M154 109H100L70 79H12"/><circle cx="12" cy="79" r="5"/></g>
-        <g class="trace g"><path d="M154 151H100L70 181H12"/><circle cx="12" cy="181" r="5"/></g>
-        <g class="trace g"><path d="M266 109H320L350 79H408"/><circle cx="408" cy="79" r="5"/></g>
-        <g class="trace c"><path d="M266 151H320L350 181H408"/><circle cx="408" cy="181" r="5"/></g>
-        <g class="pulse c"><path d="M154 109H100L70 79H12"/></g><g class="pulse g"><path d="M266 151H320L350 181H408"/></g>
-      </svg>
-      ${floats.map((f, i) => `<div class="float f${i + 1}">${f}</div>`).join('')}
-    </div>`;
+const heroArt = () => `<div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-mark.svg" alt="" width="220" height="220"></div>`;
 const tick = '<span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
 const dotRed = '<span class="rdot"></span>';
 
@@ -137,8 +122,8 @@ function shell({ file, path, title, desc, body, script, noindex = false, type = 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="canonical" href="${url}">
-<meta name="theme-color" content="#f1f9fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b222c" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="${type}">
 <meta property="og:title" content="${esc(title)}">
@@ -161,7 +146,7 @@ ${FONT_PRELOADS}
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <nav aria-label="Main">${nav}</nav>
     <a class="btn primary" href="${STORE}">Add to Chrome</a>
   </div>
@@ -171,7 +156,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
     <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
@@ -195,13 +180,9 @@ const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<sect
 </section>`;
 
 const closingBand = (title, lead) => `<section class="band night closing">
-  <svg class="traces" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <use href="#chip" class="chipuse c" x="40" y="130" width="170" height="170"/><g class="trace c"><path d="M200 215H280L310 185H400"/><circle cx="400" cy="185" r="5"/></g><g class="trace c"><path d="M200 245H270L300 275H380"/><circle cx="380" cy="275" r="5"/></g>
-    <use href="#chip" class="chipuse g" x="1230" y="130" width="170" height="170"/><g class="trace g"><path d="M1240 215H1160L1130 185H1040"/><circle cx="1040" cy="185" r="5"/></g><g class="trace g"><path d="M1240 245H1170L1140 275H1060"/><circle cx="1060" cy="275" r="5"/></g>
-    <g class="pulse c"><path d="M200 215H280L310 185H400"/></g><g class="pulse g"><path d="M1240 215H1160L1130 185H1040"/></g>
-  </svg>
+  
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.webp" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a></p>
