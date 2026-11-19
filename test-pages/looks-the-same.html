@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Looks the same</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Looks the same</h1>
+<p>A stable layout for a visual comparison. <code>?variant=b</code> changes a colour and some text; <code>?variant=size</code> changes the size.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Save a baseline of <code>/test-pages/looks-the-same.html</code> on the <code>Hero</code> element.</li><li>Re-run: it passes.</li><li>Change the address to <code>?variant=b</code> and run: it fails (three pictures: Old, New, Difference).</li><li>Raise Allowed difference to pass the small variant.</li></ol>
+</section>
+<div class="box" id="hero" style="width:420px;background:#e8f0fe"><h2 id="t" style="margin-top:0">Hero</h2><p id="p">Same every time.</p><button>Action</button></div>
+</main>
+<script>var v=new URLSearchParams(location.search).get('variant'),h=document.getElementById('hero');
+if(v==='b'){h.style.background='#fde8e8';document.getElementById('p').textContent='This is the changed version.'}
+if(v==='size'){h.style.width='600px'}</script>
+</body>
+</html>

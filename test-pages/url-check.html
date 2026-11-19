@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>URL contains</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>URL contains</h1>
+<p>Buttons that change the address in place (no reload) and by navigating.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>URL contains <code>url-check</code> passes.</li><li>Click <code>Go to step 2</code>; URL contains <code>step=2</code>.</li><li>Click <code>Add hash</code>; URL contains <code>#done</code>.</li><li>Click <code>Open target</code>; URL contains <code>navigate-target</code>.</li></ol>
+</section>
+<p><button id="s2">Go to step 2</button><button id="h">Add hash</button><a href="navigate-target.html"><button type="button">Open target</button></a></p><p id="u"></p>
+</main>
+<script>function show(){document.getElementById('u').textContent='Address: '+location.pathname+location.search+location.hash}show();
+document.getElementById('s2').onclick=function(){history.pushState({},'','?step=2');show()};
+document.getElementById('h').onclick=function(){location.hash='done';show()}</script>
+</body>
+</html>

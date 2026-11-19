@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>No failed requests</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>No failed requests</h1>
+<p>The page calls a few files. Choose what goes wrong in the address: <code>?mode=ok</code> (default), <code>?mode=404</code>, <code>?mode=network</code> or <code>?mode=slow</code>.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Default: No failed requests passes.</li><li><code>?mode=network</code>: fails (a request that cannot be made at all).</li><li><code>?mode=404</code>: passes by default, fails with <i>Also client errors</i>.</li><li><code>?mode=slow</code>: the page loads a file 3 seconds late; Slowest allowed 1000 ms fails.</li><li>Ignore addresses containing <code>does-not-exist</code> to make the network case pass.</li></ol>
+</section>
+<p id="r" aria-live="polite">Requests: starting</p>
+</main>
+<script>var m=new URLSearchParams(location.search).get('mode')||'ok',done=0,fail=0,total=0;
+function say(){document.getElementById('r').textContent='Requests: '+done+' done, '+fail+' failed'}
+function go(u){total++;fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)fail++;done++;say()}).catch(function(){fail++;done++;say()})}
+go('api/health.json');go('api/items.json');
+if(m==='404')go('api/missing-on-purpose.json');
+if(m==='network')go('https://does-not-exist.invalid/ping');
+if(m==='slow')setTimeout(function(){go('media/tone.wav?slow=1')},3000);
+say()</script>
+</body>
+</html>

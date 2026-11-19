@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Element count</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Element count</h1>
+<p>A list with a known number of items. Use <code>?n=7</code> to change it (default 5), or add and remove items.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Element count of <code>Product item</code>: exactly 5.</li><li>Click <code>Add item</code>; at least 6.</li><li>Click <code>Remove item</code> twice; at most 4.</li><li>Failing variant: <code>?n=7</code> and the exactly 5 check.</li></ol>
+</section>
+<p><button id="a">Add item</button><button id="r">Remove item</button></p><ul id="l"></ul>
+</main>
+<script>var n=+new URLSearchParams(location.search).get('n')||5,l=document.getElementById('l'),k=0;
+function add(){k++;var li=document.createElement('li');li.textContent='Product item '+k;l.appendChild(li)}
+for(var i=0;i<n;i++)add();
+document.getElementById('a').onclick=add;document.getElementById('r').onclick=function(){if(l.lastChild){l.removeChild(l.lastChild);}}</script>
+</body>
+</html>

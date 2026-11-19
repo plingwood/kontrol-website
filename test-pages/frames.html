@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inside a frame</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Flow</span>
+<h1>Inside a frame</h1>
+<p>A same-site iframe with its own button, like a payment box or cookie dialog. Clicks and typing inside it should work without extra settings.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Type <code>4242</code> into <code>Card number</code> (inside the frame).</li><li>Click <code>Pay now</code> (inside the frame).</li><li>Text present: <code>Payment received</code> (inside the frame).</li><li>Text present on the outer page: <code>Outer page</code> remains.</li></ol>
+</section>
+<p>Outer page</p><iframe src="frame-inner.html" title="Payment" style="width:100%;height:220px;border:1px solid #888"></iframe>
+</main>
+
+</body>
+</html>

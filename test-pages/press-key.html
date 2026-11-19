@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Press Key</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Press Key</h1>
+<p>Keyboard handling: Enter submits a search, Escape clears it, and every keystroke is logged.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Type <code>kontrol</code> into <code>Search</code> and press Enter; check <code>Searched: kontrol</code>.</li><li>Press Escape; check <code>Searched: </code> is cleared and the field is empty.</li><li>Use the "Text" key option to type <code>abc</code>; check <code>Last key: c</code>.</li><li>Press Tab; check <code>Last key: Tab</code>.</li></ol>
+</section>
+<label for="q">Search</label><input id="q" type="search" autocomplete="off"><p id="res" aria-live="polite">Searched: </p><p id="last">Last key: </p>
+</main>
+<script>var q=document.getElementById('q');
+q.addEventListener('keydown',function(e){document.getElementById('last').textContent='Last key: '+e.key;
+if(e.key==='Enter'){document.getElementById('res').textContent='Searched: '+q.value}
+if(e.key==='Escape'){q.value='';document.getElementById('res').textContent='Searched: '}});
+addEventListener('keydown',function(e){if(e.target!==q)document.getElementById('last').textContent='Last key: '+e.key})</script>
+</body>
+</html>

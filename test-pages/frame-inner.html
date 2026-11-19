@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Payment frame</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Flow</span>
+<h1>Payment frame</h1>
+<p>Shown inside the Frames page.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<p>Used by the Frames page.</p>
+</section>
+<label for="cn">Card number</label><input id="cn" autocomplete="off"><button id="pay">Pay now</button><p id="r" class="ok"></p>
+</main>
+<script>document.getElementById('pay').onclick=function(){document.getElementById('r').textContent='Payment received'}</script>
+</body>
+</html>

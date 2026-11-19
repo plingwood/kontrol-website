@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Run data (CSV)</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Flow</span>
+<h1>Run data (CSV)</h1>
+<p>A sign-up form for data-driven runs. Use a CSV with columns <code>name</code>, <code>email</code> and <code>plan</code>.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Type <code>{{name}}</code> into Name, <code>{{email}}</code> into Email, choose <code>{{plan}}</code> in Plan.</li><li>Click <code>Create account</code>.</li><li>Text present: <code>Welcome, {{name}}</code>.</li><li>Rows with an invalid email show <code>Enter a valid email</code>: that row should fail.</li></ol>
+</section>
+<form class="box" id="f" novalidate><label for="n">Name</label><input id="n" autocomplete="off"><label for="m">Email</label><input id="m" autocomplete="off"><label for="p">Plan</label><select id="p"><option value="">Choose…</option><option>Free</option><option>Pro</option></select><p><button type="submit">Create account</button></p></form><p id="out" aria-live="polite"></p>
+</main>
+<script>document.getElementById('f').onsubmit=function(e){e.preventDefault();var n=document.getElementById('n').value.trim(),m=document.getElementById('m').value.trim(),p=document.getElementById('p').value,o=document.getElementById('out');
+if(!n){o.className='bad';o.textContent='Enter a name';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){o.className='bad';o.textContent='Enter a valid email';return}
+if(!p){o.className='bad';o.textContent='Choose a plan';return}o.className='ok';o.textContent='Welcome, '+n+' ('+p+')'}</script>
+</body>
+</html>

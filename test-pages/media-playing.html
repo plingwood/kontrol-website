@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Media is playing</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Media is playing</h1>
+<p>A real audio player and a fake one. The fake button changes to "Pause" but plays nothing.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Click <code>Play</code> on the real player, then Media is playing, element <code>audio#real</code>, keeps playing 3 seconds: passes.</li><li>Click <code>Fake play</code>, then Media is playing, element <code>audio#fake</code>: fails (paused, nothing playing).</li><li>Click <code>Pause</code> on the real player straight after Play: the step fails when the media stops.</li></ol>
+</section>
+<div class="box"><h2>Real player</h2><audio id="real" src="media/tone.wav" loop controls></audio><p><button id="play">Play</button><button id="pause">Pause</button></p><p id="rs" aria-live="polite">Stopped</p></div>
+<div class="box"><h2>Fake player</h2><audio id="fake" src="media/tone.wav" loop></audio><p><button id="fp">Fake play</button></p></div>
+</main>
+<script>var r=document.getElementById('real');
+document.getElementById('play').onclick=function(){r.play().then(function(){document.getElementById('rs').textContent='Playing'}).catch(function(e){document.getElementById('rs').textContent='Blocked: '+e.name})};
+document.getElementById('pause').onclick=function(){r.pause();document.getElementById('rs').textContent='Stopped'};
+document.getElementById('fp').onclick=function(){this.textContent='Pause'}</script>
+</body>
+</html>

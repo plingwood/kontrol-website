@@ -689,7 +689,7 @@ writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
 })));
 const sitemap = [...sitemapPaths].sort();
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
-writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /test-pages/\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
 if (NEXT === '1' && ownerNotes.length) {
   console.error(`\nKONTROL_NEXT=1 but ${ownerNotes.length} owner note(s) are still open. Fill them in (tools/build.mjs), then build again:\n - ${ownerNotes.join('\n - ')}`);
