@@ -12,14 +12,19 @@
 <nav><a href="./">All test pages</a></nav>
 <span class="step">Check</span>
 <h1>Watch a number</h1>
-<p>A price and a stock count. Set them in the address: <code>?price=49.90&amp;stock=3</code> (defaults 59.00 and 12).</p>
+<p>A price and a stock count that are random on every load (price 10.00 to 100.00, stock 0 to 20). To fix them, add <code>?price=49.90&amp;stock=3</code> to the address.</p>
 <section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
-<ol><li>Watch a number: element <code>price</code>, note when below 50. At the default it has not crossed; open with <code>?price=49</code> and it has.</li><li>Watch a number on <code>stock</code>, at or below 5, with <code>?stock=3</code>.</li><li>Thousands: open with <code>?price=1299.50</code> and check it reads as 1299.5.</li><li>Failing variant: watch <code>Not on the page</code> (the step fails because it cannot find the element).</li></ol>
+<ol><li>Watch a number: element <code>price</code>, note when below 50. About half of the loads cross the limit, so run it as a Loop to see the crossing alert fire and clear.</li><li>Watch a number on <code>stock</code>, at or below 5.</li><li>The step passes either way. It fails only if it cannot read a number.</li><li>Thousands: open with <code>?price=1299.50</code> and check it reads as 1299.5.</li><li>Failing variant: watch <code>Not on the page</code> (the step fails because it cannot find the element).</li></ol>
 </section>
-<div class="box"><p>Price: <strong id="price">$59.00</strong></p><p>In stock: <strong id="stock">12</strong></p><p>Was <span id="was">$79.00</span>, now <span id="now">$59.00</span></p></div>
+<div class="box"><p>Price: <strong id="price"></strong></p><p>In stock: <strong id="stock"></strong></p><p>Was <span id="was"></span>, now <span id="now"></span></p><p>Generated at load: <code id="gen"></code></p></div>
 </main>
 <script>var p=new URLSearchParams(location.search);
-if(p.get('price')){var v=(+p.get('price')).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('price').textContent='$'+v}
-if(p.get('stock'))document.getElementById('stock').textContent=p.get('stock')</script>
+function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}
+var price=p.get('price')!==null&&p.get('price')!==''?+p.get('price'):Math.round((10+Math.random()*90)*100)/100;
+var stock=p.get('stock')!==null&&p.get('stock')!==''?+p.get('stock'):Math.floor(Math.random()*21);
+var was=Math.round(price*1.3*100)/100;
+document.getElementById('price').textContent=fmt(price);document.getElementById('stock').textContent=stock;
+document.getElementById('now').textContent=fmt(price);document.getElementById('was').textContent=fmt(was);
+document.getElementById('gen').textContent='price='+price+' stock='+stock</script>
 </body>
 </html>
