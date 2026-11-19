@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Text present / absent</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Text present / absent</h1>
+<p>Fixed text plus a message that appears on request. Add <code>?error=1</code> to show an error banner.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Text present: <code>Welcome back, Ada</code>.</li><li>Text present, Exact match: <code>Order total</code>.</li><li>Text absent: <code>Something went wrong</code> (passes by default).</li><li>Failing variant: open with <code>?error=1</code>; the same Text absent step fails.</li><li>Click <code>Show message</code>; Text present <code>Hello from the button</code>.</li></ol>
+</section>
+<h2>Welcome back, Ada</h2><p>Order total</p><p><button id="b">Show message</button></p><p id="m"></p><div id="err"></div>
+</main>
+<script>document.getElementById('b').onclick=function(){document.getElementById('m').textContent='Hello from the button'};
+if(new URLSearchParams(location.search).get('error'))document.getElementById('err').innerHTML='<p class="bad" role="alert">Something went wrong</p>'</script>
+</body>
+</html>

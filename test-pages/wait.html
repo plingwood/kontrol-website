@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Wait</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Wait</h1>
+<p>Content appears after a delay you choose in the address: <code>?delay=3000</code> (milliseconds, default 3000).</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Navigate to <code>/test-pages/wait.html?delay=3000</code>.</li><li>Text absent: <code>Ready</code> (right away).</li><li>Wait 4 seconds.</li><li>Text present: <code>Ready</code>.</li><li>Failing variant: <code>?delay=9000</code> with a 5 second element timeout.</li></ol>
+</section>
+<p id="status">Loading…</p><p id="ready" class="ok"></p>
+</main>
+<script>var d=+new URLSearchParams(location.search).get('delay');if(!d||d<0)d=3000;setTimeout(function(){document.getElementById('status').textContent='';document.getElementById('ready').textContent='Ready'},d)</script>
+</body>
+</html>

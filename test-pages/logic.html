@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Logic steps</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Logic (Pro)</span>
+<h1>Logic steps</h1>
+<p>State for If / Else, While, Break, Stop Loop and Run Scenario. Needs Pro in a real run; free to build, test and debug.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li><b>If / Else:</b> If text <code>Mode: A</code> is present, click <code>Do A</code>; else click <code>Do B</code>. Open with <code>?mode=b</code> to take the other branch.</li><li><b>While:</b> while <code>Load more</code> is visible, click it. Ends at <code>All 12 items loaded</code> (about 4 clicks).</li><li><b>Break:</b> in the While loop, Break when <code>Item 6</code> appears; the check <code>All 12 items loaded</code> then fails on purpose.</li><li><b>Stop Loop:</b> run it as a Loop scenario; Stop Loop when <code>Status: done</code> appears after you click <code>Finish</code>.</li><li><b>Run Scenario:</b> make a second scenario that visits <code>click.html</code> and call it from here.</li></ol>
+</section>
+<div class="box"><p id="mode">Mode: A</p><button id="a">Do A</button><button id="b">Do B</button><p id="branch" aria-live="polite"></p></div>
+<div class="box"><ul id="items"></ul><button id="more">Load more</button><p id="all"></p></div>
+<div class="box"><p id="st">Status: working</p><button id="fin">Finish</button></div>
+</main>
+<script>var m=(new URLSearchParams(location.search).get('mode')||'a').toUpperCase();document.getElementById('mode').textContent='Mode: '+m;
+document.getElementById('a').onclick=function(){document.getElementById('branch').textContent='Branch A taken'};
+document.getElementById('b').onclick=function(){document.getElementById('branch').textContent='Branch B taken'};
+var n=0,ul=document.getElementById('items'),btn=document.getElementById('more');
+btn.onclick=function(){for(var i=0;i<3&&n<12;i++){n++;var li=document.createElement('li');li.textContent='Item '+n;ul.appendChild(li)}
+if(n>=12){btn.remove();document.getElementById('all').textContent='All 12 items loaded'}};
+document.getElementById('fin').onclick=function(){document.getElementById('st').textContent='Status: done'}</script>
+</body>
+</html>

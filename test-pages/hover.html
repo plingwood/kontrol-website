@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Hover over element</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Hover over element</h1>
+<p>Two menus whose items exist only while the mouse is over them: one opened by CSS :hover and one by a mouseenter handler.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Hover <code>Products</code>; click <code>Pricing list</code>; check <code>Opened: Pricing list</code>.</li><li>Hover <code>Account</code>; click <code>Sign out</code>; check <code>Opened: Sign out</code>.</li><li>Failing variant: click <code>Pricing list</code> without hovering first (the item is not visible).</li></ol>
+</section>
+<div class="box"><div class="m1"><span tabindex="0">Products</span><ul><li><a href="#" data-o="Pricing list">Pricing list</a></li><li><a href="#" data-o="Catalogue">Catalogue</a></li></ul></div>
+<div class="m2" id="m2"><span tabindex="0">Account</span><ul hidden><li><a href="#" data-o="Sign out">Sign out</a></li><li><a href="#" data-o="Profile">Profile</a></li></ul></div></div>
+<p id="opened" aria-live="polite">Opened: nothing</p>
+<style>.m1,.m2{display:inline-block;position:relative;margin-right:2rem}.m1 span,.m2 span{padding:.4rem .8rem;border:1px solid #888;border-radius:4px;display:inline-block}
+.m1 ul,.m2 ul{position:absolute;left:0;top:100%;margin:0;padding:.3rem;list-style:none;background:#fff;border:1px solid #888;min-width:10rem}
+.m1 ul{display:none}.m1:hover ul{display:block}.m1 li a,.m2 li a{display:block;padding:.3rem .5rem}</style>
+</main>
+<script>var m=document.getElementById('m2'),u=m.querySelector('ul');
+m.addEventListener('mouseenter',function(){u.hidden=false});m.addEventListener('mouseleave',function(){u.hidden=true});
+document.querySelectorAll('a[data-o]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();document.getElementById('opened').textContent='Opened: '+a.dataset.o})});</script>
+</body>
+</html>

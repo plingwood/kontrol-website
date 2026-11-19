@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Navigate target</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Navigate target</h1>
+<p>You arrived.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<p>Used by the Navigate page.</p>
+</section>
+<p id="msg" class="ok">Navigate target reached</p><p id="who"></p>
+</main>
+<script>var n=new URLSearchParams(location.search).get('name');if(n)document.getElementById('who').textContent='Hello, '+n;</script>
+</body>
+</html>

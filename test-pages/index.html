@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>KontrolCore step test pages</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Test pages</span>
+<h1>KontrolCore step test pages</h1>
+<p>One small page for each KontrolCore step type. Point a scenario at a page, add the steps listed on it, and see how each step performs. Every page lists the steps to build and what each should do. Pages marked as failing variants are meant to fail.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<p>The pages are static, need no sign-in and keep nothing on the server. Addresses are relative to <code>/test-pages/</code>.</p>
+</section>
+<h2>Actions</h2><ul><li><a href="navigate.html">Navigate to URL</a>: Open an address and land on a second page.</li><li><a href="click.html">Click element</a>: Counter, repeated buttons (Near text, Nth match), ID match.</li><li><a href="type.html">Type into field</a>: Text, textarea, dropdown, checkbox, radio, password.</li><li><a href="hover.html">Hover over element</a>: CSS hover menu and JavaScript hover menu.</li><li><a href="scroll.html">Scroll</a>: Long page with a section that loads on reaching the bottom.</li><li><a href="switch-tab.html">Switch tab</a>: Link opening a second tab, which closes itself.</li><li><a href="wait.html">Wait</a>: Content that appears after ?delay=ms.</li><li><a href="press-key.html">Press Key</a>: Enter searches, Escape clears, key log.</li><li><a href="history-1.html">Go back / forward</a>: Three linked pages for browser history.</li></ul><h2>Checks</h2><ul><li><a href="text-check.html">Text present / text absent</a>: Fixed text, a button message, ?error=1 banner.</li><li><a href="element-visible.html">Element visible</a>: Visible, hidden, revealed and covered elements.</li><li><a href="element-count.html">Element count</a>: List with a known count, ?n=, add and remove.</li><li><a href="url-check.html">URL contains</a>: In-place address changes and a navigation.</li><li><a href="element-attribute.html">Element attribute</a>: href, placeholder, disabled and a toggled aria-pressed.</li><li><a href="watch-number.html">Watch a number</a>: Price and stock values set from the address.</li><li><a href="looks-the-same.html">Looks the same</a>: Stable layout with ?variant=b and ?variant=size.</li><li><a href="accessible.html">Accessible (WCAG)</a>: Clean page, plus accessible-broken.html for failures.</li><li><a href="media-playing.html">Media is playing</a>: Real audio player and a fake one that plays nothing.</li><li><a href="requests.html">No failed requests</a>: ?mode=ok, 404, network or slow.</li><li><a href="links.html">No broken links</a>: Working links, ?broken=1, ?external=1.</li></ul><h2>Requests</h2><ul><li><a href="api-request.html">Send a request (API)</a>: Health and list JSON files, and a 404.</li></ul><h2>Steps</h2><ul><li><a href="one-time-code.html">One-time code</a>: Six-digit code field, accepts any six digits.</li></ul><h2>Flows</h2><ul><li><a href="form-data.html">Run data (CSV)</a>: Sign-up form with validation, for CSV rows.</li><li><a href="frames.html">Inside a frame</a>: Same-site iframe with a payment-style form.</li><li><a href="breaks.html">Fails on demand</a>: ?mode=ok, broken or everyother.</li></ul><h2>Logic (Pro)</h2><ul><li><a href="logic.html">Logic steps</a>: If/Else, While, Break, Stop Loop, Run Scenario.</li></ul><h2>Support pages</h2><ul><li><a href="accessible-broken.html">Accessible, broken on purpose</a></li><li><a href="navigate-target.html">Navigate target</a></li></ul>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>No broken links</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>No broken links</h1>
+<p>Links to this site that all work. Add <code>?broken=1</code> to add links to missing pages, and <code>?external=1</code> to add a link to another site.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>No broken links, links to this site: passes.</li><li><code>?broken=1</code>: fails and lists <code>Missing page</code>.</li><li>Ignore addresses containing <code>missing</code>: passes again.</li><li><code>?external=1</code> with Links to any site: checks the outside link too.</li></ol>
+</section>
+<ul id="l"><li><a href="./">Index</a></li><li><a href="navigate-target.html">Navigate target</a></li><li><a href="click.html">Click page</a></li><li><a href="api/health.json">Health JSON</a></li></ul>
+</main>
+<script>var p=new URLSearchParams(location.search),l=document.getElementById('l');
+function add(h,t){var li=document.createElement('li'),a=document.createElement('a');a.href=h;a.textContent=t;li.appendChild(a);l.appendChild(li)}
+if(p.get('broken')){add('missing-one.html','Missing page');add('folder/missing-two.html','Another missing page')}
+if(p.get('external'))add('https://www.kontrolcore.com/','KontrolCore home')</script>
+</body>
+</html>

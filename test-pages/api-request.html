@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Send a request (API)</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Request</span>
+<h1>Send a request (API)</h1>
+<p>Static JSON files to send requests to. A scenario still opens its start page first; use this page.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Method GET, address <code>/test-pages/api/health.json</code>, expected status 200, JSON value <code>status</code> equals <code>ok</code>.</li><li>Address <code>/test-pages/api/items.json</code>, JSON value <code>items[1].name</code> equals <code>Bravo</code>.</li><li>Response contains <code>"version"</code>.</li><li>Failing variant: expected status 200 on <code>/test-pages/api/missing.json</code> (it returns 404).</li><li>Failing variant: JSON value <code>status</code> equals <code>down</code>.</li><li>Slower than 1 ms fails (a sanity check of the time limit).</li></ol>
+</section>
+<ul><li><a href="api/health.json">api/health.json</a></li><li><a href="api/items.json">api/items.json</a></li><li><a href="api/missing.json">api/missing.json</a> (404 on purpose)</li></ul>
+</main>
+
+</body>
+</html>

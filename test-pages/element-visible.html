@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Element visible</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Element visible</h1>
+<p>Elements that are visible, hidden, off to the side, zero-sized and covered by a banner.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Element visible: <code>Visible heading</code> passes.</li><li>Element visible: <code>Hidden by display none</code> fails.</li><li>Click <code>Reveal</code>; the hidden element now passes.</li><li>Element visible: <code>Covered button</code> (covered by a banner until you click <code>Dismiss banner</code>).</li></ol>
+</section>
+<h2>Visible heading</h2><p style="display:none" id="h">Hidden by display none</p><p style="visibility:hidden">Hidden by visibility</p>
+<p><button id="rev">Reveal</button></p>
+<div class="box" style="position:relative"><button>Covered button</button><div id="ban" style="position:absolute;inset:0;background:rgba(255,255,255,.95);border:1px solid #888;display:flex;align-items:center;justify-content:center">Cookie banner <button id="dis">Dismiss banner</button></div></div>
+</main>
+<script>document.getElementById('rev').onclick=function(){document.getElementById('h').style.display='block'};document.getElementById('dis').onclick=function(){document.getElementById('ban').remove()}</script>
+</body>
+</html>

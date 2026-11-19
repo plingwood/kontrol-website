@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Type into field</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Type into field</h1>
+<p>Text field, textarea, dropdown, checkbox, radio buttons and a password field. Each echoes what you did.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Type <code>Ada Lovelace</code> into <code>Full name</code>; check <code>Name: Ada Lovelace</code>.</li><li>Type into <code>Notes</code>; check it is echoed.</li><li>Type <code>Canada</code> into dropdown <code>Country</code>; check <code>Country: Canada</code>.</li><li>Click checkbox <code>Subscribe</code> and radio <code>Express</code>; check the echo lines.</li><li>Type a secret into <code>Password</code>; the echo shows only its length.</li><li>Data-driven: use <code>{{name}}</code> in the Full name step with a CSV.</li></ol>
+</section>
+<div class="box"><label for="name">Full name</label><input id="name" placeholder="Your name" autocomplete="off">
+<label for="notes">Notes</label><textarea id="notes" rows="3"></textarea>
+<label for="country">Country</label><select id="country"><option value="">Choose…</option><option>Canada</option><option>France</option><option>Japan</option></select>
+<label><input type="checkbox" id="sub"> Subscribe</label>
+<fieldset><legend>Delivery</legend><label><input type="radio" name="d" value="Standard"> Standard</label><label><input type="radio" name="d" value="Express"> Express</label></fieldset>
+<label for="pw">Password</label><input id="pw" type="password" autocomplete="off"></div>
+<div class="box" aria-live="polite"><p id="o-name">Name: </p><p id="o-notes">Notes: </p><p id="o-country">Country: </p><p id="o-sub">Subscribed: no</p><p id="o-d">Delivery: </p><p id="o-pw">Password length: 0</p></div>
+</main>
+<script>function b(id,ev,fn){document.getElementById(id).addEventListener(ev,fn)}
+b('name','input',function(e){document.getElementById('o-name').textContent='Name: '+e.target.value});
+b('notes','input',function(e){document.getElementById('o-notes').textContent='Notes: '+e.target.value});
+b('country','change',function(e){document.getElementById('o-country').textContent='Country: '+e.target.value});
+b('sub','change',function(e){document.getElementById('o-sub').textContent='Subscribed: '+(e.target.checked?'yes':'no')});
+document.querySelectorAll('input[name=d]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('o-d').textContent='Delivery: '+r.value})});
+b('pw','input',function(e){document.getElementById('o-pw').textContent='Password length: '+e.target.value.length});</script>
+</body>
+</html>

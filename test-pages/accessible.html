@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Accessible (WCAG)</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Accessible (WCAG)</h1>
+<p>A small, accessible page: a labelled form, alt text, good contrast and a landmark. Use <a href="accessible-broken.html">the broken version</a> for failures.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Accessible (WCAG), standard AA, fail on serious or critical: passes here.</li><li>Run the same step on <code>accessible-broken.html</code>: it fails on <code>image-alt</code>, <code>label</code>, <code>button-name</code>, <code>color-contrast</code> and <code>link-name</code>.</li><li>Problems allowed 5 on the broken page, or skip the rules in the failure message, to see it pass.</li></ol>
+</section>
+<img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='40'%3E%3Crect width='80' height='40' fill='%23174ea6'/%3E%3C/svg%3E" alt="Blue banner" width="80" height="40">
+<form onsubmit="return false"><label for="e">Email</label><input id="e" type="email"><button type="submit">Subscribe</button></form>
+<p><a href="./">Back to the test pages index</a></p>
+</main>
+
+</body>
+</html>

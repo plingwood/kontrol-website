@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Navigate to URL</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Navigate to URL</h1>
+<p>Opens an address. This page links to a second page whose heading and address you can check.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Navigate to <code>/test-pages/navigate-target.html</code>.</li><li>Text present: <code>Navigate target reached</code>.</li><li>URL contains: <code>navigate-target</code>.</li><li>Navigate to <code>/test-pages/navigate-target.html?name=Ada</code> and check <code>Hello, Ada</code>.</li><li>Failing variant: navigate to <code>/test-pages/does-not-exist.html</code> and check that the text is absent.</li></ol>
+</section>
+<p><a href="navigate-target.html">Go to the target page</a></p>
+</main>
+
+</body>
+</html>

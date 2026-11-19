@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Watch a number</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Watch a number</h1>
+<p>A price and a stock count. Set them in the address: <code>?price=49.90&amp;stock=3</code> (defaults 59.00 and 12).</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Watch a number: element <code>price</code>, note when below 50. At the default it has not crossed; open with <code>?price=49</code> and it has.</li><li>Watch a number on <code>stock</code>, at or below 5, with <code>?stock=3</code>.</li><li>Thousands: open with <code>?price=1299.50</code> and check it reads as 1299.5.</li><li>Failing variant: watch <code>Not on the page</code> (the step fails because it cannot find the element).</li></ol>
+</section>
+<div class="box"><p>Price: <strong id="price">$59.00</strong></p><p>In stock: <strong id="stock">12</strong></p><p>Was <span id="was">$79.00</span>, now <span id="now">$59.00</span></p></div>
+</main>
+<script>var p=new URLSearchParams(location.search);
+if(p.get('price')){var v=(+p.get('price')).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});document.getElementById('price').textContent='$'+v}
+if(p.get('stock'))document.getElementById('stock').textContent=p.get('stock')</script>
+</body>
+</html>

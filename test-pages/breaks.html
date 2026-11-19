@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Fails on demand</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Flow</span>
+<h1>Fails on demand</h1>
+<p>A checkout that works, fails every time, or fails every other visit. For incidents, streaks and recovery.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li><code>?mode=ok</code> (default): Text present <code>Order confirmed</code> passes.</li><li><code>?mode=broken</code>: the same step fails (shows <code>Payment failed</code>).</li><li><code>?mode=everyother</code>: alternates fail and pass, per browser (uses local storage).</li><li>Run as a Loop to open an incident, then switch to <code>ok</code> to see recovery.</li></ol>
+</section>
+<p id="r" aria-live="polite">Processing…</p>
+</main>
+<script>var m=new URLSearchParams(location.search).get('mode')||'ok',bad=m==='broken';
+if(m==='everyother'){var k='kc-everyother',c=0;try{c=+localStorage.getItem(k)||0;localStorage.setItem(k,c+1)}catch(e){}bad=c%2===1}
+setTimeout(function(){var r=document.getElementById('r');if(bad){r.className='bad';r.textContent='Payment failed'}else{r.className='ok';r.textContent='Order confirmed'}},300)</script>
+</body>
+</html>

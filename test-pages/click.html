@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Click element</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Click element</h1>
+<p>Buttons and links that change the page. Three identical Delete buttons test Near text and Nth match.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Click <code>Add one</code>, check <code>Count: 1</code>.</li><li>Click <code>Add one</code> twice more, check <code>Count: 3</code>.</li><li>Click <code>Reset</code>, check <code>Count: 0</code>.</li><li>Click <code>Delete</code> near <code>Row B</code>, check <code>Deleted Row B</code>.</li><li>Click <code>Delete</code> with Nth match 3, check <code>Deleted Row C</code>.</li><li>Click by ID: <code>save-btn</code> (match By ID), check <code>Saved</code>.</li><li>Failing variant: click <code>Does not exist</code> (fails after the element timeout).</li></ol>
+</section>
+<div class="box"><p id="count" aria-live="polite">Count: 0</p>
+<button id="add">Add one</button><button id="reset">Reset</button></div>
+<div class="box"><table><tr><td>Row A</td><td><button>Delete</button></td></tr><tr><td>Row B</td><td><button>Delete</button></td></tr><tr><td>Row C</td><td><button>Delete</button></td></tr></table><p id="deleted"></p></div>
+<div class="box"><button id="save-btn" data-testid="save-btn">Save</button> <span id="saved"></span></div>
+<div class="box"><a href="navigate-target.html" id="lnk">Open the target page</a></div>
+</main>
+<script>var c=0,el=document.getElementById('count');
+document.getElementById('add').onclick=function(){c++;el.textContent='Count: '+c};
+document.getElementById('reset').onclick=function(){c=0;el.textContent='Count: 0'};
+document.querySelectorAll('table tr').forEach(function(r){r.querySelector('button').onclick=function(){document.getElementById('deleted').textContent='Deleted '+r.cells[0].textContent}});
+document.getElementById('save-btn').onclick=function(){document.getElementById('saved').textContent='Saved'};</script>
+</body>
+</html>

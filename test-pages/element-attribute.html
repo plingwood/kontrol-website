@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Element attribute</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Check</span>
+<h1>Element attribute</h1>
+<p>Elements with known attributes, one of which changes when you click it.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Attribute <code>href</code> of <code>Docs link</code> equals <code>https://www.kontrolcore.com/</code>.</li><li>Attribute <code>placeholder</code> of <code>Email</code> equals <code>you@example.com</code>.</li><li>Attribute <code>disabled</code> of <code>Submit</code> is present.</li><li>Click <code>Toggle state</code>; attribute <code>aria-pressed</code> of it equals <code>true</code>.</li><li>Failing variant: <code>href</code> equals <code>https://example.com/</code>.</li></ol>
+</section>
+<p><a href="https://www.kontrolcore.com/">Docs link</a></p><p><input type="email" placeholder="you@example.com" aria-label="Email"></p>
+<p><button disabled>Submit</button></p><p><button id="t" aria-pressed="false">Toggle state</button></p>
+</main>
+<script>var t=document.getElementById('t');t.onclick=function(){t.setAttribute('aria-pressed',t.getAttribute('aria-pressed')==='true'?'false':'true')}</script>
+</body>
+</html>

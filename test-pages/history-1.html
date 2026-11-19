@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Go back / forward</title>
+<link rel="stylesheet" href="test.css">
+</head>
+<body>
+<main>
+<nav><a href="./">All test pages</a></nav>
+<span class="step">Action</span>
+<h1>Go back / forward</h1>
+<p>Three pages in a row, so Back and Forward have somewhere to go.</p>
+<section class="box how" aria-label="How to test"><h2>Scenario to build</h2>
+<ol><li>Navigate to <code>/test-pages/history-1.html</code>; click <code>Next</code> twice.</li><li>Go back, address should contain <code>history-2</code>.</li><li>Go back, address should contain <code>history-1</code>.</li><li>Go forward, address should contain <code>history-2</code>.</li><li>Failing variant: Go back on a fresh tab with no history.</li></ol>
+</section>
+<p id="where" class="ok">History page 1</p><p><a href="history-2.html">Next</a></p>
+</main>
+
+</body>
+</html>
