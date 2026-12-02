@@ -15,7 +15,7 @@ const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
 const FONT_PRELOADS = `<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`;
-const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
+const NAV = [['/', 'Home'], ['/products/', 'Products'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -147,7 +147,7 @@ ${FONT_PRELOADS}
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <nav aria-label="Main">${nav}</nav>
   </div>
 </header>
@@ -156,7 +156,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="${EDGE}">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
@@ -182,7 +182,7 @@ const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<sect
 const closingBand = (title, lead) => `<section class="band night closing">
   
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automation platform</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a> <a class="btn big" href="${EDGE}">Add to Edge</a></p>
@@ -205,8 +205,9 @@ const step = (n, title, copy, vis, rev) => `<section class="band${n % 2 ? '' : '
   </div>
 </section>`;
 out('how-it-works.html', shell({
-  file: '/how-it-works', title: 'How KontrolCore works: record, run and monitor website tests', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own Chrome browser.',
+  file: '/how-it-works', title: 'How KontrolCore works — author, execute and coordinate', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own Chrome browser.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">THE LAUNCH WORKFLOW</p><h2>Choose how you author. Choose where you run.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Author</h3><p>Use the visual builder or Expert's scenario files and CLI. Move files between them without loss.</p></article><article class=\"suite-node\"><h3>Execute</h3><p>Run locally or on Server for unattended execution. Team is optional.</p></article><article class=\"suite-node\"><h3>Coordinate</h3><p>Hub keeps team data, results and schedules on your network. Mobile delivers alerts and commands.</p></article></div><p><a href=\"/products/\">Explore the suite architecture →</a></p></div></section>",
     pageHero({
       eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
       lead: 'A scenario is a list of steps KontrolCore performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
@@ -231,8 +232,9 @@ const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d
 const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
 const ROWS = [['Every action and check step', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 'Build, test and debug', 'Run unattended'], ['One-time code step (authenticator codes)', 'Build, test and debug', 'Run unattended'], ['Suites, run by hand', 1, 1], ['Scheduled and monitoring suites', 0, 1], ['Team: shared scenarios, review, run on every machine', 0, 'On your own three devices, or a team pack'], ['KontrolCore Server: headless runs and schedules', 0, 'Up to ten servers per key, no device seat']];
 out('pricing.html', shell({
-  file: '/pricing', title: 'KontrolCore pricing: free, or $29 once with no subscription', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  file: '/pricing', title: 'KontrolCore pricing — choose your automation tools', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">CHOOSE WHAT YOU NEED</p><h2>Two authoring paths. Independent operational choices.</h2><div class=\"tablecard\"><table><thead><tr><th>Authoring</th><th>Alone</th><th>With a team</th><th>On a server</th><th>On a hub</th></tr></thead><tbody><tr><th>Visual</th><td>Standard / Pro</td><td>Team</td><td>Server</td><td>Hub</td></tr><tr><th>Code</th><td>Expert</td><td>Expert + Team</td><td>Expert + Server</td><td>Expert + Hub</td></tr></tbody></table></div><p>Mobile is free across the suite and takes no device seat. The prices below apply to the browser extension and its existing team packs; no new Expert or Hub price is quoted here.</p><p><a href=\"/products/\">Compare products →</a></p></div></section>",
     pageHero({
       eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
       lead: 'No subscription. One key covers up to three of your devices.',
@@ -289,15 +291,16 @@ const boundary = `<figure class="boundary" aria-label="Scenarios, results and se
 out('privacy-and-security.html', shell({
   file: '/privacy-and-security', title: 'Privacy and security in KontrolCore', desc: 'What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">SELF-HOSTED ARCHITECTURE</p><h2>Your network is the data boundary.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Hub</h3><p>Team data, results history, schedules and server fleet coordination stay on your machine, reached over your network or VPN.</p></article><article class=\"suite-node\"><h3>Licence service</h3><p>Hosted licence checks only: keys, trials and team packs. Signed tickets are checked offline.</p></article><article class=\"suite-node\"><h3>Migration</h3><p>Existing hosted team data moves to Hub on request, then is deleted from the hosted team database.</p></article></div><p>The detailed table below describes the browser extension's individual data transfers; it is not a complete Hub data inventory.</p></div></section>",
     pageHero({
       eyebrow: 'Privacy and security', title: 'What leaves your computer, <span class="accent">and when.</span>',
-      lead: 'KontrolCore runs in your browser and does not run in the background of ordinary browsing. The only things that leave your computer are the ones below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".',
+      lead: 'The KontrolCore browser extension does not run in the background of ordinary browsing. Its individual data transfers are listed below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".',
       art: heroArt(['Runs in your browser', `${tick}<span>No analytics or trackers</span>`, 'Every send is listed']),
     }),
     `<section class="band"><div class="wrap split">
     <div class="copy"><h2 class="section-title">Your data stays where you made it</h2>
-      <p class="lead">Scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
-      <p>The table below is the whole list.</p></div>
+      <p class="lead">For local extension use, scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
+      <p>The table below lists browser extension transfers.</p></div>
     ${boundary}
   </div></section>`,
     `<section class="band tinted"><div class="wrap">
@@ -626,8 +629,9 @@ if (NEXT) {
 const LIMITS_NOW = `<ul class="plain wide"><li>KontrolCore is a browser extension for Chrome and Edge: it tests in those browsers only.</li><li>Scenarios run while Chrome is open on a machine that is on.</li><li>Each run happens in a real browser window on your own computer. It is not a headless tool.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
 const LIMITS_NEXT = `<ul class="plain wide"><li>KontrolCore is a browser extension for Chrome and Edge: it tests in those browsers only.</li><li>Scenarios run while the browser is open on a machine that is on, or on a headless test server. See <a href="/headless-test-server/">headless test servers</a>.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
 out('features.html', shell({
-  file: '/features/', title: 'KontrolCore features: record, run, monitor and get alerted', desc: 'No-code recorder, every action and check, loops and schedules, suites, Team and servers, metrics, alerts and phone commands. Runs in your own Chrome. No subscription.',
+  file: '/features/', title: 'KontrolCore features — visual and code-based automation', desc: 'No-code recorder, every action and check, loops and schedules, suites, Team and servers, metrics, alerts and phone commands. Runs in your own Chrome. No subscription.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">THE COMPLETE SUITE</p><h2>Tools for each stage of automation.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Visual and code</h3><p>Two authoring paths with lossless scenario interchange.</p><a href=\"/products/expert/\">Expert →</a></article><article class=\"suite-node\"><h3>Local and unattended</h3><p>Run on your machine or your Windows and Linux servers.</p><a href=\"/products/server/\">Server →</a></article><article class=\"suite-node\"><h3>Coordination and alerts</h3><p>Self-hosted Hub and free Android Mobile.</p><a href=\"/products/hub/\">Hub →</a> · <a href=\"/products/mobile/\">Mobile →</a></article></div><p>The detailed feature list below describes the visual browser extension.</p></div></section>",
     pageHero({
       eyebrow: 'Features', title: 'Everything you need to <span class="accent">test and watch a site.</span>',
       lead: 'Record a scenario, run it once, on a loop or on a schedule, and get told when it fails. No code, no subscription, and it all runs in your own Chrome.',
@@ -687,6 +691,64 @@ writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
     `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
   ].join('\n'),
 })));
+
+ // Launch product pages. Generated alongside the existing content.
+const PRODUCTS = [
+  [
+    "kontrolcore",
+    "KontrolCore",
+    "Visual authoring",
+    "Build scenarios in your browser.",
+    "Record interactions, assemble steps and add checks. Run, test and debug scenarios in Chrome or Edge.",
+    "/features/",
+    "Explore features"
+  ],
+  [
+    "expert",
+    "KontrolCore Expert",
+    "Code-based authoring",
+    "Work with scenario files and the CLI.",
+    "An alternative authoring path for developers working with scenario files and command-line workflows.",
+    "/how-it-works/",
+    "Explore the workflow"
+  ],
+  [
+    "server",
+    "KontrolCore Server",
+    "Unattended execution",
+    "Run on your own machines.",
+    "Execute automation unattended on your infrastructure, with schedules and results coordinated through the suite.",
+    "/headless-test-server/",
+    "Explore server execution"
+  ],
+  [
+    "hub",
+    "KontrolCore Hub",
+    "Self-hosted coordination",
+    "Connect your automation environment.",
+    "Coordinate team data, results, schedules and the server fleet through a self-hosted layer.",
+    "/team-test-automation/",
+    "Explore team automation"
+  ],
+  [
+    "mobile",
+    "KontrolCore Mobile",
+    "Alerts and commands",
+    "Stay connected to your automation.",
+    "Receive alerts and issue commands from your phone while automation runs on your own machines.",
+    "/local-and-remote-execution/",
+    "Explore remote execution"
+  ]
+];
+const PRODUCT_DETAILS = {"kontrolcore":["Record or assemble","Create tests visually in Chrome or Edge, then test and debug them.","Move between tools","Exchange scenario files with Expert without loss.","Start free","Standard includes the builder, Test and Debug; Pro adds unattended workflows."],"expert":["Author as code","Work with scenario files, an engine and command-line workflows.","Round trip","Open the same scenario in the visual builder without loss.","Choose your execution","Run locally or on your own Server. Expert does not require Team."],"server":["Unattended execution","Run headless browsers on Windows or Linux.","Schedules and queue","Execute scenarios authored in either the extension or Expert.","Coordinate through Hub","Share results and heartbeat with the self-hosted coordination layer."],"hub":["Your network","Run Hub on a machine you own, reachable over your network or VPN.","One coordination layer","Team data, results history, schedules and the server fleet live here.","Alert relay","Relay alerts and commands between the suite and Mobile."],"mobile":["Free Android app","Mobile is free across the suite and takes no device seat.","Act on alerts","Receive failure alerts and issue run or stop commands.","Across authoring paths","Stay connected whether tests were built visually or as code."]};
+const suiteMap = "<div class=\"suite-map\"><div class=\"suite-author\"><p class=\"suite-label\">AUTHOR · CHOOSE EITHER PATH</p><div class=\"suite-author-grid\"><article class=\"suite-node\"><span class=\"suite-icon\" aria-hidden=\"true\">▤</span><h3><a href=\"/products/kontrolcore/\">KontrolCore</a></h3><p>Visual builder · Chrome and Edge</p></article><div class=\"suite-exchange\"><span aria-hidden=\"true\">⇄</span><b>Same scenario file</b><small>Lossless round trip</small></div><article class=\"suite-node\"><span class=\"suite-icon\" aria-hidden=\"true\">&lt;/&gt;</span><h3><a href=\"/products/expert/\">KontrolCore Expert</a></h3><p>Scenario files · Engine · CLI</p></article></div></div><div class=\"suite-flow\"><span>Either authoring path can run on Server</span><span aria-hidden=\"true\">↓</span></div><div class=\"suite-runtime\"><article class=\"suite-node\"><p class=\"suite-label\">EXECUTE</p><h3><a href=\"/products/server/\">KontrolCore Server</a></h3><p>Headless browser · Windows and Linux · Schedules and queue</p></article><article class=\"suite-node\"><p class=\"suite-label\">CONNECT</p><h3><a href=\"/products/mobile/\">KontrolCore Mobile</a></h3><p>Free Android app · Alerts and commands · No device seat</p></article></div><div class=\"suite-flow\"><span aria-hidden=\"true\">↕</span><span>All four products connect to Hub</span></div><article class=\"suite-hub\"><p class=\"suite-label\">YOUR NETWORK OR VPN</p><h3><a href=\"/products/hub/\">KontrolCore Hub</a></h3><p>Team data · Results history · Schedules · Server fleet · Alert relay</p></article><p class=\"suite-foot\">Self-hosted data and execution. Hosted licence checks only.</p></div>";
+const PRODUCT_ART = {"kontrolcore":"<svg class=\"product-art\" viewBox=\"0 0 400 300\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"art-panel\" x=\"28\" y=\"38\" width=\"344\" height=\"224\" rx=\"9\"/><path class=\"art-line\" d=\"M28 70H372 M242 70V262\"/><text x=\"44\" y=\"59\">VISUAL AUTHORING</text><rect class=\"art-panel\" x=\"44\" y=\"90\" width=\"180\" height=\"36\" rx=\"9\"/><text x=\"56\" y=\"112\">01  Open page</text><rect class=\"art-panel\" x=\"44\" y=\"138\" width=\"180\" height=\"36\" rx=\"9\"/><text x=\"56\" y=\"160\">02  Interact</text><rect class=\"art-panel\" x=\"44\" y=\"186\" width=\"180\" height=\"36\" rx=\"9\"/><text x=\"56\" y=\"208\">03  Check</text><text x=\"257\" y=\"102\">TEST</text><path class=\"art-line\" d=\"M258 125l8 8 15-17 M258 161l8 8 15-17 M258 197l8 8 15-17\"/></svg>","expert":"<svg class=\"product-art\" viewBox=\"0 0 400 300\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"art-panel\" x=\"28\" y=\"38\" width=\"344\" height=\"224\" rx=\"9\"/><text x=\"45\" y=\"60\">SCENARIO FILE</text><path class=\"art-line\" d=\"M28 72H372 M48 103h116 M65 125h190 M65 147h145 M48 169h100\"/><rect class=\"art-panel\" x=\"45\" y=\"193\" width=\"310\" height=\"50\" rx=\"9\"/><text x=\"58\" y=\"222\">› CLI  /  Engine</text></svg>","server":"<svg class=\"product-art\" viewBox=\"0 0 400 300\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"art-panel\" x=\"46\" y=\"45\" width=\"308\" height=\"48\" rx=\"9\"/><text x=\"65\" y=\"75\">SCHEDULE</text><circle class=\"art-dot\" cx=\"330\" cy=\"69\" r=\"5\"/><rect class=\"art-panel\" x=\"46\" y=\"108\" width=\"308\" height=\"48\" rx=\"9\"/><text x=\"65\" y=\"138\">QUEUE</text><circle class=\"art-dot\" cx=\"330\" cy=\"132\" r=\"5\"/><rect class=\"art-panel\" x=\"46\" y=\"171\" width=\"308\" height=\"48\" rx=\"9\"/><text x=\"65\" y=\"201\">EXECUTION</text><circle class=\"art-dot\" cx=\"330\" cy=\"195\" r=\"5\"/><path class=\"art-line\" d=\"M200 93v15 M200 156v15\"/></svg>","hub":"<svg class=\"product-art\" viewBox=\"0 0 400 300\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"art-panel\" x=\"130\" y=\"100\" width=\"140\" height=\"100\" rx=\"9\"/><text x=\"180\" y=\"143\">HUB</text><text x=\"151\" y=\"165\">SELF-HOSTED</text><rect class=\"art-panel\" x=\"24\" y=\"32\" width=\"106\" height=\"38\" rx=\"9\"/><text x=\"36\" y=\"56\">TEAM</text><rect class=\"art-panel\" x=\"270\" y=\"32\" width=\"106\" height=\"38\" rx=\"9\"/><text x=\"282\" y=\"56\">RESULTS</text><rect class=\"art-panel\" x=\"24\" y=\"232\" width=\"106\" height=\"38\" rx=\"9\"/><text x=\"36\" y=\"256\">SCHEDULES</text><rect class=\"art-panel\" x=\"270\" y=\"232\" width=\"106\" height=\"38\" rx=\"9\"/><text x=\"282\" y=\"256\">SERVERS</text><path class=\"art-line\" d=\"M77 70v80h53 M323 70v80h-53 M77 232v-82 M323 232v-82\"/></svg>","mobile":"<svg class=\"product-art\" viewBox=\"0 0 400 300\" aria-hidden=\"true\" focusable=\"false\"><rect class=\"art-panel\" x=\"126\" y=\"20\" width=\"148\" height=\"260\" rx=\"9\"/><rect class=\"art-panel\" x=\"139\" y=\"66\" width=\"122\" height=\"68\" rx=\"9\"/><text x=\"150\" y=\"90\">ALERT</text><text x=\"150\" y=\"112\">Scenario failed</text><rect class=\"art-panel\" x=\"139\" y=\"150\" width=\"122\" height=\"35\" rx=\"9\"/><text x=\"174\" y=\"172\">RUN</text><rect class=\"art-panel\" x=\"139\" y=\"195\" width=\"122\" height=\"35\" rx=\"9\"/><text x=\"170\" y=\"217\">STOP</text><path class=\"art-line\" d=\"M180 36h40 M185 260h30\"/></svg>"};
+const productLinks = PRODUCTS.map(([slug,name,role]) => `<article class="launch-product"><small>${esc(role)}</small><h3><a href="/products/${slug}/">${esc(name)}</a></h3></article>`).join('');
+out('products/index.html', shell({file:'/products/',title:'KontrolCore products — one connected automation suite',desc:'Explore visual authoring, Expert, Server, Hub and Mobile.',body:`<div class="launch"><section class="launch-section"><div class="wrap"><p class="launch-kicker">THE PLATFORM</p><h1>One suite. Five products.</h1><p class="launch-lead">Visual and code-based authoring, unattended execution and self-hosted coordination.</p>${suiteMap}</div></section></div>`}));
+for (const [slug,name,role,headline,description,link,label] of PRODUCTS) {
+  out(`products/${slug}/index.html`,shell({file:`/products/${slug}/`,title:`${name} — ${role}`,desc:description,body:`<div class="launch"><section class="launch-hero"><div class="wrap product-hero-grid"><div><p class="launch-kicker">${esc(role)}</p><h1>${esc(name)}</h1><h2>${esc(headline)}</h2><p class="launch-lead">${esc(description)}</p><div class="actions"><a class="btn primary" href="${link}">${esc(label)}</a><a class="btn" href="/products/">All products</a></div></div><div class="product-art-wrap">${PRODUCT_ART[slug]}<p class="product-art-caption">Conceptual product illustration</p></div></div></section><section class="launch-section launch-alt"><div class="wrap"><p class="launch-kicker">WHAT IT DOES</p><div class="suite-detail-grid">${[0,2,4].map(i=>`<article class="suite-node"><h3>${esc(PRODUCT_DETAILS[slug][i])}</h3><p>${esc(PRODUCT_DETAILS[slug][i+1])}</p></article>`).join("")}</div></div></section><section class="launch-section"><div class="wrap"><p class="launch-kicker">ONE CONNECTED SUITE</p><h2>Explore the platform.</h2><div class="launch-product-grid">${productLinks}</div></div></section></div>`}));
+}
+
 const sitemap = [...sitemapPaths].sort();
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /test-pages/\n\nSitemap: ${SITE}/sitemap.xml\n`);
