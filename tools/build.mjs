@@ -76,7 +76,7 @@ const CHIP = `<svg width="0" height="0" style="position:absolute" aria-hidden="t
 const GRID = '<g class="grid"><path d="M0 0h1440M0 85h1440M0 170h1440M0 255h1440M0 340h1440M0 425h1440M0 0v440M120 0v440M240 0v440M360 0v440M480 0v440M600 0v440M720 0v440M840 0v440M960 0v440M1080 0v440M1200 0v440M1320 0v440M1440 0v440"/></g>';
 const PAGE_TRACES = ``;
 // A chip with traces running out to both sides, and floating labels around it (decorative).
-const heroArt = () => `<div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-mark.svg" alt="" width="220" height="220"></div>`;
+const heroArt = () => `<div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-aurora.svg" alt="" width="220" height="220"></div>`;
 const tick = '<span class="mk pass"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>';
 const dotRed = '<span class="rdot"></span>';
 
@@ -142,13 +142,13 @@ ${FONT_PRELOADS}
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
 <link rel="stylesheet" href="/style.css?v=2">
-<link rel="stylesheet" href="/launch.css?v=2">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="/launch.css?v=3">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <nav aria-label="Main">${nav}</nav>
   </div>
 </header>
@@ -157,7 +157,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="${EDGE}">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
@@ -183,7 +183,7 @@ const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<sect
 const closingBand = (title, lead) => `<section class="band night closing">
   
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automation platform</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automation platform</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a> <a class="btn big" href="${EDGE}">Add to Edge</a></p>
