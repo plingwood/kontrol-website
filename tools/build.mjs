@@ -15,7 +15,7 @@ const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
 const FONT_PRELOADS = `<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>`;
-const NAV = [['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
+const NAV = [['/', 'Home'], ['/products/', 'Products'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog'], ['/account', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -147,7 +147,7 @@ ${FONT_PRELOADS}
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <nav aria-label="Main">${nav}</nav>
   </div>
 </header>
@@ -156,7 +156,7 @@ ${body}
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automated testing software</small></span></a>
+    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
     <p class="links"><a href="${STORE}">Get it on the Chrome Web Store</a> <a href="${EDGE}">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
@@ -182,7 +182,7 @@ const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<sect
 const closingBand = (title, lead) => `<section class="band night closing">
   
   <div class="wrap">
-    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automated testing software</p></div>
+    <div class="lockup"><img class="mark" src="/images/kontrolcore-mark.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automation platform</p></div>
     <h2>${title}</h2>
     <p class="lead">${lead}</p>
     <p class="actions"><a class="btn primary big" href="${STORE}">Add to Chrome</a> <a class="btn big" href="${EDGE}">Add to Edge</a></p>
@@ -687,6 +687,61 @@ writeFileSync(join(ROOT, '404.html'), fixLinks(shell({
     `<section class="band"><div class="wrap"><ul class="plain wide">${[['/', 'Home'], ['/how-it-works', 'How it works'], ['/features/', 'Features'], ['/guides/', 'Guides'], ['/pricing', 'Pricing'], ['/privacy-and-security', 'Privacy and security'], ['/blog/', 'Blog']].map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div></section>`,
   ].join('\n'),
 })));
+
+ // Launch product pages. Generated alongside the existing content.
+const PRODUCTS = [
+  [
+    "kontrolcore",
+    "KontrolCore",
+    "Visual authoring",
+    "Build scenarios in your browser.",
+    "Record interactions, assemble steps and add checks. Run, test and debug scenarios in Chrome or Edge.",
+    "/features/",
+    "Explore features"
+  ],
+  [
+    "expert",
+    "KontrolCore Expert",
+    "Code-based authoring",
+    "Work with scenario files and the CLI.",
+    "An alternative authoring path for developers working with scenario files and command-line workflows.",
+    "/how-it-works/",
+    "Explore the workflow"
+  ],
+  [
+    "server",
+    "KontrolCore Server",
+    "Unattended execution",
+    "Run on your own machines.",
+    "Execute automation unattended on your infrastructure, with schedules and results coordinated through the suite.",
+    "/headless-test-server/",
+    "Explore server execution"
+  ],
+  [
+    "hub",
+    "KontrolCore Hub",
+    "Self-hosted coordination",
+    "Connect your automation environment.",
+    "Coordinate team data, results, schedules and the server fleet through a self-hosted layer.",
+    "/team-test-automation/",
+    "Explore team automation"
+  ],
+  [
+    "mobile",
+    "KontrolCore Mobile",
+    "Alerts and commands",
+    "Stay connected to your automation.",
+    "Receive alerts and issue commands from your phone while automation runs on your own machines.",
+    "/local-and-remote-execution/",
+    "Explore remote execution"
+  ]
+];
+const productLinks = PRODUCTS.map(([slug,name,role]) => `<article class="launch-product"><small>${esc(role)}</small><h3><a href="/products/${slug}/">${esc(name)}</a></h3></article>`).join('');
+out('products/index.html', shell({file:'/products/',title:'KontrolCore products — one connected automation suite',desc:'Explore visual authoring, Expert, Server, Hub and Mobile.',body:`<div class="launch"><section class="launch-section"><div class="wrap"><p class="launch-kicker">THE PLATFORM</p><h1>One suite. Five products.</h1><p class="launch-lead">Visual and code-based authoring, unattended execution and self-hosted coordination.</p><div class="launch-product-grid">${productLinks}</div></div></section></div>`}));
+for (const [slug,name,role,headline,description,link,label] of PRODUCTS) {
+  out(`products/${slug}/index.html`,shell({file:`/products/${slug}/`,title:`${name} — ${role}`,desc:description,body:`<div class="launch"><section class="launch-hero"><div class="wrap"><p class="launch-kicker">${esc(role)}</p><h1>${esc(name)}</h1><h2>${esc(headline)}</h2><p class="launch-lead">${esc(description)}</p><div class="actions"><a class="btn primary" href="${link}">${esc(label)}</a><a class="btn" href="/products/">All products</a></div></div></section><section class="launch-section"><div class="wrap"><p class="launch-kicker">ONE CONNECTED SUITE</p><h2>Explore the platform.</h2><div class="launch-product-grid">${productLinks}</div></div></section></div>`}));
+}
+
 const sitemap = [...sitemapPaths].sort();
 writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemap.map((r) => `  <url><loc>${SITE}${r}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /test-pages/\n\nSitemap: ${SITE}/sitemap.xml\n`);
