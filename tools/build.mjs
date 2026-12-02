@@ -142,7 +142,7 @@ ${FONT_PRELOADS}
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
 <link rel="stylesheet" href="/style.css?v=2">
-<link rel="stylesheet" href="/launch.css?v=3">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="/launch.css?v=4">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
@@ -152,7 +152,7 @@ ${CHIP}<a class="skip" href="#main">Skip to content</a>
     <nav aria-label="Main">${nav}</nav>
   </div>
 </header>
-<main id="main">
+<main id="main" class="interior ${file.startsWith("/products/") ? "product-interior" : ""}">
 ${body}
 </main>
 <footer class="site">
@@ -167,9 +167,8 @@ ${body}
 }
 
 // A short night band at the top of an inner page: eyebrow, title, lead, optional art on the right.
-const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<section class="band night page-hero">
-  ${PAGE_TRACES}
-  <div class="wrap${art ? ' split' : ''}">
+const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<section class="band page-hero interior-hero">
+    <div class="wrap${art ? ' split' : ''}">
     <div class="copy">
       ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
       <h1>${title}</h1>
@@ -180,7 +179,7 @@ const pageHero = ({ eyebrow, title, lead = '', extra = '', art = '' }) => `<sect
   </div>
 </section>`;
 
-const closingBand = (title, lead) => `<section class="band night closing">
+const closingBand = (title, lead) => `<section class="band closing interior-closing">
   
   <div class="wrap">
     <div class="lockup"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="150" height="158"><p class="lockup-name"><b>Kontrol</b>Core</p><p class="lockup-tag">Automation platform</p></div>
@@ -210,8 +209,8 @@ out('how-it-works.html', shell({
   body: [
     "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">THE LAUNCH WORKFLOW</p><h2>Choose how you author. Choose where you run.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Author</h3><p>Use the visual builder or Expert's scenario files and CLI. Move files between them without loss.</p></article><article class=\"suite-node\"><h3>Execute</h3><p>Run locally or on Server for unattended execution. Team is optional.</p></article><article class=\"suite-node\"><h3>Coordinate</h3><p>Hub keeps team data, results and schedules on your network. Mobile delivers alerts and commands.</p></article></div><p><a href=\"/products/\">Explore the suite architecture →</a></p></div></section>",
     pageHero({
-      eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
-      lead: 'A scenario is a list of steps KontrolCore performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
+      eyebrow: 'How it works', title: 'Automation tools for <span class="accent">the entire workflow.</span>',
+      lead: 'Explore the connected suite, then discover the detailed capabilities of the visual browser extension.',
       art: heroArt([`${dotRed}Recording`, `${tick}<span>Scenario saved</span>`, 'Run on a loop']),
     }),
     step(1, 'Build a scenario', `<p class="lead">Use the recorder to capture what you do on a page, or add steps yourself. Every action and check step is available in the free version.</p>
@@ -326,8 +325,8 @@ out('account.html', shell({
   file: '/account', title: 'Your KontrolCore licence', desc: 'Look up a KontrolCore licence key to see which devices hold a seat and free one.', script: '/js/account.js', noindex: true,
   body: [
     pageHero({
-      eyebrow: 'Your licence', title: 'See your seats, <span class="accent">free one.</span>',
-      lead: 'Look up your licence key to see which devices hold a seat on it, and free one. There is no account, password or sign-in: the key is the only thing you need.',
+      eyebrow: 'Your licence', title: 'Manage your <span class="accent">licence.</span>',
+      lead: 'Look up your licence key to manage device seats. No account or password required.',
       art: heroArt(['One key', `${tick}<span>Up to three devices</span>`, 'Nothing stored here']),
     }),
     `<section class="band"><div class="wrap">
