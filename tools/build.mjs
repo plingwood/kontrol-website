@@ -141,7 +141,8 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="c
 ${FONT_PRELOADS}
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="/style.css?v=2">
+<link rel="stylesheet" href="/launch.css?v=2">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 ${CHIP}<a class="skip" href="#main">Skip to content</a>
