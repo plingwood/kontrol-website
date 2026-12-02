@@ -205,8 +205,9 @@ const step = (n, title, copy, vis, rev) => `<section class="band${n % 2 ? '' : '
   </div>
 </section>`;
 out('how-it-works.html', shell({
-  file: '/how-it-works', title: 'How KontrolCore works: record, run and monitor website tests', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own Chrome browser.',
+  file: '/how-it-works', title: 'How KontrolCore works — author, execute and coordinate', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, and get told when it fails. It all runs in your own Chrome browser.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">THE LAUNCH WORKFLOW</p><h2>Choose how you author. Choose where you run.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Author</h3><p>Use the visual builder or Expert's scenario files and CLI. Move files between them without loss.</p></article><article class=\"suite-node\"><h3>Execute</h3><p>Run locally or on Server for unattended execution. Team is optional.</p></article><article class=\"suite-node\"><h3>Coordinate</h3><p>Hub keeps team data, results and schedules on your network. Mobile delivers alerts and commands.</p></article></div><p><a href=\"/products/\">Explore the suite architecture →</a></p></div></section>",
     pageHero({
       eyebrow: 'How it works', title: 'Build it. <span class="accent">Run it.</span> Get told.',
       lead: 'A scenario is a list of steps KontrolCore performs on a website. You build it, choose when it runs, and decide how you want to hear about failures.',
@@ -231,8 +232,9 @@ const DASH = '<svg class="ic off" viewBox="0 0 16 16" aria-hidden="true"><path d
 const cell = (v) => v === 1 ? `${CHECK}<span class="sr">Included</span>` : v === 0 ? `${DASH}<span class="sr">Not included</span>` : v;
 const ROWS = [['Every action and check step', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Visual preview', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps: If/Else, While, Break, Stop Loop, Run Scenario', 'Build, test and debug', 'Run unattended'], ['One-time code step (authenticator codes)', 'Build, test and debug', 'Run unattended'], ['Suites, run by hand', 1, 1], ['Scheduled and monitoring suites', 0, 1], ['Team: shared scenarios, review, run on every machine', 0, 'On your own three devices, or a team pack'], ['KontrolCore Server: headless runs and schedules', 0, 'Up to ten servers per key, no device seat']];
 out('pricing.html', shell({
-  file: '/pricing', title: 'KontrolCore pricing: free, or $29 once with no subscription', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
+  file: '/pricing', title: 'KontrolCore pricing — choose your automation tools', desc: 'KontrolCore Standard is free. KontrolCore Pro is a one-off $29 with no subscription, covers up to three of your devices, and is refundable for 30 days.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">CHOOSE WHAT YOU NEED</p><h2>Two authoring paths. Independent operational choices.</h2><div class=\"tablecard\"><table><thead><tr><th>Authoring</th><th>Alone</th><th>With a team</th><th>On a server</th><th>On a hub</th></tr></thead><tbody><tr><th>Visual</th><td>Standard / Pro</td><td>Team</td><td>Server</td><td>Hub</td></tr><tr><th>Code</th><td>Expert</td><td>Expert + Team</td><td>Expert + Server</td><td>Expert + Hub</td></tr></tbody></table></div><p>Mobile is free across the suite and takes no device seat. The prices below apply to the browser extension and its existing team packs; no new Expert or Hub price is quoted here.</p><p><a href=\"/products/\">Compare products →</a></p></div></section>",
     pageHero({
       eyebrow: 'Pricing', title: 'Free to use. <span class="accent">Pay once</span> for Pro.',
       lead: 'No subscription. One key covers up to three of your devices.',
@@ -289,15 +291,16 @@ const boundary = `<figure class="boundary" aria-label="Scenarios, results and se
 out('privacy-and-security.html', shell({
   file: '/privacy-and-security', title: 'Privacy and security in KontrolCore', desc: 'What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">SELF-HOSTED ARCHITECTURE</p><h2>Your network is the data boundary.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Hub</h3><p>Team data, results history, schedules and server fleet coordination stay on your machine, reached over your network or VPN.</p></article><article class=\"suite-node\"><h3>Licence service</h3><p>Hosted licence checks only: keys, trials and team packs. Signed tickets are checked offline.</p></article><article class=\"suite-node\"><h3>Migration</h3><p>Existing hosted team data moves to Hub on request, then is deleted from the hosted team database.</p></article></div><p>The detailed table below describes the browser extension's individual data transfers; it is not a complete Hub data inventory.</p></div></section>",
     pageHero({
       eyebrow: 'Privacy and security', title: 'What leaves your computer, <span class="accent">and when.</span>',
-      lead: 'KontrolCore runs in your browser and does not run in the background of ordinary browsing. The only things that leave your computer are the ones below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".',
+      lead: 'The KontrolCore browser extension does not run in the background of ordinary browsing. Its individual data transfers are listed below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".',
       art: heroArt(['Runs in your browser', `${tick}<span>No analytics or trackers</span>`, 'Every send is listed']),
     }),
     `<section class="band"><div class="wrap split">
     <div class="copy"><h2 class="section-title">Your data stays where you made it</h2>
-      <p class="lead">Scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
-      <p>The table below is the whole list.</p></div>
+      <p class="lead">For local extension use, scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
+      <p>The table below lists browser extension transfers.</p></div>
     ${boundary}
   </div></section>`,
     `<section class="band tinted"><div class="wrap">
@@ -626,8 +629,9 @@ if (NEXT) {
 const LIMITS_NOW = `<ul class="plain wide"><li>KontrolCore is a browser extension for Chrome and Edge: it tests in those browsers only.</li><li>Scenarios run while Chrome is open on a machine that is on.</li><li>Each run happens in a real browser window on your own computer. It is not a headless tool.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
 const LIMITS_NEXT = `<ul class="plain wide"><li>KontrolCore is a browser extension for Chrome and Edge: it tests in those browsers only.</li><li>Scenarios run while the browser is open on a machine that is on, or on a headless test server. See <a href="/headless-test-server/">headless test servers</a>.</li><li>There are no cloud runs: nothing runs on servers we host.</li><li>It does not automate mobile apps or native desktop apps.</li></ul>`;
 out('features.html', shell({
-  file: '/features/', title: 'KontrolCore features: record, run, monitor and get alerted', desc: 'No-code recorder, every action and check, loops and schedules, suites, Team and servers, metrics, alerts and phone commands. Runs in your own Chrome. No subscription.',
+  file: '/features/', title: 'KontrolCore features — visual and code-based automation', desc: 'No-code recorder, every action and check, loops and schedules, suites, Team and servers, metrics, alerts and phone commands. Runs in your own Chrome. No subscription.',
   body: [
+    "<section class=\"band\"><div class=\"wrap launch\"><p class=\"launch-kicker\">THE COMPLETE SUITE</p><h2>Tools for each stage of automation.</h2><div class=\"suite-detail-grid\"><article class=\"suite-node\"><h3>Visual and code</h3><p>Two authoring paths with lossless scenario interchange.</p><a href=\"/products/expert/\">Expert →</a></article><article class=\"suite-node\"><h3>Local and unattended</h3><p>Run on your machine or your Windows and Linux servers.</p><a href=\"/products/server/\">Server →</a></article><article class=\"suite-node\"><h3>Coordination and alerts</h3><p>Self-hosted Hub and free Android Mobile.</p><a href=\"/products/hub/\">Hub →</a> · <a href=\"/products/mobile/\">Mobile →</a></article></div><p>The detailed feature list below describes the visual browser extension.</p></div></section>",
     pageHero({
       eyebrow: 'Features', title: 'Everything you need to <span class="accent">test and watch a site.</span>',
       lead: 'Record a scenario, run it once, on a loop or on a schedule, and get told when it fails. No code, no subscription, and it all runs in your own Chrome.',
