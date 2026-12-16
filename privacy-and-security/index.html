@@ -4,83 +4,40 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy and security in KontrolCore</title>
-<meta name="description" content="What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
+<meta name="description" content="What KontrolCore can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
 <link rel="canonical" href="https://www.kontrolcore.com/privacy-and-security/">
-<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Privacy and security in KontrolCore">
-<meta property="og:description" content="What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
+<meta property="og:description" content="What KontrolCore can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
 <meta property="og:url" content="https://www.kontrolcore.com/privacy-and-security/">
 <meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KontrolCore: automate without complexity">
+<meta property="og:image:alt" content="KontrolCore: website test automation on your own machines">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy and security in KontrolCore">
-<meta name="twitter:description" content="What the KontrolCore extension can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
+<meta name="twitter:description" content="What KontrolCore can send off your computer, when it does, and how to report a security problem. Nothing runs in the background of ordinary browsing.">
 <meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css?v=2">
-<link rel="stylesheet" href="/launch.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
-<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
-<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
-<path class="gem" d="M80 64l13 7.5v17L80 96l-13-7.5v-17z"/></g></symbol>
-</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="/products/">Products</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/" aria-current="page">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/">Your licence</a></nav>
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <nav aria-label="Main"><a href="/products/">Products</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/" aria-current="page">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/">Your licence</a></nav>
   </div>
 </header>
-<main id="main" class="interior ">
-<section class="band"><div class="wrap launch"><p class="launch-kicker">SELF-HOSTED ARCHITECTURE</p><h2>Your network is the data boundary.</h2><div class="suite-detail-grid"><article class="suite-node"><h3>Hub</h3><p>Team data, results history, schedules and server fleet coordination stay on your machine, reached over your network or VPN.</p></article><article class="suite-node"><h3>Licence service</h3><p>Hosted licence checks only: keys, trials and team packs. Signed tickets are checked offline.</p></article><article class="suite-node"><h3>Migration</h3><p>Existing hosted team data moves to Hub on request, then is deleted from the hosted team database.</p></article></div><p>The detailed table below describes the browser extension's individual data transfers; it is not a complete Hub data inventory.</p></div></section>
-<section class="band page-hero interior-hero">
-    <div class="wrap split">
-    <div class="copy">
-      <p class="eyebrow">Privacy and security</p>
-      <h1>What leaves your computer, <span class="accent">and when.</span></h1>
-      <p class="lead">The KontrolCore browser extension does not run in the background of ordinary browsing. Its individual data transfers are listed below. The same list is shown inside KontrolCore, in Settings, under "What leaves this computer".</p>
-      
-    </div>
-    <div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-aurora.svg" alt="" width="220" height="220"></div>
-  </div>
-</section>
-<section class="band"><div class="wrap split">
-    <div class="copy"><h2 class="section-title">Your data stays where you made it</h2>
-      <p class="lead">For local extension use, scenarios, results and settings stay in your browser. Each feature that can send something elsewhere is off until you turn it on, and each has its own switch.</p>
-      <p>The table below lists browser extension transfers.</p></div>
-    <figure class="boundary" aria-label="Scenarios, results and settings stay inside your browser. Each way out is its own switch.">
-        <svg viewBox="0 0 520 230" aria-hidden="true">
-          <rect class="fr" x="8" y="8" width="300" height="214" rx="16"/>
-          <text class="cap" x="26" y="34">Your browser</text>
-          <rect class="pill" x="26" y="52" width="120" height="34" rx="9"/><text x="40" y="74">Scenarios</text>
-          <rect class="pill" x="160" y="52" width="130" height="34" rx="9"/><text x="174" y="74">Results</text>
-          <rect class="pill" x="26" y="100" width="120" height="34" rx="9"/><text x="40" y="122">Settings</text>
-          <rect class="pill" x="160" y="100" width="130" height="34" rx="9"/><text x="174" y="122">Metrics</text>
-          <text class="cap2" x="26" y="196">Nothing here is sent anywhere.</text>
-          <g class="out"><path class="wire" d="M308 62h60M308 115h60M308 168h60"/>
-            <g class="sw"><rect x="334" y="54" width="22" height="14" rx="7"/><circle cx="341" cy="61" r="4.5"/></g>
-            <g class="sw"><rect x="334" y="107" width="22" height="14" rx="7"/><circle cx="341" cy="114" r="4.5"/></g>
-            <g class="sw"><rect x="334" y="160" width="22" height="14" rx="7"/><circle cx="341" cy="167" r="4.5"/></g>
-            <rect class="pill o" x="368" y="44" width="144" height="36" rx="9"/><text x="382" y="67">Phone alerts</text>
-            <rect class="pill o" x="368" y="97" width="144" height="36" rx="9"/><text x="382" y="120">Webhooks</text>
-            <rect class="pill o" x="368" y="150" width="144" height="36" rx="9"/><text x="382" y="173">AI, your own key</text></g>
-        </svg>
-        <figcaption class="note">An illustration. Each way out has its own switch, and they start off.</figcaption>
-      </figure>
-  </div></section>
-<section class="band tinted"><div class="wrap">
-  <h2 class="section-title">What can leave your computer</h2>
-  <div class="tablecard"><div class="tablewrap"><table class="wide">
+<main id="main">
+<section class="hero"><div class="wrap"><p class="eyebrow">Privacy and security</p><h1>What leaves your computer, and when.</h1><p class="lead">The extension does not run in the background of ordinary browsing. Each data transfer is listed below, and the same list is shown in Settings under "What leaves this computer".</p></div></section>
+<section><div class="wrap"><div class="head"><h2>Your network is the data boundary</h2></div><div class="cols"><div><h3>Hub</h3><p>Team data, results history, schedules and server fleet coordination stay on your machine, reached over your network or VPN.</p></div><div><h3>Licence service</h3><p>Hosted licence checks only: keys, trials and team packs. Signed tickets are checked offline.</p></div><div><h3>Migration</h3><p>Existing hosted team data moves to Hub on request, then is deleted from the hosted team database.</p></div></div></div></section>
+<section><div class="wrap"><div class="head"><h2>What can leave your computer</h2></div><div class="tablewrap"><table class="wide">
     <thead><tr><th scope="col">Channel</th><th scope="col">Sent to</th><th scope="col">What is sent</th><th scope="col">When</th></tr></thead>
     <tbody>
       <tr><th scope="row">Licence check</th><td><code>kontrol-license.plingwood.workers.dev</code></td><td>Your licence key, a random device identifier and your browser's name, such as Chrome. Not your name, email or browsing.</td><td>When you redeem or release a key, and when KontrolCore re-checks it, which only happens if you have a key. Also once if you press Start trial, which sends only the random device identifier.</td></tr>
@@ -96,25 +53,13 @@
       <tr><th scope="row">No broken links check</th><td>The links on the page</td><td>A request for each link on the page you check (HEAD, then GET if refused), with no cookies and nothing from the page.</td><td>Only when a scenario containing the check runs.</td></tr>
     </tbody>
   </table></div>
-</div>
 </div></section>
-<section class="band"><div class="wrap split top">
-    <div class="copy"><h2 class="section-title">This website</h2>
-      <p class="lead">This website does not use analytics, trackers or cookies.</p>
-      <p>The one place it sends anything is the <a href="/account/">licence page</a>: when you press Look up or Release seat, your licence key (and, for a release, the reference of the seat) goes to <code>kontrol-license.plingwood.workers.dev</code>, the same service the extension uses. The page keeps the key in memory only and forgets it when you close or reload it.</p>
-      <p>The full <a href="/privacy/">privacy policy</a> is on its own page.</p></div>
-    <div class="copy"><h2 class="section-title">Reporting a security problem</h2>
-      <p class="lead">Email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a> with "Security" in the subject, and please keep details private until it is fixed.</p>
-      <p>Scope and what to expect are on the <a href="/security/">security page</a>.</p>
-      <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
-<path class="fr" d="M120 12l54 18v40c0 32-22 54-54 68-32-14-54-36-54-68V30z"/>
-<rect class="el b" x="98" y="62" width="44" height="34" rx="7"/><path class="lock" d="M106 62v-9a14 14 0 0 1 28 0v9"/><circle class="rd2" cx="120" cy="79" r="4.5"/><path class="ln" d="M120 83v7"/></svg></div></div>
-  </div></section>
+<section><div class="wrap"><div class="cols two"><div><h2>This website</h2><p>This website does not use analytics, trackers or cookies.</p><p>The one place it sends anything is the <a href="/account/">licence page</a>: when you press Look up or Release seat, your licence key (and, for a release, the reference of the seat) goes to <code>kontrol-license.plingwood.workers.dev</code>, the same service the extension uses. The page keeps the key in memory only.</p><p>The full <a href="/privacy/">privacy policy</a> is on its own page.</p></div><div><h2>Reporting a security problem</h2><p>Email <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a> with "Security" in the subject, and please keep details private until it is fixed.</p><p>Scope and what to expect are on the <a href="/security/">security page</a>.</p></div></div></div></section>
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
-    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Microsoft Edge Add-ons</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
   </div>
 </footer>
 </body>

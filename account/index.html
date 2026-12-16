@@ -7,8 +7,8 @@
 <meta name="description" content="Look up a KontrolCore licence key to see which devices hold a seat and free one.">
 <meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://www.kontrolcore.com/account/">
-<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101318" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
 <meta property="og:site_name" content="KontrolCore">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your KontrolCore licence">
@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KontrolCore: automate without complexity">
+<meta property="og:image:alt" content="KontrolCore: website test automation on your own machines">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Your KontrolCore licence">
 <meta name="twitter:description" content="Look up a KontrolCore licence key to see which devices hold a seat and free one.">
@@ -25,64 +25,32 @@
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css?v=2">
-<link rel="stylesheet" href="/launch.css?v=4">
+<link rel="stylesheet" href="/style.css?v=5">
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<symbol id="chip" viewBox="0 0 160 160"><g class="ic-chip">
-<rect x="36" y="36" width="88" height="88" rx="10"/><rect x="50" y="50" width="60" height="60" rx="6" class="inner"/>
-<path d="M20 58h16M20 80h16M20 102h16M124 58h16M124 80h16M124 102h16M58 20v16M80 20v16M102 20v16M58 124v16M80 124v16M102 124v16"/>
-<path class="gem" d="M80 64l13 7.5v17L80 96l-13-7.5v-17z"/></g></symbol>
-</defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <div class="wrap bar">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="/products/">Products</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/guides/">Guides</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/" aria-current="page">Your licence</a></nav>
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <nav aria-label="Main"><a href="/products/">Products</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/" aria-current="page">Your licence</a></nav>
   </div>
 </header>
-<main id="main" class="interior ">
-<section class="band page-hero interior-hero">
-    <div class="wrap split">
-    <div class="copy">
-      <p class="eyebrow">Your licence</p>
-      <h1>Manage your <span class="accent">licence.</span></h1>
-      <p class="lead">Look up your licence key to manage device seats. No account or password required.</p>
-      
-    </div>
-    <div class="stage heroart" aria-hidden="true"><img class="heroart-mark" src="/images/kontrolcore-aurora.svg" alt="" width="220" height="220"></div>
-  </div>
-</section>
-<section class="band"><div class="wrap">
-  <div class="split">
-    <form id="lookup" class="card" data-api="https://kontrol-license.plingwood.workers.dev" novalidate>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="eyebrow">Your licence</p><h1>Manage your licence.</h1><p class="lead">Look up your licence key to manage device seats. No account or password required.</p></div></section>
+<section><div class="wrap"><form id="lookup" class="card" data-api="https://kontrol-license.plingwood.workers.dev" novalidate>
       <label class="field"><span>Licence key</span><input id="key" name="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" class="mono" required></label>
       <p class="actions"><button class="btn primary" type="submit">Look up</button> <button class="btn" type="button" id="clear" hidden>Clear</button></p>
       <p class="note">Your key is sent to the KontrolCore licence service (<code>kontrol-license.plingwood.workers.dev</code>) and nowhere else. This page does not store it, set cookies or use analytics. Closing or reloading the page forgets it.</p>
     </form>
-    <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true">
-<g class="dev"><rect class="fr" x="12" y="30" width="62" height="84" rx="9"/><rect class="scr" x="20" y="40" width="46" height="52" rx="4"/><path class="ln" d="M28 104h30"/><circle class="okc" cx="43" cy="66" r="10"/><path class="okp" d="M38 66l4 4 7-8"/></g>
-<g class="dev"><rect class="fr" x="89" y="30" width="62" height="84" rx="9"/><rect class="scr" x="97" y="40" width="46" height="52" rx="4"/><path class="ln" d="M105 104h30"/><circle class="okc" cx="120" cy="66" r="10"/><path class="okp" d="M115 66l4 4 7-8"/></g>
-<g class="dev free"><rect class="fr" x="166" y="30" width="62" height="84" rx="9"/><rect class="scr" x="174" y="40" width="46" height="52" rx="4"/><path class="ln" d="M182 104h30"/></g>
-<text class="cap" x="120" y="138" text-anchor="middle">One key, up to three devices</text></svg></div>
-  </div>
-  <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
-  <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
-</div></section>
-<section class="band tinted"><div class="wrap">
-  <h2 class="section-title">Other things you may need</h2>
-  <ul class="plain wide">
-    <li>Your key was shown on the page you reached after buying.</li>
-    <li>A refund within 30 days: see the <a href="/refunds/">refund policy</a>.</li>
-    <li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KontrolCore.</li>
-  </ul>
-</div></section>
+    <div id="result" role="status" aria-live="polite" tabindex="-1"></div>
+    <noscript><p>This page needs JavaScript to look up a key.</p></noscript>
+    <h2 style="margin-top:48px">Other things you may need</h2>
+    <ul><li>Your key was shown on the page you reached after buying.</li><li>A refund within 30 days: see the <a href="/refunds/">refund policy</a>.</li><li>To free the seat on the device you are using, you can also use "Release this device" in the Upgrade window inside KontrolCore.</li></ul></div></section>
 </main>
 <footer class="site">
   <div class="wrap foot">
-    <a class="brand" href="/"><img class="mark" src="/images/kontrolcore-aurora.svg" alt="" width="34" height="36"><span class="wm"><span class="wm-name"><b>Kontrol</b>Core</span><small>Automation platform</small></span></a>
-    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Get it on the Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Get it on Microsoft Edge Add-ons</a> <a href="/features/">Features</a> <a href="/guides/">Guides</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Microsoft Edge Add-ons</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
   </div>
 </footer>
 <script src="/js/account.js" defer></script>
