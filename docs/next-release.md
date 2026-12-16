@@ -1,23 +1,9 @@
-# Team and KontrolCore Server: published
+# Notes for the next release
 
-Team and KontrolCore Server were released in 6.280.0 (2026-11-17) and the site describes them. The pages are always built now (the old
-`KONTROL_NEXT` switch is fixed on in `tools/build.mjs`):
+The site was rewritten in December 2026 to match the KontrolCore 2.0 interface: one stylesheet (`style.css`), one generator (`tools/build.mjs`, which writes every page including the home page), a real product screenshot (`images/app-builder.jpg`) and no decorative artwork.
 
-- `/team-test-automation/`, `/distributed-browser-automation/`, `/headless-test-server/`, the rewritten local-and-remote and headless guides,
-  three more cards on the Guides page and the home page, a Team and servers band on the home page, and a Team and servers section on `/features/`.
-- `/pricing/` has the Team and Server rows. The team pack sizes and prices on the team page (Team 5 $79, Team 10 $149, Team 25 $329, one-off) are the
-  suggested ones from the extension repo (`CLAUDE.md`); there are **no buy buttons yet**: add each pack's Stripe link when the packs are live.
-- `content/privacy-table.html` lists the Team, KontrolCore Server and server download channels, as the extension's Settings does.
-- The legal pages are copied from the extension repo with `node tools/sync-legal-to-website.js` (run it from the extension repo, pointing at this checkout).
-- The manuals for the installed version are copied with `node tools/sync-manuals-to-website.js <this checkout> --release` (from the extension repo).
-
-## Facts to keep in step with the extension repo
-Servers: Windows and Linux installers (Ubuntu 22.04 and 24.04, Debian 12 and systems built on them); the Windows installer is not code-signed yet, so
-"Windows warns" stays on the server page until it is. Up to ten servers per licence key, none using a device seat, free in a team pack. The free trial
-does not include Team or servers. Remote runs are on by default on each machine. The Docker image is not mentioned anywhere on the site, on purpose.
-
-## Still to do by hand
-- Team pack buy buttons: the owner gave three Stripe links on 2026-11-17 but they are **test-mode links** (`buy.stripe.com/test_...`), so they are not on the site. Add each pack's live link next to its row in the team pack table (`teamPrice` in `tools/build.mjs`).
-- (Done: the Edge Add-ons link is next to the Chrome Web Store one in the footer, the home page, the Standard plan and the closing band.)
-- Search Console: submit the new sitemap and request indexing for the new pages; re-run the Rich Results Test.
-- Re-check the features page against the next release (labels are not shared with a team yet; the manuals' Team screenshots are from before the review screen rework).
+- Pages: home, `/products/` and one page per product (KontrolCore, Expert, Server, Hub, Mobile), how it works, features, pricing, privacy and security, blog, licence page and the four legal pages. The old guide pages redirect (`_redirects`).
+- Legal pages are copied from the extension repo with `node tools/sync-legal-to-website.js` (run from the extension repo); manuals with `node tools/sync-manuals-to-website.js <this checkout> --release`.
+- Team packs (Team 5 $79, Team 10 $149, Team 25 $329) are shown with no buy buttons: add each pack's live Stripe link (not a `test_` link) next to its row in `TEAM_PACKS` in `tools/build.mjs`.
+- Expert, Hub and Mobile are described as the launch pages did; re-check them against what is built before the next release.
+- Retake `images/app-builder.jpg` when the workspace look changes. Run `node tools/build.mjs` and `node tools/check-built.mjs` before every pull request.
