@@ -327,7 +327,7 @@ const NEWS = [
     <p>After you have used the extension for a while, feel free to send us a suggestion of features you would like to see, and kindly leave a review when prompted. It is greatly appreciated.</p>` },
 ];
 out('news.html', shell({ file: '/news/', title: 'KontrolCore news', desc: 'What is new in KontrolCore: releases, new stores and changes, newest first.', body: [
-  hero({ eyebrow: 'News', title: 'What is new.', lead: 'Releases and changes, newest first.' }),
+  hero({ title: 'News' }),
   section(`<ul class="posts news">${NEWS.map((n) => `<li class="post"><p class="meta"><time datetime="${n.date}">${new Date(n.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p><h2>${n.title}</h2>${n.body}</li>`).join('')}</ul>`),
   closing(),
 ].join('\n') }));

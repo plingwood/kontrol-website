@@ -39,9 +39,11 @@ footer.site{border-top:1px solid var(--line);margin-top:0;padding:28px 0 48px;fo
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
 .note{font-size:14px}
 /* sections */
-main section{padding:72px 0;border-top:1px solid var(--line)}
+main section{padding:56px 0;border-top:1px solid var(--line)}
 main section:first-child{border-top:0}
-.hero{padding:72px 0 56px}
+section.hero+section{border-top:0;padding-top:12px}
+section.hero h1{margin-bottom:10px}
+.hero{padding:40px 0 28px}
 .hero .lead{max-width:60ch}
 .lead{font-size:18px;color:var(--dim);max-width:64ch}
 .eyebrow{font-size:13px;font-weight:600;color:var(--accent);margin:0 0 14px}
@@ -103,7 +105,9 @@ input:focus{border-color:var(--accent)}
 #result{margin-top:24px;max-width:760px}
 /* 404, misc */
 .mk{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
-@media (max-width:860px){nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -10px;padding-bottom:2px}nav a{white-space:nowrap}.cols,.cols.two,.plans{grid-template-columns:1fr}.plans article+article{border-left:0;border-top:1px solid var(--line)}.rows li{grid-template-columns:1fr}.post-layout{grid-template-columns:1fr}.toc{position:static}main section{padding:48px 0}.hero{padding:48px 0 40px}nav{justify-content:flex-start}}
+@media (max-width:860px){nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;margin:0 -10px;padding-bottom:2px}nav a{white-space:nowrap}.cols,.cols.two,.plans{grid-template-columns:1fr}.plans article+article{border-left:0;border-top:1px solid var(--line)}.rows li{grid-template-columns:1fr}.post-layout{grid-template-columns:1fr}.toc{position:static}main section{padding:40px 0}.hero{padding:28px 0 20px}nav{justify-content:flex-start}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 .tablewrap+.note{margin-top:12px}
 .news .post h2{font-size:21px;margin:2px 0 8px}.news .post{padding:28px 0}.news .meta{margin:0;color:var(--accent);font-weight:600}.news ul{margin:0 0 14px}
+.news.posts{border-top:0}.eyebrow:empty{display:none}
+.news .post:first-child{padding-top:8px}
