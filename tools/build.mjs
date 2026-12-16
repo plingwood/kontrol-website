@@ -13,12 +13,12 @@ const API = 'https://kontrol-license.plingwood.workers.dev';
 const SITE = 'https://www.kontrolcore.com';
 const OG_IMAGE = `${SITE}/images/og-image.jpg`;
 const sitemapPaths = new Set(['/']);
-const NAV = [['/products/', 'Products'], ['/how-it-works/', 'How it works'], ['/features/', 'Features'], ['/pricing/', 'Pricing'], ['/privacy-and-security/', 'Privacy and security'], ['/blog/', 'Blog'], ['/account/', 'Your licence']];
+const NAV = [['/products/', 'Products'], ['/news/', 'News'], ['/how-it-works/', 'How it works'], ['/features/', 'Features'], ['/pricing/', 'Pricing'], ['/privacy-and-security/', 'Privacy and security'], ['/blog/', 'Blog'], ['/account/', 'Your licence']];
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Every page is written as <name>/index.html and linked as /<name>/, which any static host serves.
-const ROUTES = ['how-it-works', 'pricing', 'privacy-and-security', 'account', 'privacy', 'terms', 'refunds', 'security'];
+const ROUTES = ['news', 'how-it-works', 'pricing', 'privacy-and-security', 'account', 'privacy', 'terms', 'refunds', 'security'];
 const fixLinks = (html) => html
   .replace(new RegExp(`href="/(${ROUTES.join('|')})"`, 'g'), 'href="/$1/"')
   .replace(/href="\/blog\/([a-z0-9-]+)"/g, 'href="/blog/$1/"');
@@ -312,6 +312,25 @@ for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['ter
   const rest = main.replace(/<div class="brand">[\s\S]*?<\/div>/, '').replace(/<h1>[\s\S]*?<\/h1>/, '').replace(/<p class="updated">[\s\S]*?<\/p>/, '');
   out(file, shell({ file: route, title, desc, body: [hero({ eyebrow: 'Legal', title: h1, lead: updated }), section(`<div class="legal">${rest}</div>`)].join('\n') }));
 }
+
+
+// ---------------------------------------------------------------- news (newest first; add an entry at the top)
+const NEWS = [
+  { date: '2026-11-17', title: 'KontrolCore is now on Microsoft Edge', body: `<p>The KontrolCore extension is now available on Microsoft Edge. Get it from the <a href="${EDGE}">Edge Add-ons store</a>.</p>` },
+  { date: '2026-11-06', title: 'Updates', body: `<p>Marketing change: Kontrol is now KontrolCore.</p>
+    <p><strong>Get KontrolCore Pro free for 30 days.</strong> See the menu item in KontrolCore.</p>
+    <p>New:</p>
+    <ul><li>KontrolCore is on the Microsoft Edge Add-ons store as well as Chrome.</li><li>Suites and labels.</li><li>Improved Metrics and Results.</li><li>A new One-time code step for authenticator apps.</li><li>A "Run in background" switch in Settings.</li><li>Archiving is replaced by Export.</li></ul>
+    <p>A new website: <a href="https://www.kontrolcore.com">www.kontrolcore.com</a>.</p>
+    <p><strong>Team collaboration and KontrolCore Server coming soon.</strong></p>` },
+  { date: '2026-10-16', title: 'Welcome to KONTROL', body: `<p>Thank you for installing the KONTROL extension for Chrome. All new functionality will be posted here. A one-time purchase means all updates are free.</p>
+    <p>After you have used the extension for a while, feel free to send us a suggestion of features you would like to see, and kindly leave a review when prompted. It is greatly appreciated.</p>` },
+];
+out('news.html', shell({ file: '/news/', title: 'KontrolCore news', desc: 'What is new in KontrolCore: releases, new stores and changes, newest first.', body: [
+  hero({ eyebrow: 'News', title: 'What is new.', lead: 'Releases and changes, newest first.' }),
+  section(`<ul class="posts news">${NEWS.map((n) => `<li class="post"><p class="meta"><time datetime="${n.date}">${new Date(n.date + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p><h2>${n.title}</h2>${n.body}</li>`).join('')}</ul>`),
+  closing(),
+].join('\n') }));
 
 // ---------------------------------------------------------------- 404, redirects, sitemap, robots
 writeFileSync(join(ROOT, '404.html'), fixLinks(shell({ file: '/404', path: '/404/', noindex: true, title: 'Page not found - KontrolCore', desc: 'That page does not exist on the KontrolCore site.', body: [
