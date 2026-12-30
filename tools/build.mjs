@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { diagrams } from './diagrams.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const STORE = 'https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo';
@@ -95,7 +96,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="c
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css?v=6">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="/style.css?v=7">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -156,6 +157,7 @@ const ICON_PATHS = {
   mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
 };
 const productIcon = (p) => `<span class="pi ${p.slug}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[p.slug]}</svg></span>`;
+const DIAGRAMS = diagrams(ICON_PATHS, (slug) => productIcon({ slug }));
 const named = (p) => `${productIcon(p)}<span>${esc(p.name)}${pillOf(p)}</span>`;
 const pillOf = (p) => (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : '');
 const productRows = rows(PRODUCTS.map((p) => [named(p), `${esc(p.line)}`, `/products/${p.slug}/`]));
@@ -183,6 +185,7 @@ const EXTRA = {
 
 out('products.html', shell({ file: '/products/', path: '/products/', title: 'KontrolCore products: one connected automation suite', desc: 'Visual authoring, Code, Server, Hub and Mobile: author scenarios, run them on your own machines and stay informed.', body: [
   hero({ eyebrow: 'Products', title: 'One suite, five products.', lead: 'Author visually or as code, run unattended on your own machines, coordinate on your own network and stay connected from your phone.' }),
+  section(head('Overview', 'Start with KontrolCore. Add the others when you need them.') + DIAGRAMS.map),
   section(rows(PRODUCTS.map((p) => [named(p), `<strong>${esc(p.role)}.</strong> ${esc(p.line)}`, `/products/${p.slug}/`]))),
   closing(),
 ].join('\n') }));
@@ -216,6 +219,7 @@ out('index.html', shell({ file: '/', path: '/', title: 'KontrolCore: web automat
     ['Run unattended', 'Put it on your own servers, start it from a pipeline or your phone, and read the results where you work.'],
   ])),
   section(head('One suite', 'Choose how you author and where you run. The pieces fit together.') + productRows),
+  section(head('Pick how you build and where you run', 'Use one square or all of them. Nothing here needs a cloud subscription.') + DIAGRAMS.grid),
   section(head('Free, with an optional Pro') + `<div class="plans">
     <article><h3>Standard</h3><p class="price">Free</p><ul><li>Every action and check step, and the recorder</li><li>Run Now, Test and Debug of anything</li><li>Results, metrics and notifications</li><li>Phone remote control and AI features</li><li>Up to three Loops at once</li></ul></article>
     <article><h3>Pro</h3><p class="price">$29 <span>one-off, no subscription</span></p><ul><li>Scheduled runs, and Loops down to 15 seconds</li><li>Video recording, the Workflow editor and logic steps</li><li>Team and KontrolCore Server on your own devices</li><li>One key for up to three devices</li></ul></article></div><p class="actions"><a class="btn" href="/pricing/">Compare plans</a></p>`),

@@ -133,3 +133,14 @@ input:focus{border-color:var(--accent)}
 .pi.code{--pc:#d0589f}.pi.server{--pc:#2aa56f}.pi.hub{--pc:#8b6cf0}.pi.mobile{--pc:#e07b32}
 .rows .t:has(.pi){display:flex;align-items:center;gap:12px;align-self:start}
 .eyebrow:has(.pi){display:flex;align-items:center;gap:10px}
+
+/* suite diagrams: the overview map (products) and the build-and-run grid (home) */
+.map{overflow-x:auto}.map svg{display:block;width:100%;min-width:760px;height:auto}
+.map .box{fill:var(--panel);stroke:var(--line)}.map .n{--pc:#3f7bf5}.map .n.code{--pc:#d0589f}.map .n.server{--pc:#2aa56f}.map .n.hub{--pc:#8b6cf0}.map .n.mobile{--pc:#e07b32}
+.map .tile{fill:color-mix(in srgb,var(--pc) 16%,transparent)}.map .glyph{fill:none;stroke:var(--pc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.map .nm{fill:var(--text);font-size:17px;font-weight:650}.map .ln{fill:var(--dim);font-size:14px}.map .lb{fill:var(--dim);font-size:13px}.map .foot{fill:var(--dim);font-size:14px}
+.map .w{fill:none;stroke:var(--dim);stroke-width:1.5}.map .dash{stroke-dasharray:5 5}.map .head{fill:var(--dim)}
+.choose{width:100%;border-collapse:collapse;min-width:680px}.choose th,.choose td{border:1px solid var(--line);padding:16px;text-align:left;vertical-align:top;width:25%}
+.choose thead th{color:var(--text);font-size:15px;background:var(--raised)}.choose tbody th b,.choose tbody th small{display:block;color:var(--text)}.choose tbody th small{color:var(--dim);font-weight:400}.choose tbody th .pi{margin-bottom:8px}
+.choose td p{margin:0 0 10px}.when{font-size:12px;font-weight:600;color:var(--text);background:var(--raised);border-radius:999px;padding:2px 10px}
+.note .pi{width:26px;height:26px;vertical-align:-8px;margin-right:6px}.note .pi svg{width:16px;height:16px}
