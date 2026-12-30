@@ -178,7 +178,7 @@ out('products.html', shell({ file: '/products/', path: '/products/', title: 'Kon
 ].join('\n') }));
 for (const p of PRODUCTS) {
   out(`products/${p.slug}.html`, shell({ file: `/products/${p.slug}/`, path: `/products/${p.slug}/`, title: `${p.name}: ${p.role.toLowerCase()}`, desc: `${p.line}`, body: [
-    hero({ eyebrow: esc(p.role) + (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : ''), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
+    hero({ eyebrow: esc(p.name) + " · " + esc(p.role) + (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : ''), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
     section(head('What it does') + rows(p.details)),
     ...(EXTRA[p.slug] || []),
     section(head('The rest of the suite') + rows(PRODUCTS.filter((q) => q.slug !== p.slug).map((q) => [esc(q.name) + pillOf(q), esc(q.line), `/products/${q.slug}/`]))),
