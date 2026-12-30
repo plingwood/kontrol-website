@@ -314,39 +314,22 @@ for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['ter
 }
 
 
-// ---------------------------------------------------------------- news: release notes and announcements, newest first (add an entry at the top)
+// ---------------------------------------------------------------- news: product announcements only, newest first (add an entry at the top; small changes stay in the release notes inside the product)
 const NEWS = [
-  { id: 'v6-281-0', date: '2026-11-19', version: '6.281.0', tags: ['KontrolCore', 'Team', 'Server'], title: 'A calmer interface and a more powerful Workflow',
-    summary: 'Variables, For each, Components and more steps for real pages, in a more consistent interface.',
-    groups: [
-      ['New', ['<strong>Variables.</strong> Extract a value, Set a variable and Assert a variable keep a value from the page for one run, and any later field can use it as <code>{{name}}</code>.', '<strong>For each.</strong> Loop over the elements on a page, the items of a list or a number of times, with the current item and its position as <code>{{item}}</code> and <code>{{index}}</code>.', '<strong>Components.</strong> A named set of steps with inputs that you keep once and use from any scenario in the project. Make one from existing steps in a click; exports carry the components a scenario uses.', '<strong>Wait until.</strong> Wait for text to appear or disappear, an element to appear or the address to change, instead of a fixed wait.', '<strong>Upload a file</strong> and <strong>Set storage or a cookie</strong> steps, free like every other step.', '<strong>When a step fails,</strong> try again up to five more times, or carry on with the next step and mark the step for attention.']],
-      ['Improved', ['One icon button, two tab styles, one table header and one empty state across the Workspace.', 'Dim text, success and danger colours now meet 4.5 to 1 contrast in the light and neutral themes.', 'The Team review screen has Conversation and Activity tabs, and decision buttons coloured by intent.', 'News and Send a suggestion moved into the Help menu.', '<strong>Server:</strong> KontrolCore Server for Windows is a zip you extract and run, and Delete server cleans a server up: it leaves its team, frees its licence place and wipes its sign-ins.']],
-      ['Fixed', ['The comment box on a change request no longer stays disabled after a comment is sent.', 'A team scenario submitted before team projects existed now lands in your team project, not in General.']],
-    ] },
-  { id: 'v6-280-0', date: '2026-11-17', version: '6.280.0', tags: ['KontrolCore', 'Team', 'Server'], title: 'Team and KontrolCore Server',
-    summary: 'Share scenarios with your team, and run them on your own servers.',
-    groups: [
-      ['New', ['<strong>Team.</strong> Shared scenarios and suites, second-person review of every change, team projects and an Audit tab. Included with Pro on your own devices; team packs are for working with other people.', '<strong>Run on every machine.</strong> Send a suite to every machine in the team and read each answer as one session, with what changed since the last one.', '<strong>KontrolCore Server.</strong> A headless run mode with schedules, a queue and a one-time visible sign-in. Add a server by its address and code, and run several.', '<strong>A guided Team setup,</strong> one step at a time: you, team, project, server.', '<strong>Quick Start.</strong> A guided page for your first scenario.', 'The project colour tints the whole Workspace, so you always know which project you are in.']],
-      ['Improved', ['Big scenario libraries are fast: the library moves quietly to a faster store, and lists show 15 at a time.', 'Every date and time is 24-hour with its date, whatever the computer\'s settings.', 'The manuals are on the website, and the Help menu opens the one for the version you run.']],
-    ] },
-  { id: 'edge', date: '2026-11-17', tags: ['Announcements', 'KontrolCore'], title: 'KontrolCore is now on Microsoft Edge', body: `<p>The KontrolCore extension is now available on Microsoft Edge. Get it from the <a href="${EDGE}">Edge Add-ons store</a>.</p>` },
-  { id: 'updates', date: '2026-11-06', version: '6.279.0', tags: ['Announcements', 'KontrolCore'], title: 'Updates', body: `<p>Marketing change: Kontrol is now KontrolCore.</p>
-    <p><strong>Get KontrolCore Pro free for 30 days.</strong> See the menu item in KontrolCore.</p>
-    <p>New:</p>
-    <ul><li>KontrolCore is on the Microsoft Edge Add-ons store as well as Chrome.</li><li>Suites and labels.</li><li>Improved Metrics and Results.</li><li>A new One-time code step for authenticator apps.</li><li>A "Run in background" switch in Settings.</li><li>Archiving is replaced by Export.</li></ul>
-    <p>A new website: <a href="https://www.kontrolcore.com">www.kontrolcore.com</a>.</p>
-    <p><strong>Team collaboration and KontrolCore Server coming soon.</strong></p>` },
-  { id: 'welcome', date: '2026-10-16', tags: ['Announcements'], title: 'Welcome to KONTROL', body: `<p>Thank you for installing the KONTROL extension for Chrome. All new functionality will be posted here. A one-time purchase means all updates are free.</p>
-    <p>After you have used the extension for a while, feel free to send us a suggestion of features you would like to see, and kindly leave a review when prompted. It is greatly appreciated.</p>` },
+  { id: 'workflow', date: '2026-11-19', accent: 'kc', tags: ['KontrolCore'], title: 'Tests that think: variables, loops and components', blurb: 'Keep a value from the page and use it later, loop over lists and elements, and reuse a set of steps as a component. Build more realistic scenarios without writing code.', links: [['See what KontrolCore does', '/products/kontrolcore/']] },
+  { id: 'team-server', date: '2026-11-17', accent: 'team', tags: ['KontrolCore', 'Team', 'Server'], title: 'Team and KontrolCore Server are here', blurb: 'Share scenarios with your team and review every change like code. Run a suite on every machine, or unattended on your own servers, with schedules and a queue.', links: [['KontrolCore Team', '/products/kontrolcore/'], ['KontrolCore Server', '/products/server/']] },
+  { id: 'edge', date: '2026-11-17', accent: 'edge', tags: ['KontrolCore'], title: 'KontrolCore is now on Microsoft Edge', blurb: 'The same extension, now on the Edge Add-ons store as well as the Chrome Web Store. One licence key works in both.', links: [['Get it for Edge', EDGE]] },
+  { id: 'new-name', date: '2026-11-06', accent: 'kc', tags: ['KontrolCore'], title: 'Kontrol is now KontrolCore', blurb: 'A new name, a new logo and a new website. And you can try Pro free for 30 days from inside KontrolCore.', links: [['See pricing', '/pricing/']] },
 ];
-const NEWS_TAGS = ['KontrolCore', 'Team', 'Server', 'Announcements'];
+const NEWS_TAGS = ['KontrolCore', 'Team', 'Server'];
 const newsDate = (iso) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
-const entry = (n) => `<article class="entry" id="${n.id}" data-tags="${n.tags.join(',')}">
-  <div class="side"><p class="when"><time datetime="${n.date}">${newsDate(n.date)}</time></p>${n.version ? `<p><span class="ver">${n.version}</span></p>` : ''}<p class="tags">${n.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</p></div>
-  <div class="main"><h2><a href="#${n.id}">${n.title}</a></h2>${n.summary ? `<p class="lead">${n.summary}</p>` : ''}${n.body || ''}${(n.groups || []).map(([g, items]) => `<h3 class="group">${g}</h3><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul>`).join('')}</div>
+const entry = (n) => `<article class="entry ${n.accent}" id="${n.id}" data-tags="${n.tags.join(',')}">
+  <p class="meta"><time datetime="${n.date}">${newsDate(n.date)}</time>${n.tags.map((t) => `<span class="pill ${t.toLowerCase()}">${t}</span>`).join('')}</p>
+  <h2><a href="#${n.id}">${n.title}</a></h2><p class="blurb">${n.blurb}</p>
+  <p class="actions">${n.links.map(([l, h], i) => `<a class="btn${i === 0 ? ' primary' : ''}" href="${h}">${l}</a>`).join(' ')}</p>
 </article>`;
-out('news.html', shell({ file: '/news/', title: 'KontrolCore news and release notes', desc: 'What is new in KontrolCore: release notes for every version, new stores and announcements, newest first.', script: '/js/news.js', body: [
-  hero({ title: 'News', lead: 'Release notes and announcements, newest first. Updates install automatically from the Chrome Web Store and the Edge Add-ons store.', extra: `<div class="filters" id="filters" hidden><div class="chips" role="group" aria-label="Filter by product"><button type="button" class="chip" data-tag="" aria-pressed="true">All</button>${NEWS_TAGS.map((t) => `<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`).join('')}</div></div>` }),
+out('news.html', shell({ file: '/news/', title: 'KontrolCore news: new products and announcements', desc: 'New products and announcements from KontrolCore: Team, KontrolCore Server, Microsoft Edge and more.', script: '/js/news.js', body: [
+  hero({ title: 'News', lead: 'New products and announcements.', extra: `<div class="filters" id="filters" hidden><div class="chips" role="group" aria-label="Filter by product"><button type="button" class="chip" data-tag="" aria-pressed="true">All</button>${NEWS_TAGS.map((t) => `<button type="button" class="chip" data-tag="${t}" aria-pressed="false">${t}</button>`).join('')}</div></div>` }),
   section(`<div class="entries" id="entries">${NEWS.map(entry).join('')}</div><p class="note" id="none" hidden>Nothing under this filter.</p>`),
   closing(),
 ].join('\n') }));
