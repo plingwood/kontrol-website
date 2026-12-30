@@ -126,3 +126,10 @@ input:focus{border-color:var(--accent)}
 .entry .btn.primary{background:var(--cc);color:#fff}.entry .btn.primary:hover{background:color-mix(in srgb,var(--cc) 82%,#000)}
 @media (max-width:860px){.entries{grid-template-columns:1fr}.entry:first-child{padding:26px}}
 .pill.beta{background:#f0b33f;color:#2a1d00}.rows .pill,.eyebrow .pill{margin-left:8px;vertical-align:1px}.eyebrow .pill{font-size:12px}
+
+/* one icon and colour per product */
+.pi{--pc:#3f7bf5;display:inline-grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent)}
+.pi svg{width:22px;height:22px}
+.pi.code{--pc:#d0589f}.pi.server{--pc:#2aa56f}.pi.hub{--pc:#8b6cf0}.pi.mobile{--pc:#e07b32}
+.rows .t:has(.pi){display:flex;align-items:center;gap:12px;align-self:start}
+.eyebrow:has(.pi){display:flex;align-items:center;gap:10px}

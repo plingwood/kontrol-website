@@ -87,7 +87,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="c
 <meta property="og:image" content="${OG_IMAGE}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="KontrolCore: website test automation on your own machines">
+<meta property="og:image:alt" content="KontrolCore: web automation and testing on your own machines">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
@@ -95,7 +95,7 @@ ${noindex ? '<meta name="robots" content="noindex, follow">\n' : ''}<link rel="c
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/images/favicon-64.png" type="image/png">
 <link rel="apple-touch-icon" href="/images/favicon-180.png">
-<link rel="stylesheet" href="/style.css?v=5">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="/style.css?v=6">${ld ? `\n<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -140,18 +140,28 @@ const PRODUCTS = [
     details: [['Record or assemble', 'Create tests visually in Chrome or Edge, then test and debug them.'], ['Move between tools', 'Exchange scenario files with KontrolCore Code without loss.'], ['Start free', 'Standard includes the builder, Test and Debug; Pro adds unattended workflows.']] },
   { slug: 'code', name: 'KontrolCore Code', pill: 'Beta access with Pro', role: 'Code-based authoring', headline: 'Work with scenario files and the CLI.', line: 'An alternative authoring path for developers working with scenario files and command-line workflows.',
     details: [['Author as code', 'Work with scenario files, an engine and command-line workflows.'], ['Round trip', 'Open the same scenario in the visual builder without loss.'], ['Choose your execution', 'Run locally or on your own Server. Code does not require Team.']] },
-  { slug: 'server', name: 'KontrolCore Server', role: 'Unattended execution', headline: 'Run on your own machines.', line: 'Execute automation unattended on your infrastructure, with schedules and results coordinated through the suite.',
-    details: [['Unattended execution', 'Run headless browsers on Windows or Linux.'], ['Schedules and queue', 'Execute scenarios authored in either the extension or KontrolCore Code.'], ['Coordinate through Hub', 'Share results and heartbeat with the self-hosted coordination layer.']] },
-  { slug: 'hub', name: 'KontrolCore Hub', role: 'Self-hosted coordination', headline: 'Connect your automation environment.', line: 'Coordinate team data, results, schedules and the server fleet through a self-hosted layer.',
-    details: [['Your network', 'Run Hub on a machine you own, reachable over your network or VPN.'], ['One coordination layer', 'Team data, results history, schedules and the server fleet live here.'], ['Alert relay', 'Relay alerts and commands between the suite and Mobile.']] },
+  { slug: 'server', name: 'KontrolCore Server', role: 'Unattended execution', headline: 'Run on your own machines.', line: 'Execute automation unattended on your infrastructure, with schedules, and results back in your own Results.',
+    details: [['Unattended execution', 'Run headless browsers on Windows or Linux.'], ['Schedules and queue', 'Execute scenarios authored in either the extension or KontrolCore Code.'], ['Join your team', 'A server joins your team through your Hub and runs the suites you send it.']] },
+  { slug: 'hub', name: 'KontrolCore Hub', role: 'Self-hosted coordination', headline: 'Keep your team on your own network.', line: 'Team scenarios, change requests, runs and the audit record, held on a machine you own.',
+    details: [['Your network', 'Run Hub on a Windows or Linux machine you own, reachable over your network or VPN.'], ['One place for the team', 'Shared scenarios and suites, change requests, runs on every machine and the audit record.'], ['A manager in your browser', 'See its status, back it up and update it from a page on the Hub machine.']] },
   { slug: 'mobile', name: 'KontrolCore Mobile', role: 'Alerts and commands', headline: 'Stay connected to your automation.', line: 'Receive alerts and issue commands from your phone while automation runs on your own machines.',
     details: [['Free Android app', 'Mobile is free across the suite and takes no device seat.'], ['Act on alerts', 'Receive failure alerts and issue run or stop commands.'], ['Across authoring paths', 'Stay connected whether tests were built visually or as code.']] },
 ];
+// One icon and colour per product (colours in style.css, .pi.<slug>).
+const ICON_PATHS = {
+  kontrolcore: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M11 12.5l6 2.6-2.6.8-.9 2.6z"/>',
+  code: '<path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/>',
+  server: '<rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01M12 7.5h4M12 16.5h4"/>',
+  hub: '<circle cx="12" cy="12" r="2.8"/><circle cx="12" cy="4.5" r="1.8"/><circle cx="5.2" cy="17" r="1.8"/><circle cx="18.8" cy="17" r="1.8"/><path d="M12 9.2V6.3M9.6 13.5L6.7 16M14.4 13.5l2.9 2.5"/>',
+  mobile: '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/>',
+};
+const productIcon = (p) => `<span class="pi ${p.slug}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICON_PATHS[p.slug]}</svg></span>`;
+const named = (p) => `${productIcon(p)}<span>${esc(p.name)}${pillOf(p)}</span>`;
 const pillOf = (p) => (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : '');
-const productRows = rows(PRODUCTS.map((p) => [esc(p.name) + pillOf(p), `${esc(p.line)}`, `/products/${p.slug}/`]));
+const productRows = rows(PRODUCTS.map((p) => [named(p), `${esc(p.line)}`, `/products/${p.slug}/`]));
 
 // Extra sections on the pages of the two products that are built and released today.
-const TEAM_PACKS = table(['Team pack', 'Machines', 'Price, once'], [['Team 5', 5, '$79'], ['Team 10', 10, '$149'], ['Team 25', 25, '$329']].map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`));
+const SEATS = table(['Extra seats', 'Price, once'], [['5 seats', '$79'], ['10 seats', '$149'], ['25 seats', '$329']].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`));
 const EXTRA = {
   kontrolcore: [
     section(head('Build, run and be told') + cols([
@@ -160,28 +170,28 @@ const EXTRA = {
       ['Know when it breaks', 'Results, metrics and a screenshot of the failed step stay in the extension. Alerts go to your desktop, your phone or a webhook.'],
     ])),
     section(head('Work as a team', 'Team is part of KontrolCore, with Pro.') + cols([
-      ['Shared scenarios', 'Team scenarios are read-only on each machine. A change goes through a change request that a second person accepts.'],
+      ['Shared scenarios', 'Team scenarios are read-only on each machine. A change goes through a change request, which is accepted or rejected, with reviewers when you ask for them.'],
       ['Review', 'Compare versions step by step, comment on a step, approve or request changes. An audit tab keeps a searchable record.'],
       ['Run on every machine', 'Send one suite to every machine in the team and read each machine\'s answer as one session.'],
-    ]) + `<p>Team is included with Pro on your own three devices. To work with other people, buy a team pack: a one-off payment with no subscription, Pro on every machine in it, and servers free.</p>${TEAM_PACKS}<p class="note">Count machines, not people. The free 30-day trial does not include Team. Refundable within 30 days.</p>`, ''),
+    ]) + `<p>Team data is kept on a KontrolCore Hub your team runs. Team is included with Pro, with a seat for each of the three devices on your licence. To add machines or other people, buy more seats: a one-off payment with no subscription. Teammates join with your team code and need no key of their own.</p>${SEATS}<p class="note">Servers take no seat. The free 30-day trial does not include Team. Refundable within 30 days.</p>`, ''),
   ],
   server: [
-    section(head('Install and connect') + `<p>Download the server from the Servers tab in KontrolCore (a licence or a team pack is needed; the free trial does not include it). There is a Windows download and a Linux installer for Ubuntu 22.04 and 24.04, Debian 12 and systems built on them, such as Linux Mint. The Windows download is not code-signed yet, so Windows warns before it runs.</p><p>The installer shows a server code. In the Servers tab, add the server's address and the code, and it joins your team as a machine. Another computer works the same way; between computers every request is encrypted. A server uses Chromium, or the Edge or Chrome installed on that machine.</p>`),
-    section(head('Several servers, one run at a time') + `<p>The Servers tab lists your servers, each with Start, Stop, Restart, its schedules and its console. A server runs one run at a time and queues the rest, so more servers means more runs at once. Each server has its own browser profile, so it is signed in once to the sites your tests use, and a check tells you when a sign-in has expired.</p><p>One licence key covers up to ten servers and none uses a device seat. Servers are free in a team pack too.</p>`),
+    section(head('Install and connect') + `<p>Download the server from the Servers tab in KontrolCore (a licence is needed; the free trial does not include it). There is a Windows download and a Linux installer for Ubuntu 22.04 and 24.04, Debian 12 and systems built on them, such as Linux Mint. The Windows download is not code-signed yet, so Windows warns before it runs.</p><p>The installer shows a server code. In the Servers tab, add the server's address and the code, and it joins your team as a machine. Another computer works the same way; between computers every request is encrypted. A server uses Chromium, or the Edge or Chrome installed on that machine.</p>`),
+    section(head('Several servers, one run at a time') + `<p>The Servers tab lists your servers, each with Start, Stop, Restart, its schedules and its console. A server runs one run at a time and queues the rest, so more servers means more runs at once. Each server has its own browser profile, so it is signed in once to the sites your tests use, and a check tells you when a sign-in has expired.</p><p>One licence key covers up to ten servers and none uses a device seat. Servers never take a team seat.</p>`),
   ],
 };
 
 out('products.html', shell({ file: '/products/', path: '/products/', title: 'KontrolCore products: one connected automation suite', desc: 'Visual authoring, Code, Server, Hub and Mobile: author scenarios, run them on your own machines and stay informed.', body: [
   hero({ eyebrow: 'Products', title: 'One suite, five products.', lead: 'Author visually or as code, run unattended on your own machines, coordinate on your own network and stay connected from your phone.' }),
-  section(rows(PRODUCTS.map((p) => [esc(p.name) + pillOf(p), `<strong>${esc(p.role)}.</strong> ${esc(p.line)}`, `/products/${p.slug}/`]))),
+  section(rows(PRODUCTS.map((p) => [named(p), `<strong>${esc(p.role)}.</strong> ${esc(p.line)}`, `/products/${p.slug}/`]))),
   closing(),
 ].join('\n') }));
 for (const p of PRODUCTS) {
   out(`products/${p.slug}.html`, shell({ file: `/products/${p.slug}/`, path: `/products/${p.slug}/`, title: `${p.name}: ${p.role.toLowerCase()}`, desc: `${p.line}`, body: [
-    hero({ eyebrow: esc(p.name) + " · " + esc(p.role) + (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : ''), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
+    hero({ eyebrow: productIcon(p) + esc(p.name) + " · " + esc(p.role) + (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : ''), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
     section(head('What it does') + rows(p.details)),
     ...(EXTRA[p.slug] || []),
-    section(head('The rest of the suite') + rows(PRODUCTS.filter((q) => q.slug !== p.slug).map((q) => [esc(q.name) + pillOf(q), esc(q.line), `/products/${q.slug}/`]))),
+    section(head('The rest of the suite') + rows(PRODUCTS.filter((q) => q.slug !== p.slug).map((q) => [named(q), esc(q.line), `/products/${q.slug}/`]))),
     closing(),
   ].join('\n') }));
 }
@@ -191,12 +201,20 @@ const HOME_LD = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'KontrolCore', url: `${SITE}/`, logo: `${SITE}/images/kontrolcore-mark.png` },
   { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'KontrolCore', publisher: { '@id': `${SITE}/#org` } },
   { '@type': 'SoftwareApplication', name: 'KontrolCore', applicationCategory: 'DeveloperApplication', operatingSystem: 'Chrome, Edge', url: `${SITE}/`, downloadUrl: STORE, image: OG_IMAGE,
-    description: 'Visual and code-based website test automation: record a scenario or list its steps, run it once, on a loop or on a schedule, and get told when it fails. Runs in your own browser and on your own machines.',
+    description: 'Automation and testing for web apps and APIs: build visually or as code, run in your browser or on your own servers, share with your team and get told when something fails.',
     offers: [{ '@type': 'Offer', name: 'Standard', price: '0', priceCurrency: 'USD' }, { '@type': 'Offer', name: 'Pro', price: '29', priceCurrency: 'USD', description: 'One-off payment, no subscription, covers up to three devices' }], publisher: { '@id': `${SITE}/#org` } },
 ] };
-out('index.html', shell({ file: '/', path: '/', title: 'KontrolCore: website test automation on your own machines', desc: 'Build website tests visually or as code, run them on your own machines, and get told when something breaks. Free to start, Pro is a one-off $29. No cloud subscription.', ld: HOME_LD, body: [
-  hero({ title: 'Website test automation that runs on your own machines.', lead: 'Build scenarios visually or as code, run them locally or on your own servers, and get told when something breaks. No cloud subscription.',
+out('index.html', shell({ file: '/', path: '/', title: 'KontrolCore: web automation and testing on your own machines', desc: 'Automate and test web apps and APIs, visually or as code, on your own machines. Free to start, Pro is a one-off $29. No cloud subscription.', ld: HOME_LD, body: [
+  hero({ title: 'Automate, test and watch your web apps, on your own machines.', lead: 'Build visually or as code, run on your desktop or your servers, share with your team and control it from your phone. No cloud subscription.',
     actions: `${storeButtons} <a class="btn" href="/products/">Explore the suite</a>`, extra: `<p class="note">Free to start. Pro is a one-off $29, with one key for up to three devices.</p>${shot('The KontrolCore workspace: explorer, step list, step editor and live preview.')}` }),
+  section(head('What you can do with it') + cols([
+    ['Test web apps', 'Record a journey or write its steps, add checks, and debug it with breakpoints. Group scenarios into suites with one verdict.'],
+    ['Test APIs', 'Send requests, check the status, body and response time, keep a value and use it in the next step.'],
+    ['Automate the repetitive', 'Variables, loops, reusable components and runs over rows of data: fill forms, collect values, upload files.'],
+    ['Watch and alert', 'Run on a loop or a schedule and be told on your desktop, your phone or a webhook when something changes or fails.'],
+    ['Work as a team', 'Share scenarios, review changes, run a suite on every machine and keep an audit record on your own Hub.'],
+    ['Run unattended', 'Put it on your own servers, start it from a pipeline or your phone, and read the results where you work.'],
+  ])),
   section(head('One suite', 'Choose how you author and where you run. The pieces fit together.') + productRows),
   section(head('Free, with an optional Pro') + `<div class="plans">
     <article><h3>Standard</h3><p class="price">Free</p><ul><li>Every action and check step, and the recorder</li><li>Run Now, Test and Debug of anything</li><li>Results, metrics and notifications</li><li>Phone remote control and AI features</li><li>Up to three Loops at once</li></ul></article>
@@ -216,7 +234,7 @@ out('how-it-works.html', shell({ file: '/how-it-works/', title: 'How KontrolCore
     ['1. Author', 'Record what you do on a page or add steps yourself in the visual builder, or write scenario files with KontrolCore Code. Every action and check step is free; Pro adds logic steps and the Workflow editor.'],
     ['2. Run', 'Run once while you work, repeat on a loop, or run on a schedule. Run Now, Test and Debug work on anything. For unattended work, run on KontrolCore Server on your own infrastructure.'],
     ['3. Stay informed', 'Results and metrics stay with you. Alerts go to your desktop, your phone or a webhook, and Mobile lets you act on them.'],
-    ['4. Coordinate', 'Team shares scenarios with second-person review. Hub keeps team data, results history and schedules on your network.'],
+    ['4. Coordinate', 'Team shares scenarios through reviewed change requests. Your Hub keeps the team data on your network.'],
   ])),
   closing(),
 ].join('\n') }));
@@ -228,25 +246,25 @@ const FEATURES = [
   ['Run it your way', ['Once, on a loop or on a schedule. Free allows up to three loops at once, at least five minutes apart; Pro goes down to 15 seconds.', 'Test runs once and stores nothing. Debug steps through with breakpoints.', 'Suites run several scenarios with one verdict, by hand (free), on a schedule or as a monitoring window (Pro). A suite can follow a label.', 'Start a scenario from your phone, or from a pipeline with a script (Pro).']],
   ['See what happened', ['Every run keeps its result, timings and a screenshot of a failed step.', 'Failures are grouped by cause, and a bug report is one click to copy.', 'Metrics show averages, percentiles, streaks and reliability, with charts for load time, step time and pass rate.']],
   ['Get told', ['A scenario that keeps failing is one incident, not one alert per run, and recovery is announced.', 'Rules read as sentences and go to your desktop, your phone (ntfy) or a webhook.', 'Watch a page tells you when some text appears or disappears.']],
-  ['Team and servers', ['Shared team scenarios with second-person review, team projects and an audit.', 'Run a suite on every machine and read each answer as one session.', 'KontrolCore Server runs headless on Windows or Linux with schedules, a queue and a one-time visible sign-in.']],
+  ['Team and servers', ['Shared team scenarios with change requests and review, team projects and an audit, on your own Hub.', 'Run a suite on every machine and read each answer as one session.', 'KontrolCore Server runs headless on Windows or Linux with schedules, a queue and a one-time visible sign-in.']],
   ['AI, if you want it', ['Off by default, with your own Anthropic key: draft a scenario from a goal, suggest checks, explain a failure.']],
 ];
 out('features.html', shell({ file: '/features/', title: 'KontrolCore features: build, run, monitor and get alerted', desc: 'A no-code recorder, every action and check, loops and schedules, suites, metrics, alerts, Team and servers. Runs in your own browser. No subscription.', body: [
-  hero({ eyebrow: 'Features', title: 'Everything you need to test and watch a site.', lead: 'Record a scenario, run it once, on a loop or on a schedule, and get told when it fails.' }),
+  hero({ eyebrow: 'Features', title: 'Everything you need to automate and test the web.', lead: 'Build a scenario once, then test it, run it on a schedule, share it with your team or run it on your own servers.' }),
   ...FEATURES.map(([t, items]) => section(`<div class="cols two"><div><h2>${t}</h2></div><div>${bullets(items)}</div></div>`)),
   section(head('What it does not do') + bullets(['KontrolCore is a browser extension for Chrome and Edge: it tests in those browsers only.', 'There are no cloud runs: nothing runs on servers we host.', 'It does not automate mobile apps or native desktop apps.'])),
   closing(),
 ].join('\n') }));
 
 // ---------------------------------------------------------------- pricing
-const ROWS = [['Every action and check step', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Suites, run by hand', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs and suites', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps and the one-time code step', 'Build, test and debug', 'Run unattended'], ['Team: shared scenarios, review, run on every machine', 0, 'Your own three devices, or a team pack'], ['KontrolCore Server', 0, 'Up to ten servers per key, no device seat']];
-out('pricing.html', shell({ file: '/pricing/', title: 'KontrolCore pricing: free, or $29 once with no subscription', desc: 'KontrolCore Standard is free. Pro is a one-off $29 with no subscription, covers up to three of your devices and is refundable for 30 days. Team packs are one-off too.', body: [
+const ROWS = [['Every action and check step', 1, 1], ['Once runs, Run Now, Test, Debug', 1, 1], ['Recorder, results and metrics', 1, 1], ['Notifications and phone remote control', 1, 1], ['AI features (your own key)', 1, 1], ['Suites, run by hand', 1, 1], ['Loops', 'Up to 3 at once, 5 minutes or more apart', 'More Loops, down to 15 seconds'], ['Scheduled runs and suites', 0, 1], ['Video recording of runs', 0, 1], ['Workflow editor', 0, 1], ['Logic steps and the one-time code step', 'Build, test and debug', 'Run unattended'], ['Team: shared scenarios, review, run on every machine', 0, 'Your own three devices, plus extra seats'], ['KontrolCore Server', 0, 'Up to ten servers per key, no device seat']];
+out('pricing.html', shell({ file: '/pricing/', title: 'KontrolCore pricing: free, or $29 once with no subscription', desc: 'KontrolCore Standard is free. Pro is a one-off $29 with no subscription, covers up to three of your devices and is refundable for 30 days. Extra team seats are one-off too.', body: [
   hero({ eyebrow: 'Pricing', title: 'Free to use. Pay once for Pro.', lead: 'No subscription. One key covers up to three of your devices.' }),
   section(`<div class="plans">
     <article><h2>Standard</h2><p class="price">Free</p><ul><li>Every action and check step, and the recorder</li><li>Run Now, Test and Debug of anything</li><li>Results, metrics and notifications</li><li>Phone remote control and AI features</li><li>Up to three Loops at once</li><li>Suites run by hand</li></ul><p class="actions">${storeButtons}</p></article>
     <article><h2>Pro</h2><p class="price">$29 <span>one-off, no subscription</span></p><ul><li>Scheduled runs and suites</li><li>More Loops, down to 15 seconds</li><li>Video recording of runs</li><li>The Workflow editor and logic steps</li><li>Team and KontrolCore Server on your own devices</li><li>One key for up to three of your devices</li></ul><p class="actions"><a class="btn primary" href="${BUY}">Buy Pro</a></p><p class="note">Refundable within 30 days (<a href="/refunds">refund policy</a>). You can also try Pro free for 30 days from the Upgrade window inside KontrolCore.</p></article></div>`),
   section(head('What is in each plan') + table(['Feature', 'Standard', 'Pro'], ROWS.map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${cell(b)}</td><td>${cell(c)}</td></tr>`))),
-  section(head('Team packs', 'To work with other people. A one-off payment, no subscription, Pro on every machine in the team, and servers free.') + TEAM_PACKS + `<p class="note">Count machines, not people. If you already have Pro on the machine you buy the pack with, that machine does not use one of the pack's places. The free trial does not include Team. Refundable within 30 days.</p>`),
+  section(head('Extra team seats', 'For more machines or other people. A one-off payment added to your Pro licence, no subscription. Servers take no seat.') + SEATS + `<p class="note">Count machines, not people. If you already have Pro on the machine you buy the pack with, that machine does not use one of the pack's places. The free trial does not include Team. Refundable within 30 days.</p>`),
 ].join('\n') }));
 
 // ---------------------------------------------------------------- privacy and security
@@ -254,7 +272,7 @@ out('privacy-and-security.html', shell({ file: '/privacy-and-security/', title: 
   hero({ eyebrow: 'Privacy and security', title: 'What leaves your computer, and when.', lead: 'The extension does not run in the background of ordinary browsing. Each data transfer is listed below, and the same list is shown in Settings under "What leaves this computer".' }),
   section(head('Your network is the data boundary') + cols([
     ['Hub', 'Team data, results history, schedules and server fleet coordination stay on your machine, reached over your network or VPN.'],
-    ['Licence service', 'Hosted licence checks only: keys, trials and team packs. Signed tickets are checked offline.'],
+    ['Licence service', 'Hosted licence checks only: keys, seats and trials. Signed tickets are checked offline.'],
     ['Migration', 'Existing hosted team data moves to Hub on request, then is deleted from the hosted team database.'],
   ])),
   section(head('What can leave your computer') + readFileSync(join(ROOT, 'content/privacy-table.html'), 'utf8')),
