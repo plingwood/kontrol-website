@@ -10,7 +10,7 @@ const errors=[];
 try {
  for(let i=0;i<50;i++){try{if((await fetch(base)).ok)break;}catch{}await new Promise(r=>setTimeout(r,200));}
  browser=await chromium.launch();
- const routes=['/','/products/','/products/kontrolcore/','/products/expert/','/products/server/','/products/hub/','/products/mobile/','/pricing/','/features/','/how-it-works/','/privacy-and-security/'];
+ const routes=['/','/products/','/products/kontrolcore/','/products/code/','/products/server/','/products/hub/','/products/mobile/','/pricing/','/features/','/how-it-works/','/privacy-and-security/'];
  for(const colorScheme of ['light','dark'])for(const width of [390,1440]){
   const context=await browser.newContext({viewport:{width,height:900},colorScheme});
   for(const route of routes){

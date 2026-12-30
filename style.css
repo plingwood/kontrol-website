@@ -55,7 +55,7 @@ section.hero h1{margin-bottom:10px}
 .shot figcaption{padding:10px 14px;font-size:13px;color:var(--dim);background:var(--panel);border-top:1px solid var(--line)}
 /* rows: a name and what it does, hairline between */
 .rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rows li{display:grid;grid-template-columns:minmax(150px,240px) 1fr;gap:6px 32px;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:minmax(150px,310px) 1fr;gap:6px 32px;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
 .rows h3,.rows .t{margin:0;font-size:16px;color:var(--text);font-weight:600}
 .rows p{margin:0}
 .rows a.t{text-decoration:none}.rows a.t:hover{color:var(--accent)}
@@ -125,3 +125,4 @@ input:focus{border-color:var(--accent)}
 .entry .actions{margin:16px 0 0}
 .entry .btn.primary{background:var(--cc);color:#fff}.entry .btn.primary:hover{background:color-mix(in srgb,var(--cc) 82%,#000)}
 @media (max-width:860px){.entries{grid-template-columns:1fr}.entry:first-child{padding:26px}}
+.pill.beta{background:#f0b33f;color:#2a1d00}.rows .pill,.eyebrow .pill{margin-left:8px;vertical-align:1px}.eyebrow .pill{font-size:12px}
