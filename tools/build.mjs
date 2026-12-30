@@ -137,17 +137,18 @@ const table = (headers, trs, cls = '') => `<div class="tablewrap"><table${cls ? 
 // ---------------------------------------------------------------- the products (the launch pages: what the suite is made of)
 const PRODUCTS = [
   { slug: 'kontrolcore', name: 'KontrolCore', role: 'Visual authoring', headline: 'Build scenarios in your browser.', line: 'Record interactions, assemble steps and add checks. Run, test and debug in Chrome or Edge.',
-    details: [['Record or assemble', 'Create tests visually in Chrome or Edge, then test and debug them.'], ['Move between tools', 'Exchange scenario files with Expert without loss.'], ['Start free', 'Standard includes the builder, Test and Debug; Pro adds unattended workflows.']] },
-  { slug: 'expert', name: 'KontrolCore Expert', role: 'Code-based authoring', headline: 'Work with scenario files and the CLI.', line: 'An alternative authoring path for developers working with scenario files and command-line workflows.',
-    details: [['Author as code', 'Work with scenario files, an engine and command-line workflows.'], ['Round trip', 'Open the same scenario in the visual builder without loss.'], ['Choose your execution', 'Run locally or on your own Server. Expert does not require Team.']] },
+    details: [['Record or assemble', 'Create tests visually in Chrome or Edge, then test and debug them.'], ['Move between tools', 'Exchange scenario files with KontrolCore Code without loss.'], ['Start free', 'Standard includes the builder, Test and Debug; Pro adds unattended workflows.']] },
+  { slug: 'code', name: 'KontrolCore Code', pill: 'Beta access with Pro', role: 'Code-based authoring', headline: 'Work with scenario files and the CLI.', line: 'An alternative authoring path for developers working with scenario files and command-line workflows.',
+    details: [['Author as code', 'Work with scenario files, an engine and command-line workflows.'], ['Round trip', 'Open the same scenario in the visual builder without loss.'], ['Choose your execution', 'Run locally or on your own Server. Code does not require Team.']] },
   { slug: 'server', name: 'KontrolCore Server', role: 'Unattended execution', headline: 'Run on your own machines.', line: 'Execute automation unattended on your infrastructure, with schedules and results coordinated through the suite.',
-    details: [['Unattended execution', 'Run headless browsers on Windows or Linux.'], ['Schedules and queue', 'Execute scenarios authored in either the extension or Expert.'], ['Coordinate through Hub', 'Share results and heartbeat with the self-hosted coordination layer.']] },
+    details: [['Unattended execution', 'Run headless browsers on Windows or Linux.'], ['Schedules and queue', 'Execute scenarios authored in either the extension or KontrolCore Code.'], ['Coordinate through Hub', 'Share results and heartbeat with the self-hosted coordination layer.']] },
   { slug: 'hub', name: 'KontrolCore Hub', role: 'Self-hosted coordination', headline: 'Connect your automation environment.', line: 'Coordinate team data, results, schedules and the server fleet through a self-hosted layer.',
     details: [['Your network', 'Run Hub on a machine you own, reachable over your network or VPN.'], ['One coordination layer', 'Team data, results history, schedules and the server fleet live here.'], ['Alert relay', 'Relay alerts and commands between the suite and Mobile.']] },
   { slug: 'mobile', name: 'KontrolCore Mobile', role: 'Alerts and commands', headline: 'Stay connected to your automation.', line: 'Receive alerts and issue commands from your phone while automation runs on your own machines.',
     details: [['Free Android app', 'Mobile is free across the suite and takes no device seat.'], ['Act on alerts', 'Receive failure alerts and issue run or stop commands.'], ['Across authoring paths', 'Stay connected whether tests were built visually or as code.']] },
 ];
-const productRows = rows(PRODUCTS.map((p) => [esc(p.name), `${esc(p.line)}`, `/products/${p.slug}/`]));
+const pillOf = (p) => (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : '');
+const productRows = rows(PRODUCTS.map((p) => [esc(p.name) + pillOf(p), `${esc(p.line)}`, `/products/${p.slug}/`]));
 
 // Extra sections on the pages of the two products that are built and released today.
 const TEAM_PACKS = table(['Team pack', 'Machines', 'Price, once'], [['Team 5', 5, '$79'], ['Team 10', 10, '$149'], ['Team 25', 25, '$329']].map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`));
@@ -170,17 +171,17 @@ const EXTRA = {
   ],
 };
 
-out('products.html', shell({ file: '/products/', path: '/products/', title: 'KontrolCore products: one connected automation suite', desc: 'Visual authoring, Expert, Server, Hub and Mobile: author scenarios, run them on your own machines and stay informed.', body: [
+out('products.html', shell({ file: '/products/', path: '/products/', title: 'KontrolCore products: one connected automation suite', desc: 'Visual authoring, Code, Server, Hub and Mobile: author scenarios, run them on your own machines and stay informed.', body: [
   hero({ eyebrow: 'Products', title: 'One suite, five products.', lead: 'Author visually or as code, run unattended on your own machines, coordinate on your own network and stay connected from your phone.' }),
-  section(rows(PRODUCTS.map((p) => [esc(p.name), `<strong>${esc(p.role)}.</strong> ${esc(p.line)}`, `/products/${p.slug}/`]))),
+  section(rows(PRODUCTS.map((p) => [esc(p.name) + pillOf(p), `<strong>${esc(p.role)}.</strong> ${esc(p.line)}`, `/products/${p.slug}/`]))),
   closing(),
 ].join('\n') }));
 for (const p of PRODUCTS) {
   out(`products/${p.slug}.html`, shell({ file: `/products/${p.slug}/`, path: `/products/${p.slug}/`, title: `${p.name}: ${p.role.toLowerCase()}`, desc: `${p.line}`, body: [
-    hero({ eyebrow: esc(p.role), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
+    hero({ eyebrow: esc(p.role) + (p.pill ? ` <span class="pill beta">${esc(p.pill)}</span>` : ''), title: esc(p.headline), lead: esc(p.line), actions: p.slug === 'kontrolcore' ? `${storeButtons} <a class="btn" href="/pricing/">See pricing</a>` : `<a class="btn" href="/products/">All products</a>`, extra: p.slug === 'kontrolcore' ? shot('The workspace: explorer, step list, step editor and live preview.') : '' }),
     section(head('What it does') + rows(p.details)),
     ...(EXTRA[p.slug] || []),
-    section(head('The rest of the suite') + rows(PRODUCTS.filter((q) => q.slug !== p.slug).map((q) => [esc(q.name), esc(q.line), `/products/${q.slug}/`]))),
+    section(head('The rest of the suite') + rows(PRODUCTS.filter((q) => q.slug !== p.slug).map((q) => [esc(q.name) + pillOf(q), esc(q.line), `/products/${q.slug}/`]))),
     closing(),
   ].join('\n') }));
 }
@@ -212,7 +213,7 @@ out('index.html', shell({ file: '/', path: '/', title: 'KontrolCore: website tes
 out('how-it-works.html', shell({ file: '/how-it-works/', title: 'How KontrolCore works: author, run and stay informed', desc: 'Record or list the steps of a website test, run it once, on a loop or on a schedule, on your own machines, and get told when it fails.', body: [
   hero({ eyebrow: 'How it works', title: 'Author. Run. Stay informed.', lead: 'Choose how you author and where you run. Everything stays on machines you own.' }),
   section(rows([
-    ['1. Author', 'Record what you do on a page or add steps yourself in the visual builder, or write scenario files with Expert. Every action and check step is free; Pro adds logic steps and the Workflow editor.'],
+    ['1. Author', 'Record what you do on a page or add steps yourself in the visual builder, or write scenario files with KontrolCore Code. Every action and check step is free; Pro adds logic steps and the Workflow editor.'],
     ['2. Run', 'Run once while you work, repeat on a loop, or run on a schedule. Run Now, Test and Debug work on anything. For unattended work, run on KontrolCore Server on your own infrastructure.'],
     ['3. Stay informed', 'Results and metrics stay with you. Alerts go to your desktop, your phone or a webhook, and Mobile lets you act on them.'],
     ['4. Coordinate', 'Team shares scenarios with second-person review. Hub keeps team data, results history and schedules on your network.'],
@@ -340,7 +341,7 @@ writeFileSync(join(ROOT, '404.html'), fixLinks(shell({ file: '/404', path: '/404
   section(rows([['Products', 'The suite and what each part does.', '/products/'], ['Features', 'What KontrolCore can do.', '/features/'], ['Pricing', 'Free, or Pro for a one-off $29.', '/pricing/'], ['Blog', 'Plain notes on how it works.', '/blog/']])),
 ].join('\n') })));
 // Old addresses keep working: hosts that read a _redirects file (Cloudflare, Netlify) send them to the new pages.
-const MOVED = [['/guides/', '/how-it-works/'], ['/qa-automation-testing/', '/features/'], ['/no-code-testing/', '/products/kontrolcore/'], ['/local-and-remote-execution/', '/how-it-works/'], ['/headless-vs-real-browser/', '/products/server/'], ['/team-test-automation/', '/products/kontrolcore/'], ['/distributed-browser-automation/', '/products/server/'], ['/headless-test-server/', '/products/server/']];
+const MOVED = [['/products/expert/', '/products/code/'], ['/guides/', '/how-it-works/'], ['/qa-automation-testing/', '/features/'], ['/no-code-testing/', '/products/kontrolcore/'], ['/local-and-remote-execution/', '/how-it-works/'], ['/headless-vs-real-browser/', '/products/server/'], ['/team-test-automation/', '/products/kontrolcore/'], ['/distributed-browser-automation/', '/products/server/'], ['/headless-test-server/', '/products/server/']];
 writeFileSync(join(ROOT, '_redirects'), [
   '# Generated by tools/build.mjs.',
   '/index.html / 301',
