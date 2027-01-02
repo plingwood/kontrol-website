@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KontrolCore Mobile privacy policy</title>
+<meta name="description" content="What the KontrolCore Mobile app for Android stores, what leaves your phone, and when.">
+<style>
+  :root { color-scheme: light dark; --bg: #f5f6f8; --panel: #ffffff; --ink: #1b1f29; --dim: #596074; --line: #dde1e8; --accent: #2457c5; --soft: #eef2fa; --ok: #1d7a4a; --ok-soft: #e9f5ee; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #12151b; --panel: #1a1e26; --ink: #e8ebf1; --dim: #a1a9ba; --line: #2b313d; --accent: #6b9cf2; --soft: #1f2634; --ok: #5ec48f; --ok-soft: #1a2a23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 6px; }
+  .updated { color: var(--dim); margin: 0 0 28px; font-size: 14px; }
+  h2 { font-size: 19px; margin: 36px 0 8px; }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 22px; }
+  li { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+  .summary { background: var(--ok-soft); border-left: 3px solid var(--ok); border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 0 0 8px; }
+  .summary strong { color: var(--ok); }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 15px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { font-size: 13px; color: var(--dim); background: var(--soft); font-weight: 600; }
+  tr:last-child td { border-bottom: 0; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 620px) { td:first-child { white-space: normal; } table { font-size: 14px; } }
+  .brand { margin: 0 0 22px; }
+  .brand img { display: block; height: 29px; width: auto; }
+  .brand .logo-dark { display: none; }
+  @media (prefers-color-scheme: dark) { .brand .logo-light { display: none; } .brand .logo-dark { display: block; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>KontrolCore Mobile privacy policy</h1>
+  <p class="updated">Applies to the KontrolCore Mobile app for Android (package <code>com.kontrolcore</code>). Last updated 2 January 2027.</p>
+
+  <p class="summary"><strong>In short:</strong> KontrolCore Mobile has no account, no analytics, no advertising, no tracking and no crash reporter, and it does not sell data. We run no server for it. It talks only to the alert server (ntfy) that you paired it with, and it keeps its data on your phone.</p>
+
+  <h2>1. What the app is</h2>
+  <p>KontrolCore Mobile is a companion to the KontrolCore browser extension on your computer. Your computer posts alerts to a private topic on an ntfy server. The app reads that topic to show you alerts and runs, and it posts commands (acknowledge, mute, run, stop) back to the same topic for your computer to read.</p>
+
+  <h2>2. What stays on your phone</h2>
+  <p>The app stores the following in its private storage on your phone. It is not sent to us, and it is excluded from Android backups.</p>
+  <ul>
+    <li>The address of your alert server and your topic name.</li>
+    <li>The setup key from KontrolCore, in the Android Keystore, protected by your fingerprint, face or screen lock. It is never shown again and never leaves the phone except as the one-time codes it makes.</li>
+    <li>Recent alert messages and the history of commands you sent from this phone, kept for about 8 days.</li>
+    <li>Your settings: notification choices, quiet hours, favourites, read-only mode, app lock and theme.</li>
+    <li>A small local log of connection events, with keys, topic names and codes removed. It leaves the phone only if you choose Share support information.</li>
+  </ul>
+  <p>Disconnecting a workspace (More, Connections) deletes that workspace's alerts, command history, settings and key from the phone. Uninstalling the app removes everything.</p>
+
+  <h2>3. What leaves your phone, and when</h2>
+  <table>
+    <thead><tr><th>What</th><th>To where</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Reads of your alert topic</td><td>Your ntfy server: ntfy.sh unless you paired with your own server</td><td>To receive alerts and your computer's replies. The server sees your phone's network address, like any web request.</td></tr>
+      <tr><td>Commands you send</td><td>The same topic</td><td>To tell your computer to acknowledge, mute, run or stop. A command names the scenario and carries a one-time code that works once. It never contains the setup key.</td></tr>
+    </tbody>
+  </table>
+  <p>Nothing else is sent. The app contains no analytics, advertising or tracking code, and it does not contact us.</p>
+  <p><strong>ntfy is a third party.</strong> Alerts and commands pass through the ntfy server you chose, which has its own privacy policy (for ntfy.sh, see ntfy.sh). Anyone who knows your topic name can read it, and anyone who also has your setup key can send commands to your computer, so keep the pairing code private. Everything is sent over https.</p>
+
+  <h2>4. Permissions</h2>
+  <ul>
+    <li><strong>Camera:</strong> to scan the pairing QR code. Nothing from the camera is stored or sent.</li>
+    <li><strong>Biometrics or screen lock:</strong> to unlock the app and the stored key.</li>
+    <li><strong>Notifications:</strong> to show alerts and the answers to your commands.</li>
+    <li><strong>Internet and a foreground service:</strong> to keep a connection to your alert topic open so alerts arrive at once. You can switch this off in Notifications; the app then checks about every 15 minutes.</li>
+    <li><strong>Start at boot:</strong> to resume that connection after a restart.</li>
+  </ul>
+  <p>The app blocks screenshots and the recent-apps preview, because alerts can name private systems.</p>
+
+  <h2>5. Children</h2>
+  <p>The app is for adults who run automated website checks. It is not directed at children and collects no personal information from anyone.</p>
+
+  <h2>6. Your choices</h2>
+  <ul>
+    <li>Turn off notification categories, or all of them, in More, Notifications.</li>
+    <li>Turn on read-only mode so the phone can never send a command.</li>
+    <li>Disconnect a workspace, or uninstall the app, to delete what the app holds. To cut off every paired phone, change the setup key in KontrolCore on your computer.</li>
+  </ul>
+
+  <h2>7. Changes</h2>
+  <p>If what the app stores or sends changes, this page is updated and the date above changes with it.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about this policy can be sent to <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a>, or through the lightbulb button (suggestion box) in the top bar of KontrolCore on your computer.</p>
+</main>
+</body>
+</html>

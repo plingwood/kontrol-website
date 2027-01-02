@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KontrolCore Mobile privacy policy</title>
+<meta name="description" content="What the KontrolCore Mobile app for Android stores, what leaves your phone, and when.">
+<link rel="canonical" href="https://www.kontrolcore.com/privacy-mobile/">
+<meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14161a" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="KontrolCore">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KontrolCore Mobile privacy policy">
+<meta property="og:description" content="What the KontrolCore Mobile app for Android stores, what leaves your phone, and when.">
+<meta property="og:url" content="https://www.kontrolcore.com/privacy-mobile/">
+<meta property="og:image" content="https://www.kontrolcore.com/images/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="KontrolCore: web automation and testing on your own machines">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KontrolCore Mobile privacy policy">
+<meta name="twitter:description" content="What the KontrolCore Mobile app for Android stores, what leaves your phone, and when.">
+<meta name="twitter:image" content="https://www.kontrolcore.com/images/og-image.jpg">
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/images/favicon-64.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/favicon-180.png">
+<link rel="stylesheet" href="/style.css?v=7">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <nav aria-label="Main"><a href="/products/">Products</a><a href="/news/">News</a><a href="/how-it-works/">How it works</a><a href="/features/">Features</a><a href="/pricing/">Pricing</a><a href="/privacy-and-security/">Privacy and security</a><a href="/blog/">Blog</a><a href="/account/">Your licence</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero"><div class="wrap"><p class="eyebrow">Legal</p><h1>KontrolCore Mobile privacy policy</h1><p class="lead">Applies to the KontrolCore Mobile app for Android (package <code>com.kontrolcore</code>). Last updated 2 January 2027.</p></div></section>
+<section><div class="wrap"><div class="legal">
+  
+  
+
+  <p class="summary"><strong>In short:</strong> KontrolCore Mobile has no account, no analytics, no advertising, no tracking and no crash reporter, and it does not sell data. We run no server for it. It talks only to the alert server (ntfy) that you paired it with, and it keeps its data on your phone.</p>
+
+  <h2>1. What the app is</h2>
+  <p>KontrolCore Mobile is a companion to the KontrolCore browser extension on your computer. Your computer posts alerts to a private topic on an ntfy server. The app reads that topic to show you alerts and runs, and it posts commands (acknowledge, mute, run, stop) back to the same topic for your computer to read.</p>
+
+  <h2>2. What stays on your phone</h2>
+  <p>The app stores the following in its private storage on your phone. It is not sent to us, and it is excluded from Android backups.</p>
+  <ul>
+    <li>The address of your alert server and your topic name.</li>
+    <li>The setup key from KontrolCore, in the Android Keystore, protected by your fingerprint, face or screen lock. It is never shown again and never leaves the phone except as the one-time codes it makes.</li>
+    <li>Recent alert messages and the history of commands you sent from this phone, kept for about 8 days.</li>
+    <li>Your settings: notification choices, quiet hours, favourites, read-only mode, app lock and theme.</li>
+    <li>A small local log of connection events, with keys, topic names and codes removed. It leaves the phone only if you choose Share support information.</li>
+  </ul>
+  <p>Disconnecting a workspace (More, Connections) deletes that workspace's alerts, command history, settings and key from the phone. Uninstalling the app removes everything.</p>
+
+  <h2>3. What leaves your phone, and when</h2>
+  <table>
+    <thead><tr><th>What</th><th>To where</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Reads of your alert topic</td><td>Your ntfy server: ntfy.sh unless you paired with your own server</td><td>To receive alerts and your computer's replies. The server sees your phone's network address, like any web request.</td></tr>
+      <tr><td>Commands you send</td><td>The same topic</td><td>To tell your computer to acknowledge, mute, run or stop. A command names the scenario and carries a one-time code that works once. It never contains the setup key.</td></tr>
+    </tbody>
+  </table>
+  <p>Nothing else is sent. The app contains no analytics, advertising or tracking code, and it does not contact us.</p>
+  <p><strong>ntfy is a third party.</strong> Alerts and commands pass through the ntfy server you chose, which has its own privacy policy (for ntfy.sh, see ntfy.sh). Anyone who knows your topic name can read it, and anyone who also has your setup key can send commands to your computer, so keep the pairing code private. Everything is sent over https.</p>
+
+  <h2>4. Permissions</h2>
+  <ul>
+    <li><strong>Camera:</strong> to scan the pairing QR code. Nothing from the camera is stored or sent.</li>
+    <li><strong>Biometrics or screen lock:</strong> to unlock the app and the stored key.</li>
+    <li><strong>Notifications:</strong> to show alerts and the answers to your commands.</li>
+    <li><strong>Internet and a foreground service:</strong> to keep a connection to your alert topic open so alerts arrive at once. You can switch this off in Notifications; the app then checks about every 15 minutes.</li>
+    <li><strong>Start at boot:</strong> to resume that connection after a restart.</li>
+  </ul>
+  <p>The app blocks screenshots and the recent-apps preview, because alerts can name private systems.</p>
+
+  <h2>5. Children</h2>
+  <p>The app is for adults who run automated website checks. It is not directed at children and collects no personal information from anyone.</p>
+
+  <h2>6. Your choices</h2>
+  <ul>
+    <li>Turn off notification categories, or all of them, in More, Notifications.</li>
+    <li>Turn on read-only mode so the phone can never send a command.</li>
+    <li>Disconnect a workspace, or uninstall the app, to delete what the app holds. To cut off every paired phone, change the setup key in KontrolCore on your computer.</li>
+  </ul>
+
+  <h2>7. Changes</h2>
+  <p>If what the app stores or sends changes, this page is updated and the date above changes with it.</p>
+
+  <h2>8. Contact</h2>
+  <p>Questions about this policy can be sent to <a href="mailto:kontrolapplication@gmail.com">kontrolapplication@gmail.com</a>, or through the lightbulb button (suggestion box) in the top bar of KontrolCore on your computer.</p>
+</div></div></section>
+</main>
+<footer class="site">
+  <div class="wrap foot">
+    <a class="brand" href="/"><img src="/images/kontrolcore-mark.svg" alt="" width="30" height="30"><span><b>Kontrol</b><span>Core</span></span></a>
+    <p class="links"><a href="https://chromewebstore.google.com/detail/kontrol/hbalnnammdojlihomnbnmohaelllfmgo">Chrome Web Store</a> <a href="https://microsoftedge.microsoft.com/addons/detail/kontrolcore/loojaondknoacaeiamhbngndcegjadkc">Microsoft Edge Add-ons</a> <a href="/privacy/">Privacy</a> <a href="/privacy-mobile/">Mobile app privacy</a> <a href="/terms/">Terms</a> <a href="/refunds/">Refunds</a> <a href="/security/">Security</a></p>
+  </div>
+</footer>
+</body>
+</html>

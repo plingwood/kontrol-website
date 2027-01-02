@@ -19,7 +19,7 @@ const NAV = [['/products/', 'Products'], ['/news/', 'News'], ['/how-it-works/', 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // Every page is written as <name>/index.html and linked as /<name>/, which any static host serves.
-const ROUTES = ['news', 'how-it-works', 'pricing', 'privacy-and-security', 'account', 'privacy', 'terms', 'refunds', 'security'];
+const ROUTES = ['news', 'how-it-works', 'pricing', 'privacy-and-security', 'account', 'privacy', 'privacy-mobile', 'terms', 'refunds', 'security'];
 const fixLinks = (html) => html
   .replace(new RegExp(`href="/(${ROUTES.join('|')})"`, 'g'), 'href="/$1/"')
   .replace(/href="\/blog\/([a-z0-9-]+)"/g, 'href="/blog/$1/"');
@@ -112,7 +112,7 @@ ${body}
 <footer class="site">
   <div class="wrap foot">
     ${BRAND}
-    <p class="links"><a href="${STORE}">Chrome Web Store</a> <a href="${EDGE}">Microsoft Edge Add-ons</a> <a href="/privacy">Privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
+    <p class="links"><a href="${STORE}">Chrome Web Store</a> <a href="${EDGE}">Microsoft Edge Add-ons</a> <a href="/privacy">Privacy</a> <a href="/privacy-mobile">Mobile app privacy</a> <a href="/terms">Terms</a> <a href="/refunds">Refunds</a> <a href="/security">Security</a></p>
   </div>
 </footer>${script ? `\n<script src="${script}" defer></script>` : ''}
 </body>
@@ -325,7 +325,7 @@ out('blog/index.html', shell({ file: '/blog/', title: 'KontrolCore blog', desc: 
 ].join('\n') }));
 
 // ---------------------------------------------------------------- the policy pages: the extension repo's text, in the site's shell
-for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['terms', 'terms.html', '/terms'], ['refunds', 'refunds.html', '/refunds'], ['security', 'security.html', '/security']]) {
+for (const [src, file, route] of [['privacy', 'privacy.html', '/privacy'], ['privacy-mobile', 'privacy-mobile.html', '/privacy-mobile'], ['terms', 'terms.html', '/terms'], ['refunds', 'refunds.html', '/refunds'], ['security', 'security.html', '/security']]) {
   const raw = readFileSync(join(ROOT, 'legal/src', `${src}.html`), 'utf8');
   const title = raw.match(/<title>(.*?)<\/title>/s)[1];
   const desc = raw.match(/<meta name="description" content="(.*?)">/s)[1];
